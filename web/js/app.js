@@ -49,7 +49,7 @@ const state = {
 const REFRESH_MS = 60000;
 let lastFingerprint = "";
 let quietRender = false;
-let lastCheckOk = false;
+let lastCheckOk = null;
 let lastCheckAt = null;
 
 const view = document.getElementById("view");
@@ -142,7 +142,7 @@ function updateFreshness(fresh) {
   const live = document.getElementById("statLive");
   if (stamp) {
     const parts = sources.map((source) => {
-      const short = source.label.split(" ")[0];
+      const short = source.short || String(source.label || "").split(" ")[0];
       return `${short} ${ageLabel(source.refreshed_at)}`;
     });
     stamp.textContent = parts.length ? parts.join(" · ") : "—";
@@ -154,8 +154,8 @@ function updateFreshness(fresh) {
       .join("\n");
   }
   if (live) {
-    live.textContent = lastCheckOk ? "live" : "offline";
-    live.classList.toggle("is-live", lastCheckOk);
+    live.textContent = lastCheckOk === null ? "starting" : lastCheckOk ? "live" : "offline";
+    live.classList.toggle("is-live", lastCheckOk === true);
     live.title = lastCheckAt
       ? `checked every ${Math.round(REFRESH_MS / 1000)}s · last check ${lastCheckAt.toLocaleTimeString()}`
       : `checked every ${Math.round(REFRESH_MS / 1000)}s`;
@@ -175,9 +175,9 @@ async function pollFreshness() {
     const summary = await getJSON("/api/summary", { fresh: true });
     const fingerprint = (summary.freshness || {}).fingerprint || "";
     state.summary = summary;
-    updateHeader(summary);
     lastCheckOk = true;
     lastCheckAt = new Date();
+    updateHeader(summary);
     if (fingerprint && fingerprint !== lastFingerprint) {
       lastFingerprint = fingerprint;
       invalidate();
