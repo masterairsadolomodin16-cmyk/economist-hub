@@ -1,0 +1,96 @@
+{
+  "provider": "investing.com",
+  "currency": "USD",
+  "data": [
+    {
+      "id": 207381,
+      "name": "Nonfarm Payrolls Change",
+      "currency": "USD",
+      "date_utc": "2026-12-04T13:30:00Z",
+      "importance": "high",
+      "actual": "161K",
+      "forecast": "150K",
+      "previous": "110K"
+    },
+    {
+      "id": 207382,
+      "name": "Unemployment Rate",
+      "currency": "USD",
+      "date_utc": "2026-12-04T13:30:00Z",
+      "importance": "high",
+      "actual": "4.1",
+      "forecast": "4.2",
+      "previous": "4.1"
+    },
+    {
+      "id": 207390,
+      "name": "Core CPI (MoM)",
+      "currency": "USD",
+      "date_utc": "2026-12-10T13:30:00Z",
+      "importance": "high",
+      "actual": "0.3",
+      "forecast": "0.2",
+      "previous": "0.2"
+    },
+    {
+      "id": 207391,
+      "name": "Core PCE Price Index MoM",
+      "currency": "USD",
+      "date_utc": "2026-12-11T13:30:00Z",
+      "importance": "high",
+      "actual": "0.1",
+      "forecast": "0.2",
+      "previous": "0.3"
+    },
+    {
+      "id": 207397,
+      "name": "Retail Sales (MoM)",
+      "currency": "USD",
+      "date_utc": "2026-12-16T13:30:00Z",
+      "importance": "high",
+      "actual": "0.3",
+      "forecast": "0.5",
+      "previous": "0.8"
+    },
+    {
+      "id": 207398,
+      "name": "ISM Manufacturing PMI",
+      "currency": "USD",
+      "date_utc": "2026-12-16T15:00:00Z",
+      "importance": "high",
+      "actual": "54.2",
+      "forecast": "52.5",
+      "previous": "52.0"
+    },
+    {
+      "id": 207410,
+      "name": "Initial Jobless Claims",
+      "currency": "USD",
+      "date_utc": "2026-12-17T13:30:00Z",
+      "importance": "medium",
+      "actual": "",
+      "forecast": "210K",
+      "previous": "198K"
+    },
+    {
+      "id": 207420,
+      "name": "FOMC Meeting Minutes",
+      "currency": "USD",
+      "date_utc": "2026-12-30T19:00:00Z",
+      "importance": "high",
+      "actual": "",
+      "forecast": "",
+      "previous": ""
+    },
+    {
+      "id": 207430,
+      "name": "ECB Press Conference",
+      "currency": "EUR",
+      "date_utc": "2026-12-30T13:30:00Z",
+      "importance": "high",
+      "actual": "",
+      "forecast": "",
+      "previous": ""
+    }
+  ]
+}
