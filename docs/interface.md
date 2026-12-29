@@ -45,11 +45,18 @@ Intelligence*, four live statistics and the one button that matters.
 | Observations | The number of stored macro observations. |
 | Series | The number of tracked series. |
 | Alerts | Which service the release alerts are bound to, or `off`. The secret itself is never shown. |
-| Last sync | When the last synchronisation finished. |
+| Freshness | How old each source is: `FRED 4m · Market 2m · Calendar 1m`. Hover for the full timestamps and the data each source is as of. |
+| Live | Whether the page is still checking. It reads `offline` when the last check failed. |
 | **Build the printable terminal** | The primary button. It builds the PDF on demand and hands it to the browser as a download. |
 
 The statistics come from `/api/summary`, so they are the stored counts and not
 anything the interface invents.
+
+**The terminal keeps itself current.** It looks again every minute, compares
+the fingerprint of the stored evidence with the one it last saw, and repaints
+the current view only when the evidence actually moved - a new print, a
+revision, a new close, a new calendar event. A refresh that merely re-read
+what was already stored leaves the screen alone.
 
 ### 1.2 The left rail
 
@@ -95,7 +102,7 @@ assessment without a page reload.
 | 4 | **Annual Regime 2018–2026** | The year-by-year panel: the growth decomposition, the output gap, the regime of each year, what the fundamentals explained against what the market did, and the fitted transmission to the dollar and to gold with its sub-period divergence. |
 | 5 | **Release Calendar** | The releases that have landed against expectations, and the ones that are due. |
 | 6 | **Historical Research** | The stored series and their history: a chart picker and the six horizons. |
-| 7 | **Data Health** | The state of the stored evidence: the system status, the stale, missing and revised series, and every stored series in one table. |
+| 7 | **Data Health** | The state of the stored evidence: how fresh each source is, the system status, the stale, missing and revised series, and every stored series in one table. |
 | 8 | **Reference Library** | The textbooks, the observe-compare-conclude discipline and the frameworks with their citations. |
 
 The Decision Terminal is the **first** view, and the application opens on it.
