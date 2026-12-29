@@ -1,0 +1,74 @@
+﻿python.exe : GET https://www.investing.com/economic-calendar/ -> HTTP 403
+At line:1 char:25
++ ... mists Hub'; & 'D:\Economists Hub\.venv\Scripts\python.exe' 'D:\Econom ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (GET https://www...ar/ -> HTTP 403:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[investing] HTML scrape returned no usable events
+[investing] live source unavailable - using the bundled fixture (9 events)
+2026-12-28 12:38:55.567 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing 
+ScriptRunContext! This warning can be ignored when running in bare mode.
+==============================================================================
+ECONOMIST HUB - ACCEPTANCE VERIFICATION
+database: D:\Economists Hub\data\economist_hub.db
+==============================================================================
+[PASS]  1 Existing functionality remains operational
+         pytest exit=0 in 3.5s | ..............................................................           [100%]
+[PASS]  2 Historical economic data is preserved
+         macro_series rows=131794 across 43 series; 131794 rows carry a vintage; 0 duplicate observation dates; backup snapshot(s): ['Economist_Hub_BACKUP_2026-12-28_1124']
+[PASS]  3 FRED integration works with a valid environment key
+         FRED responded to a live series request
+[PASS]  4 Calendar connectors handle unavailable providers
+         Investing.com adapter returned 8 USD events without raising (source=investing)
+[PASS]  5 Actual versus forecast calculations are correct
+         actual 0.4, forecast 0.3 -> surprise=0.10000000000000003 pct=33.33333333333335 direction=bullish_usd
+[PASS]  6 Indicator polarity is configurable
+         default=higher_hawkish; with override=higher_dovish; after clearing=higher_hawkish
+[PASS]  7 USD regime scoring is transparent
+         composite=68.0 regime=+36.0 (Moderately Bullish USD) conf=1.00 coverage=1.00 | growth=77.3(cov 1.00), inflation=65.9(cov 1.00), labor=60.5(cov 1.00), liquidity=64.6(cov 1.00) | regime_score == 2*(score-50) holds: True
+[PASS]  8 Market proxy data is correctly labelled
+         8 quotes stored, sources=['yahoo']; macro and market data are held in separate tables with separate provenance tiers
+[PASS]  9 Historical charts use actual stored observations
+         chart for GDPC1 plots 319 points; the database holds 319 GDPC1 observations
+[PASS] 10 Notifications do not generate duplicate alerts
+         0 event_id(s) delivered more than once in webhook_log; duplicate suppression is also asserted by tests/test_end_to_end.py
+[PASS] 11 Data health monitoring works
+         43 series assessed, stale=17, missing=0, revised=0, system=DEGRADED
+[PASS] 12 Application errors are logged
+         5 most recent structured events; sample=fred/sync_macro:ok; market/sync_market:ok; calendar/sync_calendar:ok
+[PASS] 13 Automated tests pass
+         ..............................................................           [100%] (exit 0)
+[PASS] 14 Database integrity is verified
+         PRAGMA integrity_check -> ok; foreign_key_check -> 0 violations
+[PASS] 15 Security configuration is reviewed
+         .env tracked by git: False; .env.example contains placeholders only: True; credential-shaped token found in history: False (scanned 1 commit(s))
+[PASS] 16 Dashboard remains responsive
+         the terminal rendered in 2.4s with no exception
+[PASS] 17 VPS deployment instructions are complete
+         docs/deployment.md covers 6/6 required topics (systemd, nginx, backup, health check, migration, graceful shutdown); missing=[]
+[PASS] 18 Application operates in mock-data mode without live credentials
+         offline sync exit=0 with FRED_API_KEY and WEBHOOK_URL empty
+[PASS] 19 Economic Health Score is calculated correctly
+         score=66.6 band='Healthy' (band matches the score: True); dimension weights sum to 1.0: True
+[PASS] 20 All eight economic dimensions are evaluated
+         8 dimensions evaluated, 8 with live signals; growth=66, labor=77, inflation=92, consumer=60, business=64, monetary=52, fiscal_trade=34, stability=70
+[PASS] 21 Economic momentum and direction are correctly distinguished
+         level='STRONG' direction='IMPROVING' momentum=+2.31; per-dimension changes=growth=+8.1, labor=+4.0, inflation=+0.3, consumer=+2.9, business=-4.2, monetary=+0.9, fiscal_trade=-0.3, stability=+1.6
+[PASS] 22 Economic cycle classification is evidence-based
+         cycle='Early Expansion' derived from growth=65.5, labour=77.1, inflation=91.8, business=64.0, momentum=+2.31
+[PASS] 23 Executive economic assessment is generated from validated data
+         10/10 sections present; the quoted score appears verbatim in the narrative: True; length=3599 chars
+[PASS] 24 Economic risks are traceable to supporting indicators
+         2 risks: #1 Persistent inflation pressure [HIGH]; #2 Fiscal vulnerabilities [MODERATE]
+[PASS] 25 USD fundamental interpretation is transparent
+         bias=NEUTRAL; contributions=growth=+1.60, inflation=+4.20, labor=+2.70, monetary=+0.20, composite=+2.20
+[PASS] 26 Historical economic assessments are preserved
+         1 stored assessment(s), 7 stored regime(s); new assessments are appended, previous ones are never overwritten
+[PASS] 27 Incomplete data is clearly disclosed
+         0 indicator(s) listed as missing across the dimensions; 1 data note(s), e.g. Recession risk is a multi-indicator model output, not an official determination (no warning triggers).
+[PASS] 28 The main dashboard communicates the overall economic condition immediately
+         6/6 headline facts present in the first screen; missing=[]
+==============================================================================
+SUMMARY: 28 passed, 0 failed, 0 skipped, 28 criteria
+==============================================================================
