@@ -49,6 +49,70 @@ HORIZONS = ("3M", "6M", "1Y", "3Y", "5Y", "MAX")
 
 
 # ---------------------------------------------------------------------------
+# The freshness evidence
+# ---------------------------------------------------------------------------
+def freshness(db: Database, settings: Settings) -> dict[str, Any]:
+    """How current the evidence is - the answer to "is this still true?".
+
+    The terminal has to let the reader check the data rather than trust the
+    screen, so every reading carries the stamp of the source it came from:
+    when the macro series were last pulled, when the market was last quoted,
+    when the calendar was last polled, and how old the newest observation in
+    each of them is.
+
+    The fingerprint is the change signal: it moves when the *stored evidence*
+    changes - a new print, a revision, a new close, a new calendar event -
+    and not when a sync merely re-reads what was already there.
+    """
+    data = db.freshness()
+    macro = data.get("macro") or {}
+    market = data.get("market") or {}
+    calendar = data.get("calendar") or {}
+    return {
+        "checked_at": data.get("checked_at") or "",
+        "fingerprint": data.get("fingerprint") or "",
+        "sources": [
+            {
+                "key": "macro",
+                "label": "FRED macro series",
+                "refreshed_at": macro.get("last_run") or "",
+                "status": macro.get("last_run_status") or "",
+                "as_of": macro.get("newest_observation") or "",
+                "detail": (
+                    f"{macro.get('observations') or 0} observations "
+                    f"across {macro.get('series') or 0} series"
+                ),
+            },
+            {
+                "key": "market",
+                "label": "Market proxies (DXY, gold)",
+                "refreshed_at": market.get("last_run") or "",
+                "status": market.get("last_run_status") or "",
+                "as_of": market.get("oldest_quote_as_of") or "",
+                "detail": (
+                    f"latest close {market.get('newest_close') or '—'}; "
+                    f"{len(market.get('quotes') or [])} quotes"
+                ),
+            },
+            {
+                "key": "calendar",
+                "label": "Release calendar",
+                "refreshed_at": calendar.get("last_run") or "",
+                "status": calendar.get("last_run_status") or "",
+                "as_of": calendar.get("last_run") or "",
+                "detail": (
+                    f"{calendar.get('upcoming') or 0} of "
+                    f"{calendar.get('events') or 0} events still to come"
+                ),
+            },
+        ],
+        "macro": macro,
+        "market": market,
+        "calendar": calendar,
+    }
+
+
+# ---------------------------------------------------------------------------
 # The decision strip
 # ---------------------------------------------------------------------------
 def summary(db: Database, settings: Settings) -> dict[str, Any]:
@@ -121,6 +185,7 @@ def summary(db: Database, settings: Settings) -> dict[str, Any]:
             "last_sync_mode": last_sync.get("mode") or "",
             "last_sync_status": last_sync.get("status") or "",
         },
+        "freshness": freshness(db, settings),
         "alerts": {
             "enabled": bool(settings.webhook_url),
             "target": _alert_target(settings.webhook_url),
@@ -311,6 +376,7 @@ def data_health(db: Database, settings: Settings) -> dict[str, Any]:
         "missing_series": len(quality.get("missing_series") or []),
         "revised_series": len(quality.get("revised_series") or []),
         "notes": list(quality.get("notes") or []),
+        "freshness": freshness(db, settings),
         "series": [
             {
                 "series_id": row.get("series_id"),
