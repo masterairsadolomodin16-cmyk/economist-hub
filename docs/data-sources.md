@@ -136,10 +136,22 @@ so a routine run never pulls years of history.
 
 | Layer | Cadence | Mode |
 |---|---|---|
-| FRED macro + economic series | daily, plus after every major release | `--mode macro` |
+| FRED macro + economic series | every 15 minutes on the short window, plus a full pull daily | `--mode macro --fast` / `--mode macro` |
 | Release calendar | every 1-5 minutes during US release windows, hourly otherwise | `--mode calendar` |
 | Market proxies | every 5 minutes | `--mode market` |
 | Market history (daily closes) | on demand, then a trailing window | `--mode history` |
+
+The **fast refresh** re-requests a short window of each stored series
+(`FRED_FAST_LOOKBACK_DAYS`, 30 days by default).  It finds every new print
+and every revision of the recent past at a fraction of the traffic of a full
+pull, which is what makes a fifteen-minute cadence affordable.  A series that
+publishes less often than the window - quarterly GDP, annual debt - has
+nothing inside it; that is not a failure, and its stored observations stay as
+they are until the daily full pull re-reads them.
+
+The terminal repaints itself when the stored evidence moves, and every
+reading carries the stamp of the source it came from - see
+[`data-freshness.md`](data-freshness.md).
 
 ## 6. Revision handling
 
