@@ -113,6 +113,35 @@ def test_the_data_health_is_served(live_server) -> None:
     assert payload["series"] is not None
 
 
+def test_the_reading_carries_its_freshness(live_server) -> None:
+    """The reader can check how current the evidence is, source by source."""
+    _, body, _ = _get(f"{live_server}/api/summary")
+    payload = json.loads(body)
+    fresh = payload["freshness"]
+    assert fresh["fingerprint"]
+    assert [source["key"] for source in fresh["sources"]] == ["macro", "market", "calendar"]
+    for source in fresh["sources"]:
+        assert source["label"]
+        assert source["refreshed_at"] is not None
+
+
+def test_the_data_health_carries_the_freshness(live_server) -> None:
+    _, body, _ = _get(f"{live_server}/api/data-health")
+    payload = json.loads(body)
+    assert payload["freshness"]["sources"]
+    assert payload["freshness"]["checked_at"]
+
+
+def test_the_front_end_keeps_itself_current(live_server) -> None:
+    """The terminal looks again on a timer and repaints when the evidence moves."""
+    _, body, _ = _get(f"{live_server}/assets/js/app.js")
+    text = body.decode("utf-8")
+    assert "pollFreshness" in text
+    assert "fingerprint" in text
+    assert "statFresh" in text
+    assert "statLive" in text
+
+
 def test_the_reference_library_is_served(live_server) -> None:
     _, body, _ = _get(f"{live_server}/api/reference")
     payload = json.loads(body)
