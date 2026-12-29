@@ -75,6 +75,31 @@ git push -u origin main
 without the extra step - but see §4: the free minutes will not carry a
 five-minute cadence.
 
+#### 2.1.1 The public copy, as it was actually published
+
+The public repository lives at
+<https://github.com/masterairsadolomodin16-cmyk/economist-hub> and was
+published **through the connected GitHub App**, not through `git push`. Two
+limits of that route are worth recording, because they shaped the result:
+
+| Limit | What it does | How it was handled |
+|---|---|---|
+| requests over roughly half a megabyte are refused | the vendored `three.js` build (1.3 MB) could not be carried | the runner fetches it itself - see `vendor_assets.yml` below |
+| app tokens without the `workflows` scope get **403** on `.github/workflows/` | the two workflow files could not be written | the app was given **Workflows: read and write**, then the files were written normally |
+
+The file set is the same one `scripts\prepare_github_publish.ps1` prepares:
+**196 text files**, the two textbook PDFs and the three binary images left
+behind, the copyright-safe reference index included.
+
+#### 2.1.2 The asset the runner has to fetch itself
+
+`.github/workflows/vendor_assets.yml` exists for exactly one file. It downloads
+the **pinned** three.js build (`0.170.0`, the revision the local copy carries),
+checks the revision before committing, and writes
+`static/vendor/three.module.js`. On this machine the file is already vendored,
+so the workflow finds nothing to do; on the public repository it completes the
+copy once. Run it by hand from the Actions tab.
+
 ### 2.2 Add the secrets
 
 Repository -> **Settings -> Secrets and variables -> Actions -> New repository
