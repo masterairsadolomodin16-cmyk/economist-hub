@@ -1,0 +1,170 @@
+[
+  {
+    "title": "Non-Farm Payrolls Change",
+    "country": "USD",
+    "date": "2026-12-04T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "150K",
+    "previous": "110K",
+    "actual": "161K"
+  },
+  {
+    "title": "Unemployment Rate",
+    "country": "USD",
+    "date": "2026-12-04T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "4.2%",
+    "previous": "4.1%",
+    "actual": "4.1%"
+  },
+  {
+    "title": "Average Hourly Earnings m/m",
+    "country": "USD",
+    "date": "2026-12-04T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "0.4%",
+    "previous": "0.3%",
+    "actual": "0.3%"
+  },
+  {
+    "title": "Initial Jobless Claims",
+    "country": "USD",
+    "date": "2026-12-10T08:30:00-05:00",
+    "impact": "Medium",
+    "forecast": "215K",
+    "previous": "212K",
+    "actual": "198K"
+  },
+  {
+    "title": "CPI m/m",
+    "country": "USD",
+    "date": "2026-12-10T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "0.3%",
+    "previous": "0.2%",
+    "actual": "0.4%"
+  },
+  {
+    "title": "Core CPI m/m",
+    "country": "USD",
+    "date": "2026-12-10T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "0.2%",
+    "previous": "0.2%",
+    "actual": "0.3%"
+  },
+  {
+    "title": "Core PCE Price Index m/m",
+    "country": "USD",
+    "date": "2026-12-11T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "0.2%",
+    "previous": "0.3%",
+    "actual": "0.1%"
+  },
+  {
+    "title": "Retail Sales m/m",
+    "country": "USD",
+    "date": "2026-12-16T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "0.5%",
+    "previous": "0.8%",
+    "actual": "0.3%"
+  },
+  {
+    "title": "ISM Manufacturing PMI",
+    "country": "USD",
+    "date": "2026-12-16T10:00:00-05:00",
+    "impact": "High",
+    "forecast": "52.5",
+    "previous": "52.0",
+    "actual": "54.2"
+  },
+  {
+    "title": "Fed Interest Rate Decision",
+    "country": "USD",
+    "date": "2026-12-16T14:00:00-05:00",
+    "impact": "High",
+    "forecast": "3.75%",
+    "previous": "3.75%",
+    "actual": "3.75%"
+  },
+  {
+    "title": "Initial Jobless Claims",
+    "country": "USD",
+    "date": "2026-12-17T08:30:00-05:00",
+    "impact": "Medium",
+    "forecast": "210K",
+    "previous": "198K",
+    "actual": ""
+  },
+  {
+    "title": "GDP q/q",
+    "country": "USD",
+    "date": "2026-12-23T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "2.8%",
+    "previous": "4.4%",
+    "actual": "3.1%"
+  },
+  {
+    "title": "FOMC Meeting Minutes",
+    "country": "USD",
+    "date": "2026-12-30T14:00:00-05:00",
+    "impact": "High",
+    "forecast": "",
+    "previous": "",
+    "actual": ""
+  },
+  {
+    "title": "Chicago PMI",
+    "country": "USD",
+    "date": "2026-12-29T09:45:00-05:00",
+    "impact": "Low",
+    "forecast": "56.1",
+    "previous": "57.4",
+    "actual": ""
+  },
+  {
+    "title": "S&P Global Manufacturing PMI",
+    "country": "USD",
+    "date": "2026-12-29T09:45:00-05:00",
+    "impact": "Medium",
+    "forecast": "52.4",
+    "previous": "52.0",
+    "actual": ""
+  },
+  {
+    "title": "Core PCE Price Index y/y",
+    "country": "USD",
+    "date": "2026-12-30T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "2.9%",
+    "previous": "3.0%",
+    "actual": ""
+  },
+  {
+    "title": "BoJ Summary of Opinions",
+    "country": "JPY",
+    "date": "2026-12-27T18:50:00-05:00",
+    "impact": "Low",
+    "forecast": "",
+    "previous": ""
+  },
+  {
+    "title": "ECB Press Conference",
+    "country": "EUR",
+    "date": "2026-12-30T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "",
+    "previous": ""
+  },
+  {
+    "title": "Bank Holiday",
+    "country": "GBP",
+    "date": "2026-12-28T00:00:00-05:00",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": ""
+  }
+]
