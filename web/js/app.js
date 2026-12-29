@@ -11,7 +11,7 @@
  * is plain three.js - the same renderer the analyst uses.
  */
 
-import { getJSON, getBlob, toast } from "./api.js";
+import { getJSON, getBlob, invalidate, toast } from "./api.js";
 import { renderChart, escapeHTML, num, signed, scoreColour, biasColour, PALETTE, DIMENSIONS } from "./charts.js";
 import { createLandscape } from "./scene3d.js";
 
@@ -33,6 +33,24 @@ const state = {
   landscape: null,
   view: "decision",
 };
+
+/* --------------------------------------------------------------------------
+   The self-update
+   --------------------------------------------------------------------------
+   The store behind the terminal is refreshed by the syncs; the server reads it
+   fresh on every request.  What the page has to do is *look again* - and only
+   repaint when the evidence actually moved, so a reading that has not changed
+   does not flicker under the reader.
+
+   The fingerprint the server computes changes when the stored evidence
+   changes: a new print, a revision, a new close, a new calendar event.  A
+   sync that merely re-reads what was already stored leaves it alone.
+   -------------------------------------------------------------------------- */
+const REFRESH_MS = 60000;
+let lastFingerprint = "";
+let quietRender = false;
+let lastCheckOk = false;
+let lastCheckAt = null;
 
 const view = document.getElementById("view");
 const rail = document.getElementById("rail");
@@ -77,6 +95,7 @@ function navigate(id) {
 }
 
 function loading(message = "reading the stored evidence…") {
+  if (quietRender) return;
   view.innerHTML = `<div class="eh-loading"><span class="eh-spinner"></span> ${escapeHTML(message)}</div>`;
 }
 
@@ -91,10 +110,88 @@ function updateHeader(summary) {
   const data = summary.data || {};
   document.getElementById("statObs").textContent = Number(data.observations || 0).toLocaleString();
   document.getElementById("statSeries").textContent = data.series ?? "—";
-  document.getElementById("statSync").textContent = data.last_sync || "—";
+  const sync = document.getElementById("statSync");
+  if (sync) sync.textContent = data.last_sync || "—";
   const alerts = document.getElementById("statAlerts");
   alerts.textContent = summary.alerts.enabled ? summary.alerts.target : "off";
   alerts.classList.toggle("is-live", Boolean(summary.alerts.enabled));
+  updateFreshness(summary.freshness || {});
+}
+
+/** How long ago a stamp is, in the terminal's own shorthand. */
+function ageLabel(iso) {
+  if (!iso) return "—";
+  const then = Date.parse(iso);
+  if (Number.isNaN(then)) return "—";
+  const minutes = Math.max(0, Math.round((Date.now() - then) / 60000));
+  if (minutes < 1) return "now";
+  if (minutes < 60) return `${minutes}m`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h`;
+  return `${Math.floor(hours / 24)}d`;
+}
+
+/**
+ * The freshness line: how old each source is, and whether the page is still
+ * checking.  The reader can see that the data is being refreshed - and how
+ * far behind it is - without leaving the screen.
+ */
+function updateFreshness(fresh) {
+  const sources = fresh.sources || [];
+  const stamp = document.getElementById("statFresh");
+  const live = document.getElementById("statLive");
+  if (stamp) {
+    const parts = sources.map((source) => {
+      const short = source.label.split(" ")[0];
+      return `${short} ${ageLabel(source.refreshed_at)}`;
+    });
+    stamp.textContent = parts.length ? parts.join(" · ") : "—";
+    stamp.title = sources
+      .map(
+        (source) =>
+          `${source.label}\n  refreshed: ${source.refreshed_at || "never"}\n  data as of: ${source.as_of || "—"}\n  ${source.detail || ""}`
+      )
+      .join("\n");
+  }
+  if (live) {
+    live.textContent = lastCheckOk ? "live" : "offline";
+    live.classList.toggle("is-live", lastCheckOk);
+    live.title = lastCheckAt
+      ? `checked every ${Math.round(REFRESH_MS / 1000)}s · last check ${lastCheckAt.toLocaleTimeString()}`
+      : `checked every ${Math.round(REFRESH_MS / 1000)}s`;
+  }
+}
+
+/**
+ * Look again.
+ *
+ * The page asks the server what it has now and compares the fingerprint of
+ * the stored evidence with the one it last saw.  If the evidence moved, the
+ * memoised payloads are forgotten and the current view is repainted; if it
+ * did not, only the ages in the header move.
+ */
+async function pollFreshness() {
+  try {
+    const summary = await getJSON("/api/summary", { fresh: true });
+    const fingerprint = (summary.freshness || {}).fingerprint || "";
+    state.summary = summary;
+    updateHeader(summary);
+    lastCheckOk = true;
+    lastCheckAt = new Date();
+    if (fingerprint && fingerprint !== lastFingerprint) {
+      lastFingerprint = fingerprint;
+      invalidate();
+      await render({ quiet: true });
+    }
+  } catch (error) {
+    lastCheckOk = false;
+    const live = document.getElementById("statLive");
+    if (live) {
+      live.textContent = "offline";
+      live.classList.remove("is-live");
+      live.title = `the last check failed: ${error.message || error}`;
+    }
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -865,12 +962,41 @@ async function renderHealth() {
     return "";
   };
 
+  const fresh = payload.freshness || {};
+  const freshnessRows = (fresh.sources || []).map((source) => ({
+    label: source.label,
+    refreshed: source.refreshed_at || "never",
+    age: ageLabel(source.refreshed_at),
+    asOf: source.as_of || "—",
+    detail: source.detail || "",
+  }));
+
   view.innerHTML = `
     <div class="eh-strip">
       ${tile("System status", payload.system_status || "—", "the state of the store", payload.system_status === "OK" ? PALETTE.up : PALETTE.amber)}
       ${tile("Stale series", String(payload.stale_series ?? 0), "older than their cadence", PALETTE.amber)}
       ${tile("Missing series", String(payload.missing_series ?? 0), "never received", PALETTE.red)}
       ${tile("Revised series", String(payload.revised_series ?? 0), "revisions stored", PALETTE.blue)}
+    </div>
+    <div class="eh-panel" style="margin-top:14px">
+      ${panelHead("How fresh the evidence is", "the stamp of every source the readings rest on")}
+      ${table(
+        [
+          { label: "Source", value: (row) => row.label, strong: true },
+          { label: "Last refreshed", value: (row) => row.refreshed, nowrap: true },
+          { label: "Age", value: (row) => row.age, nowrap: true },
+          { label: "Data as of", value: (row) => row.asOf, nowrap: true },
+          { label: "Detail", value: (row) => row.detail },
+        ],
+        freshnessRows,
+        "No source has been refreshed yet."
+      )}
+      <p class="eh-note" style="margin-top:12px">
+        Checked at <code>${escapeHTML(fresh.checked_at || "—")}</code> · evidence fingerprint
+        <code>${escapeHTML(fresh.fingerprint || "—")}</code>. The fingerprint moves when the stored
+        evidence changes - a new print, a revision, a new close, a new calendar event - and the
+        terminal repaints itself when it does.
+      </p>
     </div>
     <div class="eh-panel" style="margin-top:14px">
       ${panelHead("Every stored series", "the evidence behind the readings")}
@@ -953,14 +1079,17 @@ const RENDERERS = {
   library: renderLibrary,
 };
 
-async function render() {
-  loading();
+async function render({ quiet = false } = {}) {
+  quietRender = quiet;
   try {
+    if (!quiet) loading();
     if (RENDERERS[state.view]) {
       await RENDERERS[state.view]();
     }
   } catch (error) {
     failed(error);
+  } finally {
+    quietRender = false;
   }
 }
 
@@ -1012,6 +1141,13 @@ async function boot() {
   };
   pollDockState();
   window.setInterval(pollDockState, 15000);
+
+  /* The terminal keeps itself current: it looks again every minute and
+     repaints only when the stored evidence has actually moved.  The first
+     look runs at once so the freshness line is never empty. */
+  lastFingerprint = (state.summary.freshness || {}).fingerprint || "";
+  await pollFreshness();
+  window.setInterval(pollFreshness, REFRESH_MS);
 }
 
 boot();
