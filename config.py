@@ -412,6 +412,10 @@ class Settings:
     #: old revisions needs ``True``.
     fred_full_history: bool = False
     fred_history_lookback_days: int = 120
+    #: The window the *fast* refresh uses: a short pull that finds every new
+    #: print and every recent revision without re-downloading the history.
+    #: This is what the scheduled refresh runs on, several times an hour.
+    fred_fast_lookback_days: int = 30
     #: Staleness thresholds (days) per observation frequency.
     data_staleness_days: dict[str, int] = field(
         default_factory=lambda: dict(DEFAULT_DATA_STALENESS_DAYS)
@@ -493,6 +497,7 @@ class Settings:
             fred_economic_series=economic_series,
             fred_full_history=_env_bool("FRED_FULL_HISTORY", False),
             fred_history_lookback_days=_env_int("FRED_HISTORY_LOOKBACK_DAYS", 120),
+            fred_fast_lookback_days=_env_int("FRED_FAST_LOOKBACK_DAYS", 30),
             data_staleness_days=_env_kv_int(
                 "DATA_STALENESS_DAYS", DEFAULT_DATA_STALENESS_DAYS
             ),
