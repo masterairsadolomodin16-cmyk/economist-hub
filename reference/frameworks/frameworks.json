@@ -1,0 +1,1841 @@
+{
+  "version": 1,
+  "compiled": "2026-12-28",
+  "purpose": "The evaluation tool set of the Economist Hub. Each framework states the question an economist asks of a block of data, the mechanism that links the data to the answer, the rules that turn observations into a judgement, and the textbook pages the framework is drawn from. The frameworks say how to judge; the stored observations say what is true now. Nothing here is a forecast and nothing here is a data source.",
+  "discipline": {
+    "name": "Observe, compare, conclude",
+    "steps": [
+      {
+        "id": "observe",
+        "statement": "State the observations before the assessment: the series, the value, the observation date and the vintage. A judgement that does not name the data it rests on is not an assessment."
+      },
+      {
+        "id": "compare",
+        "statement": "Place each observation against the reference point the framework specifies - the policy target, a reference rate of expansion, a previous turning point, or the series' own trailing history - and say which reference was used."
+      },
+      {
+        "id": "conclude",
+        "statement": "Only then classify the reading, and label the classification as this platform's own analytical framework rather than an official determination. Where the required evidence is missing, report that the dimension cannot be assessed instead of filling the gap."
+      }
+    ],
+    "horizons": {
+      "past": "The historical trajectory: what has already happened to output, prices and employment, and the turning points that are visible in the stored series.",
+      "present": "The current reading: where the economy stands now against the framework's reference point.",
+      "future": "The forward view: the conditional direction implied by the mechanisms in play, stated as a conditional, never as a point forecast."
+    }
+  },
+  "frameworks": [
+    {
+      "id": "ad_as",
+      "name": "Aggregate demand and aggregate supply",
+      "dimension": "growth",
+      "scope": [
+        "dimension",
+        "composite",
+        "cycle",
+        "outlook"
+      ],
+      "question": "Where is the economy relative to potential output, and is aggregate demand or aggregate supply the binding constraint?",
+      "mechanism": "Aggregate demand is set by the spending decisions of households, firms, government and foreign buyers, so it moves with consumption, investment, government purchases and net exports. Aggregate supply is set in the short run by input prices and productivity, and in the long run by the economy's productive capacity. The intersection of the two curves fixes the price level and the level of real output; a shift in demand moves output and prices together, a shift in supply moves them in opposite directions.",
+      "rules": [
+        {
+          "id": "ad_as.demand_side",
+          "statement": "A reading of output that is above trend with prices firm is demand-led: consumption, investment, government purchases or net exports carry it."
+        },
+        {
+          "id": "ad_as.supply_side",
+          "statement": "A reading of output below trend with prices rising is supply-led: input prices or productivity, not spending, are the constraint."
+        },
+        {
+          "id": "ad_as.potential",
+          "statement": "Real output is compared with the reference rate of expansion and with the economy's own recent path, so a level is never read without its trend."
+        },
+        {
+          "id": "ad_as.separation",
+          "statement": "The demand-led and supply-led readings are separated by the joint behaviour of output and prices; a single series cannot distinguish them."
+        }
+      ],
+      "indicators": [
+        "GDPC1",
+        "PCEC96",
+        "GCEC1",
+        "NETEXC",
+        "INDPRO",
+        "CPIAUCSL",
+        "PCEPILFE",
+        "UNRATE"
+      ],
+      "horizons": {
+        "past": "The trajectory of real output against the reference rate of expansion, and the turning points in prices that mark each shift in the balance of demand and supply.",
+        "present": "The current position of output relative to trend, with prices confirming or contradicting the reading.",
+        "future": "Conditional on the balance between spending and capacity, whether output closes the gap to potential without a rise in prices, or prices rise with output short of potential."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 32,
+          "section": "Aggregate Demand",
+          "printed_page": 638
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 32,
+          "section": "Aggregate Supply",
+          "printed_page": 642
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 32,
+          "section": "Equilibrium in the AD-AS Model",
+          "printed_page": 647
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 32,
+          "section": "Changes in Equilibrium",
+          "printed_page": 647
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 8,
+          "section": "8.4 Steady-State Equilibrium",
+          "printed_page": 300
+        }
+      ]
+    },
+    {
+      "id": "growth_accounting",
+      "name": "Growth accounting and the sources of output growth",
+      "dimension": "growth",
+      "scope": [
+        "dimension",
+        "outlook"
+      ],
+      "question": "Is the economy growing because it has more of the things that produce output, or because it produces more from what it has?",
+      "mechanism": "Output is the product of labour, capital and total factor productivity. Growth in labour input and in capital can be separated from the growth of output per worker that neither of them explains. In the long run an economy cannot keep growing by adding capital alone, because diminishing returns to capital force the economy onto a steady state at which investment just replaces depreciation; sustained growth therefore requires something that does not diminish - technology, human capital or institutions.",
+      "rules": [
+        {
+          "id": "growth_accounting.decompose",
+          "statement": "Growth is decomposed into labour input, capital input and productivity before any judgement about its quality is made."
+        },
+        {
+          "id": "growth_accounting.diminishing_returns",
+          "statement": "Capital deepening without a rise in productivity is a transition towards a steady state, not a permanent increase in the growth rate."
+        },
+        {
+          "id": "growth_accounting.productive_vs_reallocation",
+          "statement": "Growth that comes from moving resources into their highest-value use is distinguished from growth that comes from raising the productivity of the resources already in use."
+        },
+        {
+          "id": "growth_accounting.labour_weight",
+          "statement": "The labour share of output is used to weigh the productivity series, so a change in the labour share is not read as a change in productivity."
+        }
+      ],
+      "indicators": [
+        "GDPC1",
+        "INDPRO",
+        "MANEMP",
+        "PCEC96",
+        "A191RL1Q225SBEA"
+      ],
+      "horizons": {
+        "past": "The path of output per worker, and whether the acceleration or slowdown of the late twentieth century survived into the current decade.",
+        "present": "Whether the current growth rate is being carried by more inputs or by more output per input.",
+        "future": "Conditional on whether the observed productivity trend persists, whether the growth rate can be sustained without the diminishing returns of capital accumulation."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 28,
+          "section": "Accounting for Growth",
+          "printed_page": 561
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 28,
+          "section": "Recent Fluctuations in the Average Rate of Productivity Growth",
+          "printed_page": 564
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 3,
+          "section": "3.1 Growth Accounting",
+          "printed_page": 77
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 2,
+          "section": "2.6 A First Look at Sustained Growth",
+          "printed_page": 55
+        }
+      ]
+    },
+    {
+      "id": "potential_output",
+      "name": "Potential output and the long-run growth trend",
+      "dimension": "growth",
+      "scope": [
+        "dimension",
+        "composite",
+        "outlook"
+      ],
+      "question": "How fast can this economy grow without generating inflation?",
+      "mechanism": "In the Solow model each worker adds capital until diminishing returns to capital have driven the marginal product of capital down to the rate of depreciation plus the rate of population growth. Output per worker then grows only with technological progress, at the rate g. That rate - the sum of labour-force growth and productivity growth - is the reference rate of expansion against which actual growth is measured; it is a model statement, not a promise.",
+      "rules": [
+        {
+          "id": "potential_output.reference",
+          "statement": "Growth is measured against a reference rate of expansion built from labour-force growth and productivity growth, and the reference is stated alongside the reading."
+        },
+        {
+          "id": "potential_output.steady_state",
+          "statement": "A growth rate persistently above the reference rate is read as a temporary gap closing, not as a permanently faster economy."
+        },
+        {
+          "id": "potential_output.technology",
+          "statement": "The long-run growth rate is treated as a technological question, not a policy variable: policies can change the transition, not the steady-state rate of technical progress."
+        },
+        {
+          "id": "potential_output.human_capital",
+          "statement": "Investment in human capital is recognised as capable of raising the steady-state rate of growth rather than only the level of output."
+        }
+      ],
+      "indicators": [
+        "GDPC1",
+        "INDPRO",
+        "MANEMP",
+        "A191RL1Q225SBEA"
+      ],
+      "horizons": {
+        "past": "How realised growth has compared with the reference rate over the cycle.",
+        "present": "Whether the economy is running above or below the rate its inputs can sustain.",
+        "future": "Conditional on productivity and labour supply, the rate at which the economy can grow without accumulating inflationary pressure."
+      },
+      "citations": [
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 2,
+          "section": "2.2 The Solow Model in Discrete Time",
+          "printed_page": 34
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 8,
+          "section": "8.4 Steady-State Equilibrium",
+          "printed_page": 300
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 10,
+          "section": "10.4 Neoclassical Growth with Physical and Human Capital",
+          "printed_page": 367
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 28,
+          "section": "Modern Economic Growth",
+          "printed_page": 554
+        }
+      ]
+    },
+    {
+      "id": "aggregate_expenditures",
+      "name": "The aggregate expenditures model",
+      "dimension": "growth",
+      "scope": [
+        "dimension",
+        "outlook"
+      ],
+      "question": "Is planned spending consistent with what is actually being produced?",
+      "mechanism": "Equilibrium output is the level at which planned spending equals output, so that inventories do not move unexpectedly. Because part of each additional unit of income is saved, a change in autonomous spending is multiplied by the reciprocal of the marginal propensity to spend. The gap between equilibrium output and full-employment output is the recessionary or inflationary expenditure gap that fiscal and monetary policy are aimed at.",
+      "rules": [
+        {
+          "id": "aggregate_expenditures.consistency",
+          "statement": "Output is read against the sum of planned consumption, investment, government purchases and net exports, so that an unexplained divergence is a signal rather than a residual."
+        },
+        {
+          "id": "aggregate_expenditures.gap",
+          "statement": "The distance between equilibrium and full-employment output is stated as an expenditure gap, with its direction stated as expansionary or contractionary."
+        },
+        {
+          "id": "aggregate_expenditures.multiplier",
+          "statement": "Any claim about the size of a policy impulse is scaled by the multiplier and by the marginal propensities, and the multiplier used is disclosed."
+        },
+        {
+          "id": "aggregate_expenditures.leakages",
+          "statement": "Leakages into saving, taxes and imports are subtracted from injections before any conclusion about the spending impulse is drawn."
+        }
+      ],
+      "indicators": [
+        "GDPC1",
+        "PCEC96",
+        "GCEC1",
+        "NETEXC",
+        "INDPRO"
+      ],
+      "horizons": {
+        "past": "The history of the expenditure gap and of the episodes in which inventories moved unexpectedly.",
+        "present": "Whether current output is consistent with current spending plans.",
+        "future": "Conditional on the marginal propensities and on the planned spending of the sectors, the size of the response to any change in autonomous spending."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 31,
+          "section": "Equilibrium GDP: C + Ig = GDP",
+          "printed_page": 617
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 31,
+          "section": "Changes in Equilibrium GDP and the Multiplier",
+          "printed_page": 621
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 31,
+          "section": "Equilibrium versus Full-Employment GDP",
+          "printed_page": 628
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 31,
+          "section": "Adding International Trade",
+          "printed_page": 622
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 31,
+          "section": "Adding the Public Sector",
+          "printed_page": 625
+        }
+      ]
+    },
+    {
+      "id": "labor_market_equilibrium",
+      "name": "Labour market equilibrium and the natural rate of unemployment",
+      "dimension": "labor",
+      "scope": [
+        "dimension",
+        "usd",
+        "outlook"
+      ],
+      "question": "Is the labour market tight or loose, and how much of the unemployment is cyclical?",
+      "mechanism": "The unemployment rate separates into frictional unemployment, which is the churn of job matching in a healthy economy, and cyclical unemployment, which is the shortfall of demand against the economy's productive capacity. Full employment does not mean zero unemployment; it means unemployment is at its natural rate. The unemployment rate is therefore read against its own trailing path and against the rate of claims, not against zero.",
+      "rules": [
+        {
+          "id": "labor_market_equilibrium.natural_rate",
+          "statement": "The unemployment rate is read against its own recent path, so a low rate is recognised as tight only relative to what this labour market has recently delivered."
+        },
+        {
+          "id": "labor_market_equilibrium.claims",
+          "statement": "Initial claims are used alongside the unemployment rate because the rate is a lagging series and the claims series turns first."
+        },
+        {
+          "id": "labor_market_equilibrium.cyclical",
+          "statement": "Unemployment above the natural rate is identified as cyclical and is read with the output gap rather than on its own."
+        },
+        {
+          "id": "labor_market_equilibrium.wages",
+          "statement": "Wage growth is read alongside employment because a falling unemployment rate with falling wage growth is not a tightening labour market."
+        }
+      ],
+      "indicators": [
+        "UNRATE",
+        "ICSA",
+        "MANEMP",
+        "DRCCLACBS",
+        "PAYEMS"
+      ],
+      "horizons": {
+        "past": "The path of unemployment against claims, and the turning points in the series that mark each cyclical swing.",
+        "present": "Where unemployment sits relative to its own recent path and whether claims confirm or contradict it.",
+        "future": "Conditional on demand, whether the cyclical component of unemployment is closing and whether wage pressure is building."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 29,
+          "section": "Unemployment",
+          "printed_page": 576
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 17,
+          "section": "A Purely Competitive Labor Market",
+          "printed_page": 332
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 26,
+          "section": "Uncertainty, Expectations, and Shocks",
+          "printed_page": 521
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 21,
+          "section": "21.2 Fertility, Mortality, and the Demographic Transition",
+          "printed_page": 729
+        }
+      ]
+    },
+    {
+      "id": "phillips_curve",
+      "name": "The inflation-unemployment relationship",
+      "dimension": "labor",
+      "scope": [
+        "dimension",
+        "inflation",
+        "usd",
+        "outlook"
+      ],
+      "question": "Is there a stable trade-off between inflation and unemployment, or has it broken down?",
+      "mechanism": "The short-run Phillips curve says that, for a given expected inflation, lower unemployment is associated with higher inflation, because an overheated labour market bids up wages. In the long run the curve is vertical: once expectations adjust, unemployment returns to its natural rate and only the inflation rate changes. The natural rate is not fixed, however; it moves with the structure of the economy and with the institutions that set wages.",
+      "rules": [
+        {
+          "id": "phillips_curve.short_run",
+          "statement": "A move along the short-run Phillips curve requires the inflation rate to be below the expected rate for the curve to be binding."
+        },
+        {
+          "id": "phillips_curve.long_run",
+          "statement": "Disinflation is judged as the gap between actual and expected inflation, not as a fall in the unemployment rate's natural level."
+        },
+        {
+          "id": "phillips_curve.stagflation",
+          "statement": "Rising inflation alongside rising unemployment is read as a supply shock, for which the short-run trade-off does not hold."
+        },
+        {
+          "id": "phillips_curve.moving_natural_rate",
+          "statement": "A persistent rise in unemployment with weak wage pressure is treated as a possible rise in the natural rate, not automatically as slack in the economy."
+        }
+      ],
+      "indicators": [
+        "UNRATE",
+        "CPIAUCSL",
+        "PCEPILFE",
+        "PCEPI",
+        "PAYEMS"
+      ],
+      "horizons": {
+        "past": "The historical relationship between the unemployment rate and the change in inflation, and the episodes in which it shifted.",
+        "present": "Whether the current readings sit on the short-run trade-off or on its long-run vertical branch.",
+        "future": "Conditional on expectations, whether disinflation can continue without unemployment rising back to its natural rate."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 38,
+          "section": "The Inflation-Unemployment Relationship",
+          "printed_page": 774
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 38,
+          "section": "The Long-Run Phillips Curve",
+          "printed_page": 778
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 29,
+          "section": "Does Inflation Affect Output?",
+          "printed_page": 588
+        }
+      ]
+    },
+    {
+      "id": "demographic_supply",
+      "name": "Demographic transition and the supply of labour",
+      "dimension": "labor",
+      "scope": [
+        "dimension",
+        "outlook"
+      ],
+      "question": "Is the labour force itself growing, shrinking or changing its composition?",
+      "mechanism": "As incomes rise, mortality falls before fertility does, so the dependency ratio rises before it falls: the demographic transition. The working-age share of the population, and the participation rate of that population, set the growth of the labour input to production. A change in either is a slow-moving but persistent change in the economy's capacity, and it is not reversed by any short-run policy.",
+      "rules": [
+        {
+          "id": "demographic_supply.dependency",
+          "statement": "The dependency ratio is treated as a structural drag on growth and on fiscal balance, separate from the business cycle."
+        },
+        {
+          "id": "demographic_supply.participation",
+          "statement": "A change in participation is distinguished from a change in the working-age population before the labour input is judged."
+        },
+        {
+          "id": "demographic_supply.durability",
+          "statement": "Demographic effects are given a long horizon; they are not read as a current-cycle signal."
+        }
+      ],
+      "indicators": [
+        "MANEMP",
+        "PAYEMS",
+        "GDPC1",
+        "UMCSENT"
+      ],
+      "horizons": {
+        "past": "The long decline in the dependency ratio that supported the growth of the working-age population, and its recent reversal.",
+        "present": "Whether labour-force growth is currently adding to or detracting from the economy's capacity.",
+        "future": "Conditional on fertility, mortality and participation, the trajectory of labour input over the coming decades."
+      },
+      "citations": [
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 21,
+          "section": "21.2 Fertility, Mortality, and the Demographic Transition",
+          "printed_page": 729
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 21,
+          "section": "21.3 Migration, Urbanization, and the Dual Economy",
+          "printed_page": 736
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 25,
+          "section": "Economic Effects of Immigration",
+          "printed_page": 504
+        }
+      ]
+    },
+    {
+      "id": "demand_pull_supply_push",
+      "name": "Demand-pull and cost-push inflation",
+      "dimension": "inflation",
+      "scope": [
+        "dimension",
+        "usd",
+        "outlook"
+      ],
+      "question": "Is inflation coming from too much spending or from the cost of producing?",
+      "mechanism": "Demand-pull inflation occurs when aggregate demand runs ahead of the economy's capacity, so firms raise prices to ration output. Cost-push inflation occurs when input prices - energy, wages, imported goods - rise faster than output prices can absorb, and it reduces real output as it raises the price level. The two have opposite consequences for output, and the policy response to each is different, so the distinction has to be made before anything is concluded.",
+      "rules": [
+        {
+          "id": "demand_pull_supply_push.distinguish",
+          "statement": "The source of the inflation is identified from the joint behaviour of output and prices before the reading is classified."
+        },
+        {
+          "id": "demand_pull_supply_push.anchored",
+          "statement": "Inflation is measured against the 2 per cent target for the headline and core price indexes, and against its own history for series with no stable anchor."
+        },
+        {
+          "id": "demand_pull_supply_push.core_vs_headline",
+          "statement": "Core inflation is read alongside headline inflation; a divergence is evidence that the pressure is in specific goods or energy rather than in the price level generally."
+        },
+        {
+          "id": "demand_pull_supply_push.persistence",
+          "statement": "Whether the inflation is persistent is judged from the direction of expectations and from wage growth, not from a single print."
+        }
+      ],
+      "indicators": [
+        "CPIAUCSL",
+        "PCEPILFE",
+        "CPILFESL",
+        "PCEPI",
+        "PPIACO",
+        "UNRATE"
+      ],
+      "horizons": {
+        "past": "The record of the inflation rate and of the episodes in which its source changed.",
+        "present": "The current rate against the target, with core and producer prices used to locate its source.",
+        "future": "Conditional on the source of the pressure, whether the rate converges towards the target or continues away from it."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 29,
+          "section": "Inflation",
+          "printed_page": 582
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 29,
+          "section": "Does Inflation Affect Output?",
+          "printed_page": 588
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 32,
+          "section": "Changes in Equilibrium",
+          "printed_page": 647
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 38,
+          "section": "Applying the Extended AD-AS Model",
+          "printed_page": 770
+        }
+      ]
+    },
+    {
+      "id": "money_and_prices",
+      "name": "Money, prices and the monetary view of inflation",
+      "dimension": "inflation",
+      "scope": [
+        "dimension",
+        "outlook"
+      ],
+      "question": "How much of the money stock's growth shows up in the price level?",
+      "mechanism": "Money is what the economy uses as a medium of exchange, and its quantity is set by the central bank together with the banking system's lending. If the money supply grows faster than real output, and the public holds money rather than interest-bearing assets, the excess has to be absorbed by higher prices. The relation is loose over short horizons, because money demand itself moves with uncertainty, and tighter over long horizons.",
+      "rules": [
+        {
+          "id": "money_and_prices.quantity",
+          "statement": "The growth of the money stock is compared with the growth of real output before the money stock is given any role in the price level."
+        },
+        {
+          "id": "money_and_prices.demand_shifts",
+          "statement": "Uncertainty is checked as a shift in money demand, because a flight into money raises the price level without any change in the money supply."
+        },
+        {
+          "id": "money_and_prices.horizon",
+          "statement": "The money-price relation is treated as a long-horizon relation and is not used to explain a single inflation print."
+        }
+      ],
+      "indicators": [
+        "M2SL",
+        "PCEPI",
+        "CPIAUCSL",
+        "FEDFUNDS",
+        "DGS10",
+        "NFCI"
+      ],
+      "horizons": {
+        "past": "The long-run relation between money growth and inflation, and the periods in which it broke down.",
+        "present": "The current growth of the money stock against nominal and real output growth.",
+        "future": "Conditional on money demand, whether current monetary expansion is likely to reach the price level."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 34,
+          "section": "What \"Backs\" the Money Supply?",
+          "printed_page": 687
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 39,
+          "section": "What Causes Macro Instability?",
+          "printed_page": 787
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 35,
+          "section": "The Banking System: Multiple-Deposit Expansion",
+          "printed_page": 710
+        }
+      ]
+    },
+    {
+      "id": "inflation_measurement",
+      "name": "Measuring output and prices",
+      "dimension": "inflation",
+      "scope": [
+        "dimension"
+      ],
+      "question": "Are the numbers being compared measured on the same basis?",
+      "mechanism": "National income accounting separates nominal measures from real ones by dividing by a price index; a change in the base year changes the weights without changing the economy. The consumer price index and the chain-weighted price index for GDP differ in coverage and in weighting, and the core price indexes strip out the components judged most volatile. Any comparison of two growth rates must first establish that both are real and both cover the same period.",
+      "rules": [
+        {
+          "id": "inflation_measurement.real_vs_nominal",
+          "statement": "Nominal and real measures are never compared; each growth rate is computed from the measure that is already in real terms."
+        },
+        {
+          "id": "inflation_measurement.frequency",
+          "statement": "Year-on-year and quarter-on-quarter changes are taken from the series' own publication frequency, so a monthly and a quarterly series are never given the same lag."
+        },
+        {
+          "id": "inflation_measurement.vintage",
+          "statement": "The observation date is recorded with every reading so that a later revision cannot silently change a past judgement."
+        }
+      ],
+      "indicators": [
+        "GDPC1",
+        "A191RL1Q225SBEA",
+        "CPIAUCSL",
+        "PCEPI",
+        "PCEPILFE",
+        "CPILFESL"
+      ],
+      "horizons": {
+        "past": "The recorded series and their measurement basis, with the vintage of each reading.",
+        "present": "The current reading, stated with its series identifier and observation date.",
+        "future": "Not applicable: the framework constrains how the data is read rather than what it predicts."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 27,
+          "section": "Measuring Domestic Output and National Income",
+          "printed_page": 531
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 29,
+          "section": "Inflation",
+          "printed_page": 582
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 3,
+          "section": "3.1 Growth Accounting",
+          "printed_page": 77
+        }
+      ]
+    },
+    {
+      "id": "consumption_function",
+      "name": "The income-consumption and income-saving relationships",
+      "dimension": "consumer",
+      "scope": [
+        "dimension",
+        "outlook"
+      ],
+      "question": "How much of an extra dollar of income does the household sector spend, and what moves that apart from income?",
+      "mechanism": "Disposable income is the main determinant of consumption, and the marginal propensity to consume is below one, so the remainder is saved. Wealth, the real interest rate, expectations of future income and price levels all shift the consumption function independently of current income. The paradox of thrift is the mechanism by which a fall in consumer confidence can cut output even though households are trying to save more.",
+      "rules": [
+        {
+          "id": "consumption_function.propensity",
+          "statement": "The marginal propensity to consume is disclosed with any claim about the size of a spending response."
+        },
+        {
+          "id": "consumption_function.nonincome",
+          "statement": "A change in consumption is not attributed to income unless income and the non-income determinants have been separated."
+        },
+        {
+          "id": "consumption_function.saving_rate",
+          "statement": "The saving rate is read alongside consumption, because a higher saving rate is a drag on current demand and a buffer against future shocks."
+        },
+        {
+          "id": "consumption_function.real_terms",
+          "statement": "Real consumption is used; nominal retail sales are read against their own history because they carry no stable anchor."
+        }
+      ],
+      "indicators": [
+        "PCEC96",
+        "DSPIC96",
+        "PSAVERT",
+        "RSXFS",
+        "UMCSENT"
+      ],
+      "horizons": {
+        "past": "The behaviour of consumption and saving through previous cycles, including the episodes in which saving rose as income fell.",
+        "present": "The current spending rate against real income and against the saving rate.",
+        "future": "Conditional on income growth and on confidence, whether spending continues or contracts with it."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 30,
+          "section": "The Income-Consumption and Income-Saving Relationships",
+          "printed_page": 595
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 30,
+          "section": "Nonincome Determinants of Consumption and Saving",
+          "printed_page": 600
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 7,
+          "section": "Applications and Extensions",
+          "printed_page": 146
+        }
+      ]
+    },
+    {
+      "id": "marginal_utility",
+      "name": "Utility maximisation and the demand curve",
+      "dimension": "consumer",
+      "scope": [
+        "dimension"
+      ],
+      "question": "What does a consumer's own revealed preference say about how much demand responds to price?",
+      "mechanism": "A consumer with a given income chooses the bundle that maximises total utility subject to a budget line, and buys more of a good as its price falls because the marginal utility of money falls. Diminishing marginal utility is what makes the demand curve slope downwards and what makes the willingness to pay for a second unit smaller than for the first. Elasticity measures how strongly quantity responds to price and is what connects a price change to a revenue change.",
+      "rules": [
+        {
+          "id": "marginal_utility.diminishing",
+          "statement": "Demand is read as price-elastic or price-inelastic only where the elasticity has been measured, not assumed."
+        },
+        {
+          "id": "marginal_utility.total_revenue",
+          "statement": "The total-revenue test is used to check an elasticity reading against the direction of observed revenue."
+        },
+        {
+          "id": "marginal_utility.budget",
+          "statement": "A change in consumption is read against real disposable income, so a change in purchasing power is not mistaken for a change in preference."
+        }
+      ],
+      "indicators": [
+        "RSXFS",
+        "DSPIC96",
+        "PCEC96",
+        "UMCSENT"
+      ],
+      "horizons": {
+        "past": "The observed relationship between prices and quantities in the stored series.",
+        "present": "The current spending and income readings on a real basis.",
+        "future": "Not applicable: the framework constrains how the demand side is read."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 7,
+          "section": "Theory of Consumer Behavior",
+          "printed_page": 142
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 6,
+          "section": "Price Elasticity of Demand",
+          "printed_page": 122
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 6,
+          "section": "The Total-Revenue Test",
+          "printed_page": 124
+        }
+      ]
+    },
+    {
+      "id": "behavioral_bias",
+      "name": "Behavioural economics: systematic errors and expectations",
+      "dimension": "consumer",
+      "scope": [
+        "dimension",
+        "surprise"
+      ],
+      "question": "Where should the analyst expect a stated preference to depart from a revealed one?",
+      "mechanism": "Behavioural economics documents departures from the rational-choice model that recur rather than being random errors: people use heuristics to economise on effort, weigh losses more heavily than gains, anchor on arbitrary references, and prefer the status quo. The relevant consequence for a terminal is that a data release and a survey of intentions are different kinds of evidence, and that the response to a surprise depends on which of those the market was actually reacting to.",
+      "rules": [
+        {
+          "id": "behavioral_bias.surprise_type",
+          "statement": "A data release is separated from a revision and from a change in expectations, because the market's response differs in each case."
+        },
+        {
+          "id": "behavioral_bias.weighting",
+          "statement": "Headline figures and the components behind them are reported together, since the public responds to the salient figure."
+        },
+        {
+          "id": "behavioral_bias.persistence",
+          "statement": "A bias is only used to explain a departure once the departure is itself measured."
+        }
+      ],
+      "indicators": [
+        "UMCSENT",
+        "CPIAUCSL",
+        "PCEPI",
+        "PAYEMS"
+      ],
+      "horizons": {
+        "past": "The record of how sentiment and reported expectations have diverged from revealed spending.",
+        "present": "The gap between stated intent and revealed behaviour in the current readings.",
+        "future": "Conditional on expectations, how much of the response to any data release can be attributed to the surprise itself."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 8,
+          "section": "Systematic Errors and the Origin of Behavioral Economics",
+          "printed_page": 160
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 8,
+          "section": "Prospect Theory",
+          "printed_page": 166
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 26,
+          "section": "Uncertainty, Expectations, and Shocks",
+          "printed_page": 521
+        }
+      ]
+    },
+    {
+      "id": "production_costs",
+      "name": "Production, costs and capacity",
+      "dimension": "business",
+      "scope": [
+        "dimension"
+      ],
+      "question": "Is the business sector operating close to its capacity, and what is happening to its costs?",
+      "mechanism": "In the short run some inputs are fixed, so output beyond the point where marginal product starts to fall is increasingly costly: the law of diminishing returns. Costs are divided into fixed, variable, average and marginal, and the marginal cost curve determines the firm's supply. Capacity utilisation is the observable form of the same question - how much of the installed capacity is in use - and it links the business dimension to the aggregate supply curve.",
+      "rules": [
+        {
+          "id": "production_costs.capacity",
+          "statement": "Activity and capacity utilisation are read together; strong output on low utilisation means idle capacity rather than pressure."
+        },
+        {
+          "id": "production_costs.marginal",
+          "statement": "A change in costs is read as a shift of the marginal cost curve, which moves aggregate supply."
+        },
+        {
+          "id": "production_costs.nominal",
+          "statement": "Nominal orders and output are read against their own history because they move with the price level."
+        }
+      ],
+      "indicators": [
+        "INDPRO",
+        "TCU",
+        "AMTMNO",
+        "DGORDER",
+        "NEWORDER",
+        "MANEMP"
+      ],
+      "horizons": {
+        "past": "The trajectory of output relative to capacity through previous cycles.",
+        "present": "The current utilisation reading and the level of new orders.",
+        "future": "Conditional on demand and on input costs, whether capacity is drawn into production or investment is deferred."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 9,
+          "section": "Short-Run Production Relationships",
+          "printed_page": 183
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 9,
+          "section": "Short-Run Production Costs",
+          "printed_page": 187
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 16,
+          "section": "Determinants of Resource Demand",
+          "printed_page": 316
+        }
+      ]
+    },
+    {
+      "id": "investment_demand",
+      "name": "The interest rate-investment relationship",
+      "dimension": "business",
+      "scope": [
+        "dimension",
+        "outlook"
+      ],
+      "question": "Is the level of investment spending explained by its expected return, or by something else?",
+      "mechanism": "Investment is undertaken when the expected rate of return exceeds the real interest rate, so the investment demand curve slopes downwards with respect to the real rate. Its position is set by the expected return on marginal projects and by the cost of the funds used. Because a plan that has already been started is sunk, the demand curve shifts rather than the point moving along it when the expected return changes, and investment is the most volatile component of aggregate demand.",
+      "rules": [
+        {
+          "id": "investment_demand.real_rate",
+          "statement": "The real interest rate is used, not the nominal rate, when the incentive to invest is the quantity being judged."
+        },
+        {
+          "id": "investment_demand.shift",
+          "statement": "A change in expected returns is read as a shift of the investment demand curve, not as a movement along it."
+        },
+        {
+          "id": "investment_demand.volatility",
+          "statement": "The volatility of investment is disclosed wherever it is used to explain an aggregate demand shift."
+        },
+        {
+          "id": "investment_demand.nominal",
+          "statement": "Nominal series such as new orders are read against their own history, because they carry the price level with them."
+        }
+      ],
+      "indicators": [
+        "NEWORDER",
+        "DGORDER",
+        "AMTMNO",
+        "INDPRO",
+        "DGS10",
+        "DFII10"
+      ],
+      "horizons": {
+        "past": "The history of orders and of their co-movement with the real interest rate.",
+        "present": "The current level of orders relative to their own history, with the real rate stated alongside.",
+        "future": "Conditional on the expected return on projects and on the real rate, the direction of investment spending."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 30,
+          "section": "The Interest-Rate-Investment Relationship",
+          "printed_page": 602
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 30,
+          "section": "Shifts of the Investment Demand Curve",
+          "printed_page": 605
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 15,
+          "section": "A Firm's Optimal Amount of R&D",
+          "printed_page": 296
+        }
+      ]
+    },
+    {
+      "id": "supply_determinants",
+      "name": "Determinants of aggregate supply",
+      "dimension": "business",
+      "scope": [
+        "dimension",
+        "outlook"
+      ],
+      "question": "What is moving the economy's productive capacity?",
+      "mechanism": "Aggregate supply shifts with input prices, with productivity and with the legal and institutional environment. Higher input prices raise the cost of production and reduce supply at every price level; higher productivity lowers it and increases supply; the legal and institutional environment - the rules governing how inputs are combined - shifts the whole schedule. The long-run aggregate supply curve is vertical at potential output.",
+      "rules": [
+        {
+          "id": "supply_determinants.inputs",
+          "statement": "Input prices are checked before productivity, because a supply shock and a productivity change have different policy implications."
+        },
+        {
+          "id": "supply_determinants.productivity",
+          "statement": "Productivity is read from output per unit of input, so that a rise in output caused by more inputs is not counted as a supply improvement."
+        },
+        {
+          "id": "supply_determinants.long_run",
+          "statement": "The long-run aggregate supply curve is treated as vertical at potential output, so a change in demand cannot raise output permanently."
+        }
+      ],
+      "indicators": [
+        "INDPRO",
+        "TCU",
+        "PPIACO",
+        "GDPC1",
+        "MANEMP"
+      ],
+      "horizons": {
+        "past": "The history of shifts in the supply curve, and of the input prices that caused them.",
+        "present": "Which of the three determinants is currently moving.",
+        "future": "Conditional on input prices and on productivity, whether the supply side permits demand to convert into output."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 32,
+          "section": "Changes in Aggregate Supply",
+          "printed_page": 645
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 38,
+          "section": "From Short Run to Long Run",
+          "printed_page": 768
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 11,
+          "section": "11.1 The AK Model Revisited",
+          "printed_page": 388
+        }
+      ]
+    },
+    {
+      "id": "money_market",
+      "name": "The demand for money and the equilibrium interest rate",
+      "dimension": "monetary",
+      "scope": [
+        "dimension",
+        "usd"
+      ],
+      "question": "What sets the interest rate, and what does the money market say about the stance of policy?",
+      "mechanism": "The interest rate is the price that equates the quantity of money people want to hold with the quantity the banking system has created. Money demand falls with the interest rate, because holding money instead of an interest-bearing asset has an opportunity cost. The central bank sets the quantity of money in the short run and the interest rate is then determined in the money market; the nominal policy rate is therefore a stance, and it has to be read against inflation to be judged as restrictive or accommodative.",
+      "rules": [
+        {
+          "id": "money_market.opportunity_cost",
+          "statement": "The stance of policy is measured on a real basis, as the nominal rate less inflation, against a stated neutral real rate."
+        },
+        {
+          "id": "money_market.money_growth",
+          "statement": "Money growth is read alongside the policy rate, because the quantity of money is what the central bank actually supplies."
+        },
+        {
+          "id": "money_market.missing_inflation",
+          "statement": "When no inflation reading is stored, the real policy rate is not formed; the nominal comparison is used and the substitution is disclosed."
+        }
+      ],
+      "indicators": [
+        "FEDFUNDS",
+        "M2SL",
+        "DGS2",
+        "DGS10",
+        "DFII10",
+        "CPIAUCSL"
+      ],
+      "horizons": {
+        "past": "The path of the policy rate and of the money stock, and the episodes in which they moved apart.",
+        "present": "The real policy rate against the neutral real rate assumption, disclosed with the inflation reading used.",
+        "future": "Conditional on inflation, whether the current nominal rate is likely to become more or less restrictive in real terms."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 36,
+          "section": "Interest Rates",
+          "printed_page": 717
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 36,
+          "section": "Tools of Monetary Policy",
+          "printed_page": 721
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 35,
+          "section": "The Monetary Multiplier",
+          "printed_page": 712
+        }
+      ]
+    },
+    {
+      "id": "monetary_transmission",
+      "name": "Monetary policy, real output and the price level",
+      "dimension": "monetary",
+      "scope": [
+        "dimension",
+        "usd",
+        "outlook"
+      ],
+      "question": "How does a change in the policy rate reach output and prices, and how long does it take?",
+      "mechanism": "An expansionary policy lowers the interest rate, which raises investment and interest-sensitive consumption, which raises aggregate demand, which raises output and the price level. The chain runs through several stages, each with its own lag, so the full effect of a policy change is spread over months and quarters rather than arriving at once. Restrictive policy works in reverse, and its effect is delayed in the same way.",
+      "rules": [
+        {
+          "id": "monetary_transmission.chain",
+          "statement": "The transmission chain is stated in full - policy rate, financial conditions, spending, output, prices - rather than a single step."
+        },
+        {
+          "id": "monetary_transmission.lags",
+          "statement": "The delay between a policy change and its effect on output is disclosed wherever the current reading is attributed to policy."
+        },
+        {
+          "id": "monetary_transmission.long_and_short",
+          "statement": "The long run and the short run are separated: in the long run monetary policy changes only the price level, not real output."
+        }
+      ],
+      "indicators": [
+        "FEDFUNDS",
+        "DGS2",
+        "DGS10",
+        "DFII10",
+        "NFCI",
+        "GDPC1",
+        "CPIAUCSL"
+      ],
+      "horizons": {
+        "past": "The sequence of policy changes and the output and price responses that followed them.",
+        "present": "Where the current stance sits in the chain, and how far the previous moves have already transmitted.",
+        "future": "Conditional on the lags in the chain, the timing and direction of the effect of the policy already in place."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 36,
+          "section": "Monetary Policy, Real GDP, and the Price Level",
+          "printed_page": 732
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 36,
+          "section": "Targeting the Federal Funds Rate",
+          "printed_page": 727
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 39,
+          "section": "Rules or Discretion?",
+          "printed_page": 795
+        }
+      ]
+    },
+    {
+      "id": "financial_pricing",
+      "name": "Financial economics: present value, risk and required return",
+      "dimension": "monetary",
+      "scope": [
+        "dimension",
+        "stability",
+        "usd"
+      ],
+      "question": "What does the price of a financial asset imply about the required return and the risk being priced?",
+      "mechanism": "The value of a future payment is its discounted present value, so the price of a bond moves inversely with the rate of return on it. Risky assets have to offer a higher average expected return than the risk-free rate to compensate for risk, and the security market line prices that compensation by the asset's beta. Financial conditions tighten when the required return rises, independently of what the central bank has done.",
+      "rules": [
+        {
+          "id": "financial_pricing.inverse",
+          "statement": "Falling bond prices are read as rising required returns; the two are never read the same way round."
+        },
+        {
+          "id": "financial_pricing.risk_premium",
+          "statement": "The spread between risky and risk-free rates is read as the price of risk, and the risk-free rate is subtracted before the spread is interpreted."
+        },
+        {
+          "id": "financial_pricing.conditions",
+          "statement": "Financial conditions are assessed from the whole set of rates and spreads, not from the policy rate alone."
+        }
+      ],
+      "indicators": [
+        "DGS2",
+        "DGS10",
+        "DFII10",
+        "BAMLH0A0HYM2",
+        "T10Y2Y",
+        "NFCI",
+        "STLFSI4"
+      ],
+      "horizons": {
+        "past": "The history of the term structure and of the spreads over the risk-free rate.",
+        "present": "The current level and shape of the curve, and the spreads that price credit risk.",
+        "future": "Conditional on the required return, the financing conditions facing households and firms."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 37,
+          "section": "Present Value",
+          "printed_page": 747
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 37,
+          "section": "Calculating Investment Returns",
+          "printed_page": 752
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 37,
+          "section": "Comparing Risky Investments",
+          "printed_page": 755
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 37,
+          "section": "The Security Market Line",
+          "printed_page": 757
+        }
+      ]
+    },
+    {
+      "id": "fiscal_policy",
+      "name": "Fiscal policy, deficits and public debt",
+      "dimension": "fiscal_trade",
+      "scope": [
+        "dimension",
+        "outlook"
+      ],
+      "question": "Is fiscal policy adding to, or subtracting from, aggregate demand, and what does the deficit do to the debt stock?",
+      "mechanism": "Expansionary fiscal policy raises aggregate demand either directly through government purchases or indirectly through tax cuts; contractionary policy does the reverse. Some of the effect leaks into imports and into higher interest rates, which crowd out private investment. Built-in stabilisers - progressive taxes and unemployment insurance - damp the cycle without any new decision, so the cyclically adjusted budget is the measure of discretionary policy. Persistent deficits accumulate into the public debt, which is a claim on future output.",
+      "rules": [
+        {
+          "id": "fiscal_policy.cyclically_adjusted",
+          "statement": "The budget balance is read on a cyclically adjusted basis, so an automatic stabiliser is not mistaken for discretionary policy."
+        },
+        {
+          "id": "fiscal_policy.leakages",
+          "statement": "The leakage into imports and into crowding out is stated wherever the size of a fiscal impulse is claimed."
+        },
+        {
+          "id": "fiscal_policy.timing",
+          "statement": "Implementation lags are disclosed, because the effect of a fiscal decision arrives after the cycle has often turned."
+        },
+        {
+          "id": "fiscal_policy.debt_stock",
+          "statement": "The change in the debt stock is stated alongside the flow deficit, because the stock is what the future has to service."
+        }
+      ],
+      "indicators": [
+        "GCEC1",
+        "MTSDS133FMS",
+        "GFDEBTN",
+        "BOPGSTB",
+        "NETEXC"
+      ],
+      "horizons": {
+        "past": "The path of the deficit and the debt stock, and of the fiscal decisions taken in each cycle.",
+        "present": "The current balance and its cyclical adjustment, and the change in the debt stock.",
+        "future": "Conditional on the persistence of the deficit, the path of the debt and the interest it will have to be serviced with."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 33,
+          "section": "Fiscal Policy and the AD-AS Model",
+          "printed_page": 660
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 33,
+          "section": "Built-In Stability",
+          "printed_page": 664
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 33,
+          "section": "The U.S. Public Debt",
+          "printed_page": 672
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 20,
+          "section": "Government Finance",
+          "printed_page": 401
+        }
+      ]
+    },
+    {
+      "id": "open_economy",
+      "name": "The open economy: net exports and exchange rates",
+      "dimension": "fiscal_trade",
+      "scope": [
+        "dimension",
+        "usd",
+        "outlook"
+      ],
+      "question": "Is the external sector adding to, or draining from, domestic demand, and what sets the exchange rate?",
+      "mechanism": "Net exports are the difference between what a country sells abroad and what it buys, and they are negative when domestic income rises faster than foreign income, because domestic buyers then import more. Under flexible exchange rates the rate is determined by the foreign-currency demand for a country's exports and its assets against its demand for foreign goods and assets; a faster-growing economy attracts capital, which raises the value of its currency and reduces its net exports. The balance of payments must balance in accounting terms, with the current account offset by the financial account.",
+      "rules": [
+        {
+          "id": "open_economy.net_exports",
+          "statement": "Net exports are read as a change in the annual balance, not as a level, so that a seasonal pattern is not read as a shift."
+        },
+        {
+          "id": "open_economy.rates",
+          "statement": "The exchange rate is read together with the interest rate differential, since the two move together in the determination of the currency's value."
+        },
+        {
+          "id": "open_economy.balance",
+          "statement": "The current account and the financial account are read as one balance, so that a deficit is identified as capital inflow rather than as an accounting failure."
+        },
+        {
+          "id": "open_economy.regime",
+          "statement": "The exchange-rate regime in force is disclosed, because a managed or fixed rate changes what a depreciation means."
+        }
+      ],
+      "indicators": [
+        "NETEXC",
+        "BOPGSTB",
+        "DGS2",
+        "DGS10",
+        "DTWEXBGS",
+        "PCEC96"
+      ],
+      "horizons": {
+        "past": "The history of the trade balance and of the currency's value against its own interest rate differential.",
+        "present": "The current external balance and the exchange rate reading.",
+        "future": "Conditional on the interest rate differential and on relative growth, the direction of the currency and of net exports."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 41,
+          "section": "The Balance of Payments",
+          "printed_page": 831
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 41,
+          "section": "Flexible Exchange Rates",
+          "printed_page": 834
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 31,
+          "section": "Adding International Trade",
+          "printed_page": 622
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 40,
+          "section": "The Economic Basis for Trade",
+          "printed_page": 806
+        }
+      ]
+    },
+    {
+      "id": "public_finance",
+      "name": "Public finance: expenditures, taxes and incidence",
+      "dimension": "fiscal_trade",
+      "scope": [
+        "dimension"
+      ],
+      "question": "Who bears the cost of the public sector's activities?",
+      "mechanism": "Government purchases and transfers are financed by tax revenues, and the distribution of the burden between producers and consumers of a taxed good depends on the elasticities of supply and demand rather than on the legal incidence. Progressive taxation redistributes income but changes the incentive to earn it, so the equality-efficiency trade-off is a real constraint rather than a slogan.",
+      "rules": [
+        {
+          "id": "public_finance.incidence",
+          "statement": "The incidence of a tax is judged from the elasticities of the taxed market, not from who the law names as the payer."
+        },
+        {
+          "id": "public_finance.redistribution",
+          "statement": "Redistribution is described separately from efficiency, because a measure can improve one and worsen the other."
+        }
+      ],
+      "indicators": [
+        "GCEC1",
+        "MTSDS133FMS",
+        "GFDEBTN",
+        "UMCSENT"
+      ],
+      "horizons": {
+        "past": "The record of the public sector's purchases and of the balance it has financed.",
+        "present": "The current level of government activity in the economy.",
+        "future": "Not applicable: the framework constrains how the fiscal readings are interpreted."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 20,
+          "section": "Government and the Circular Flow",
+          "printed_page": 400
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 20,
+          "section": "Tax Incidence and Efficiency Loss",
+          "printed_page": 409
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 23,
+          "section": "Equality versus Efficiency",
+          "printed_page": 462
+        }
+      ]
+    },
+    {
+      "id": "financial_instability",
+      "name": "Banking, leverage and financial instability",
+      "dimension": "stability",
+      "scope": [
+        "dimension",
+        "stability",
+        "usd"
+      ],
+      "question": "How much financial intermediation risk is the system carrying?",
+      "mechanism": "Banks create money by lending and are vulnerable to runs because their assets are long and illiquid while their liabilities are short and payable on demand. Leverage multiplies the equity cushion: a small fall in asset values can exhaust it. A financial crisis therefore arrives through the credit channel rather than through the money supply directly, and the early warning is in spreads, in funding markets and in the behaviour of lenders, not only in the level of output.",
+      "rules": [
+        {
+          "id": "financial_instability.spreads",
+          "statement": "Credit spreads are read against their own history and against the level at which credit conditions begin to bite, not only against their direction."
+        },
+        {
+          "id": "financial_instability.stress",
+          "statement": "Financial stress and financial conditions indexes are read as published reference points, so that a reading of zero means normal conditions."
+        },
+        {
+          "id": "financial_instability.early_warning",
+          "statement": "A strain signal in credit or funding is reported even when output is still strong, because the credit channel leads."
+        },
+        {
+          "id": "financial_instability.disclosure",
+          "statement": "The absence of a risk flag is described as the absence of a weak reading, not as the absence of risk."
+        }
+      ],
+      "indicators": [
+        "BAMLH0A0HYM2",
+        "NFCI",
+        "STLFSI4",
+        "T10Y2Y",
+        "DRCCLACBS",
+        "ICSA"
+      ],
+      "horizons": {
+        "past": "The record of spreads and stress through previous cycles, and the sequence in which they moved.",
+        "present": "The current level of spreads and stress against their reference points.",
+        "future": "Conditional on credit conditions, the exposure of households and firms to a further tightening."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 34,
+          "section": "The Financial Crisis of 2007 and 2008",
+          "printed_page": 693
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 35,
+          "section": "Banking, Leverage, and Financial Instability",
+          "printed_page": 713
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 4,
+          "section": "Market Failures in Competitive Markets",
+          "printed_page": 77
+        }
+      ]
+    },
+    {
+      "id": "business_cycle",
+      "name": "The business cycle and its phases",
+      "dimension": "stability",
+      "scope": [
+        "dimension",
+        "cycle",
+        "composite"
+      ],
+      "question": "Where is the economy in the cycle, and how do the phases differ in what they mean for output and prices?",
+      "mechanism": "The business cycle is the sequence of expansion, peak, contraction, trough and recovery that output and employment trace around a long-run trend. Durables are bought early in the cycle and postponed late in it, so their output turns before the output of nondurables. A contraction is not merely negative growth: it is a significant fall in real output that lasts more than a few months, and the standard definition is deliberately stricter than a negative quarter.",
+      "rules": [
+        {
+          "id": "business_cycle.definition",
+          "statement": "The platform's cycle labels are stated as its own analytical framework and are not presented as official determinations."
+        },
+        {
+          "id": "business_cycle.trend",
+          "statement": "Output is compared with its own trend before a phase is assigned, so a slow expansion is not read as a contraction."
+        },
+        {
+          "id": "business_cycle.leading",
+          "statement": "Durable-goods output and claims are used as the earlier turning points, because they lead the general economy."
+        }
+      ],
+      "indicators": [
+        "GDPC1",
+        "UNRATE",
+        "ICSA",
+        "INDPRO",
+        "PCEC96",
+        "A191RL1Q225SBEA"
+      ],
+      "horizons": {
+        "past": "The turning points of the cycle in the stored series and how long each phase lasted.",
+        "present": "The phase the current readings sit in, with the indicator that places them there named.",
+        "future": "Conditional on the leading indicators, the phase the economy is most likely to move into next."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 29,
+          "section": "The Business Cycle",
+          "printed_page": 573
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 17,
+          "section": "17.3 Application: Real Business Cycle Models",
+          "printed_page": 579
+        }
+      ]
+    },
+    {
+      "id": "externalities_institutions",
+      "name": "Market failures, externalities and institutions",
+      "dimension": "stability",
+      "scope": [
+        "dimension",
+        "stability",
+        "outlook"
+      ],
+      "question": "Which of the economy's results are set by prices alone, and which are set by the rules that surround them?",
+      "mechanism": "Prices allocate efficiently only when the costs and benefits of every action are borne by the party that causes them. Externalities, public goods and information failures break that condition, and the efficient quantity then differs from the market quantity. Institutions - the rules that govern contracts, property rights and political decision-making - determine how large those failures are and how much of the economy's performance they explain, independently of its endowments.",
+      "rules": [
+        {
+          "id": "externalities_institutions.proximate",
+          "statement": "Proximate causes - capital, labour, technology - are separated from fundamental causes before the source of a performance gap is named."
+        },
+        {
+          "id": "externalities_institutions.failure",
+          "statement": "Where a market failure is present, the market outcome is not read as the efficient outcome, and the size of the gap is stated."
+        },
+        {
+          "id": "externalities_institutions.institutions",
+          "statement": "Institutional quality is treated as a long-run determinant, not as a cycle signal."
+        }
+      ],
+      "indicators": [
+        "BAMLH0A0HYM2",
+        "NFCI",
+        "STLFSI4",
+        "T10Y2Y",
+        "GDPC1"
+      ],
+      "horizons": {
+        "past": "The record of how much of the economy's performance has been accounted for by its endowments rather than by its rules.",
+        "present": "The financial strains that are not explained by the current cycle.",
+        "future": "Conditional on institutional change, the long-run sources of growth and of stability."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 4,
+          "section": "Market Failures in Competitive Markets",
+          "printed_page": 77
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "section": "Public Goods",
+          "chapter": 4,
+          "printed_page": 82
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 4,
+          "section": "4.1 Proximate versus Fundamental Causes",
+          "printed_page": 109
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 22,
+          "section": "22.1 The Impact of Institutions on Long-Run Development",
+          "printed_page": 781
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 23,
+          "section": "23.1 Political Regimes and Economic Growth",
+          "printed_page": 832
+        }
+      ]
+    },
+    {
+      "id": "cycle_classification",
+      "name": "Classifying the cycle",
+      "dimension": null,
+      "scope": [
+        "cycle",
+        "composite"
+      ],
+      "question": "Which phase is the economy in, and how confident can the classification be?",
+      "mechanism": "The phase of the cycle determines the interpretation of every other reading: a weak reading in a contraction is different from a weak reading in an expansion, because the same number implies a different trajectory. The platform assigns a phase from the level of activity, the direction of travel and the position relative to trend, and it discloses the confidence attached to the assignment rather than presenting the phase as a fact.",
+      "rules": [
+        {
+          "id": "cycle_classification.level_and_direction",
+          "statement": "The level of activity and the direction of travel are reported separately, so a strong economy that is slowing is never described simply as strong."
+        },
+        {
+          "id": "cycle_classification.weak_recovery",
+          "statement": "A weak economy that is improving is classified as a recovery, because the trajectory is the actionable part of the reading."
+        },
+        {
+          "id": "cycle_classification.confidence",
+          "statement": "The confidence in the classification is reported alongside it, and falls when the data coverage falls."
+        }
+      ],
+      "indicators": [
+        "GDPC1",
+        "A191RL1Q225SBEA",
+        "UNRATE",
+        "ICSA",
+        "INDPRO",
+        "PCEC96"
+      ],
+      "horizons": {
+        "past": "The sequence of phases and the readings that marked each transition.",
+        "present": "The phase, the direction and the confidence in both.",
+        "future": "Conditional on the momentum, the phase the economy is moving into."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 29,
+          "section": "The Business Cycle",
+          "printed_page": 573
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 31,
+          "section": "Equilibrium versus Full-Employment GDP",
+          "printed_page": 628
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 17,
+          "section": "17.2 Equilibrium Growth under Uncertainty",
+          "printed_page": 571
+        }
+      ]
+    },
+    {
+      "id": "shocks_and_expectations",
+      "name": "Shocks, expectations and the surprise engine",
+      "dimension": null,
+      "scope": [
+        "surprise",
+        "outlook"
+      ],
+      "question": "Is a release a genuine surprise, and against what expectation was it measured?",
+      "mechanism": "A shock is an unexpected change that moves output and prices; what matters for the assessment is not the shock itself but the response of agents whose expectations it revises. Prices are sticky in the short run, so demand shocks move output rather than prices, and the adjustment of expectations to a repeated shock is what eventually moves the price level. A release that merely confirms an expected number is not evidence of a new shock, however large it is.",
+      "rules": [
+        {
+          "id": "shocks_and_expectations.normalise",
+          "statement": "A surprise is normalised by its own historical standard deviation, so that a large number and a large surprise are not confused."
+        },
+        {
+          "id": "shocks_and_expectations.against_expectation",
+          "statement": "The prior expectation is recorded with every surprise, and a release with no stored expectation is not scored."
+        },
+        {
+          "id": "shocks_and_expectations.stickiness",
+          "statement": "The direction of the response is judged by whether prices and output moved together, which distinguishes a demand from a supply shock."
+        },
+        {
+          "id": "shocks_and_expectations.recency",
+          "statement": "Recency is weighted explicitly, so that a stale release does not carry the same weight as the current one."
+        }
+      ],
+      "indicators": [
+        "GDPC1",
+        "UNRATE",
+        "CPIAUCSL",
+        "PCEPILFE",
+        "PCEC96",
+        "INDPRO"
+      ],
+      "horizons": {
+        "past": "The sequence of shocks and of the responses that followed them.",
+        "present": "The most recent releases, each measured against its expectation and weighted by recency.",
+        "future": "Conditional on the surprise and on the stickiness of prices, the direction the response is likely to take."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 26,
+          "section": "Uncertainty, Expectations, and Shocks",
+          "printed_page": 521
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 26,
+          "section": "How Sticky Are Prices?",
+          "printed_page": 525
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 16,
+          "section": "16.1 Dynamic Programming with Expectations",
+          "printed_page": 537
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 17,
+          "section": "17.3 Application: Real Business Cycle Models",
+          "printed_page": 579
+        }
+      ]
+    },
+    {
+      "id": "usd_fundamentals",
+      "name": "The dollar: fundamentals and the external balance",
+      "dimension": null,
+      "scope": [
+        "usd"
+      ],
+      "question": "What do the US fundamentals imply for the dollar, and how does that differ from what the market is pricing?",
+      "mechanism": "The dollar's fundamental value is set by the same real forces that set the economy's: relative growth, the real interest rate differential, inflation and the external balance. A higher real rate relative to the rest of the world raises the return on dollar assets and supports the currency; faster growth raises expected future demand for it. Market pricing can diverge from these fundamentals for long periods, so the two are reported separately rather than conflated.",
+      "rules": [
+        {
+          "id": "usd_fundamentals.separate",
+          "statement": "The fundamental reading and the observed market pricing are reported separately and never presented as the same thing."
+        },
+        {
+          "id": "usd_fundamentals.contributions",
+          "statement": "Each pillar's contribution to the composite is disclosed, so the driver of the reading is visible."
+        },
+        {
+          "id": "usd_fundamentals.real_rates",
+          "statement": "The rate comparison is made in real terms; nominal differentials are not read as the basis of a currency's value."
+        },
+        {
+          "id": "usd_fundamentals.directional",
+          "statement": "The currency reading is expressed as a direction and a strength, never as a price forecast."
+        }
+      ],
+      "indicators": [
+        "DTWEXBGS",
+        "FEDFUNDS",
+        "DGS2",
+        "DGS10",
+        "DFII10",
+        "NETEXC",
+        "BOPGSTB",
+        "T10Y2Y"
+      ],
+      "horizons": {
+        "past": "The history of the dollar index against the fundamental reading, and the periods in which the two diverged.",
+        "present": "The composite of the pillars with each contribution disclosed.",
+        "future": "Conditional on the relative real rates and growth, the direction in which the fundamentals point."
+      },
+      "citations": [
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 41,
+          "section": "Flexible Exchange Rates",
+          "printed_page": 834
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 41,
+          "section": "The Current Exchange Rate System: The Managed Float",
+          "printed_page": 844
+        },
+        {
+          "book": "mcconnell-econ-21e",
+          "chapter": 36,
+          "section": "Monetary Policy, Real GDP, and the Price Level",
+          "printed_page": 732
+        }
+      ]
+    },
+    {
+      "id": "long_run_development",
+      "name": "Structural change and the mechanics of long-run growth",
+      "dimension": null,
+      "scope": [
+        "outlook",
+        "composite"
+      ],
+      "question": "What structural changes are moving the economy's long-run capacity?",
+      "mechanism": "As income rises, the demand for agricultural products falls relative to manufactures and services, and labour moves out of agriculture, so aggregate productivity rises even if no single sector changes. The transition is non-linear because credit market imperfections trap poor economies in a low-income equilibrium; the big push and distance to the frontier are the mechanisms that let an economy escape it. The political economy of growth determines whether the institutions that support growth are maintained.",
+      "rules": [
+        {
+          "id": "long_run_development.reallocation",
+          "statement": "Productivity gains from reallocation are distinguished from gains within sectors."
+        },
+        {
+          "id": "long_run_development.traps",
+          "statement": "A persistent low-income equilibrium is read as a possible trap with credit market imperfections, not simply as slow growth."
+        },
+        {
+          "id": "long_run_development.horizon",
+          "statement": "Structural findings are given a decade-scale horizon and are not mixed into a cycle reading."
+        }
+      ],
+      "indicators": [
+        "GDPC1",
+        "INDPRO",
+        "MANEMP",
+        "A191RL1Q225SBEA"
+      ],
+      "horizons": {
+        "past": "The structural transformation of the economy and its effect on measured productivity.",
+        "present": "The current position of the economy along the structural transformation.",
+        "future": "Conditional on reallocation, credit and institutions, the long-run sources of the growth rate."
+      },
+      "citations": [
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 20,
+          "section": "20.1 Nonbalanced Growth: The Demand Side",
+          "printed_page": 697
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 21,
+          "section": "21.5 Multiple Equilibria from Aggregate Demand Externalities and the Big Push",
+          "printed_page": 752
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "chapter": 21,
+          "section": "21.6 Inequality, Credit Market Imperfections, and Human Capital",
+          "printed_page": 758
+        },
+        {
+          "book": "acemoglu-imeg-2009",
+          "label": "Epilogue",
+          "section": "Mechanics and Causes of Economic Growth",
+          "printed_page": 861
+        }
+      ]
+    }
+  ]
+}
