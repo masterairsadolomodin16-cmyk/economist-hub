@@ -73,7 +73,7 @@ printed decision terminal, so the screen and the document cannot disagree.
 | Route | What it answers |
 |---|---|
 | `/api/health` | Is the service alive. |
-| `/api/summary` | The decision strip, the USD regime, the scarcity read, the narrative and the ranked risks. |
+| `/api/summary` | The decision strip, the USD regime, the scarcity read, the narrative and the ranked risks - with the freshness of every source. |
 | `/api/dimensions` | The eight dimensions with their evidence and their citations. |
 | `/api/history?horizon=` | The recomputed health score and dimension series. |
 | `/api/charts`, `/api/chart/<key>` | The research charts, as the terminal's own Plotly figures. |
@@ -589,9 +589,11 @@ Economist Hub/
 │   ├── run_econ_bot.cmd       # ★ What one scheduled bot cycle runs
 │   ├── install_calendar_poll_task.ps1 # ★ Register the release-alert poller (Windows)
 │   ├── run_calendar_poll.cmd  # ★ What one scheduled calendar poll runs
+│   ├── install_macro_sync_task.ps1 # ★ Register the FRED refresher (Windows)
+│   ├── run_macro_sync.cmd      # ★ What one scheduled FRED refresh runs
 │   ├── prepare_github_publish.ps1 # ★ Prepare a public copy without the textbooks
 │   └── annual_regime_report.py # ★ Print the annual regime panel
-└── tests/                      # 424 pytest tests, fully offline
+└── tests/                      # 445 pytest tests, fully offline
 ```
 
 ---
@@ -666,6 +668,7 @@ contributing sources in `merged_sources`.
 
 ```bash
 python pipelines/sync_hub.py --mode macro              # FRED refresh (new prints + revisions)
+python pipelines/sync_hub.py --mode macro --fast       # the fast refresh: a 30-day window
 python pipelines/sync_hub.py --mode macro --full-history   # complete history audit
 python pipelines/sync_hub.py --mode calendar --interval 60 --iterations 0
 python pipelines/sync_hub.py --mode market
@@ -675,7 +678,29 @@ python pipelines/sync_hub.py --mode all --offline       # everything, from fixtu
 
 Useful flags: `--db PATH`, `--webhook-url URL`, `--dry-run`,
 `--alert-window-hours 24`, `--interval/--iterations`, `--no-export-parquet`,
-`--log-file FILE`, `--verbose`.
+`--log-file FILE`, `--verbose`, `--fast`, `--fred-lookback-days N`.
+
+---
+
+## Freshness - the hub keeps itself current
+
+The store is the truth; the terminal reads it fresh on every request and
+recomputes every reading from it. What keeps the store current is the sync
+cadence, and what lets you *check* it is the stamp every reading carries.
+
+| Source | Cadence | How it is refreshed |
+|---|---|---|
+| FRED macro series | every 15 min locally, every 5 min on the cloud | a short incremental pull (`--fast`) |
+| Market proxies (DXY, gold) | every 5 min | the bot's refresh, on the same engine |
+| Release calendar | every 5 min | the calendar sync |
+| Assessment, regime, annual panel | recomputed on every request | model estimates over the stored observations |
+
+The page looks again every minute and repaints itself **only when the
+evidence actually moved** - a new print, a revision, a new close, a new
+calendar event. The header carries the age of each source and a live marker;
+the Data Health view opens with the same evidence as a table.
+
+Full reference: [`docs/data-freshness.md`](docs/data-freshness.md).
 
 ---
 
@@ -683,17 +708,19 @@ Useful flags: `--db PATH`, `--webhook-url URL`, `--dry-run`,
 
 ### GitHub Actions
 
-`.github/workflows/macro_sync.yml` runs the macro sync daily, the calendar
-sync frequently, runs the test suite and commits the SQLite + parquet snapshot
-back to the repository. Add the secrets `FRED_API_KEY` and, optionally,
-`WEBHOOK_URL`.
+`.github/workflows/macro_sync.yml` runs the **fast refresh** every five
+minutes (calendar, market and a short FRED pull) and the **full refresh**
+daily at 06:10 UTC - the wider window, the curated parquet snapshot and the
+SQLite snapshot committed back to the repository. Add the secrets
+`FRED_API_KEY` and, optionally, `WEBHOOK_URL`.
 
 `.github/workflows/discord_bot.yml` is the **always-on runner**: every five
 minutes it polls the markets, reads the economy with the platform's own
 engine and posts the scenario updates and the session briefs to Discord -
 whether or not this laptop is awake. It needs three secrets (`FRED_API_KEY`,
 `WEBHOOK_URL`, `DISCORD_WEBHOOK_URL`) and seeds its own store on a cold
-runner.
+runner. Both workflows share one concurrency group, because they write the
+same store.
 
 Full reference: [`docs/github-actions-24x7.md`](docs/github-actions-24x7.md).
 
@@ -716,6 +743,16 @@ powershell -ExecutionPolicy Bypass -File scripts\install_session_alerts_task.ps1
 Each task runs every five minutes and stays quiet unless the session is an
 hour away, so the brief goes out exactly once per session. The run log is
 `data\session_alerts.log`. Remove the tasks again with `-Remove`.
+
+`scripts\install_macro_sync_task.ps1` registers the **macro refresher** -
+the FRED pull that keeps the readings on current data, every fifteen minutes:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install_macro_sync_task.ps1
+```
+
+The run log is `data\macro_sync.log`. Remove it again with `-Remove` once
+the cloud host refreshes the same store.
 
 The **economic bot** is scheduled the same way, and it is safe on a timer
 because the deduplication decides whether an alert is warranted, not the
@@ -751,7 +788,7 @@ Full reference: [`docs/economic-bot.md`](docs/economic-bot.md).
 python -m pytest tests -q
 ```
 
-**424 tests, no network access required.** They cover value parsing, the
+**445 tests, no network access required.** They cover value parsing, the
 polarity registry, the surprise engine and its advanced layer, both calendar
 connectors, cross-source de-duplication, revision detection, the USD regime
 scoring, the cross-asset module, the data-quality tiers, the migration runner,
@@ -776,7 +813,10 @@ answers, it carries every classified year, and it carries the fitted
 transmission when the daily history is stored), the **always-on host** (the
 workflow is scheduled, it carries the three secrets, it runs the bot and both
 briefs, it does not poll the calendar - one runner, one channel - and it
-seeds an empty store itself), the sync pipeline (including
+seeds an empty store itself), the **freshness evidence** (the stamp of every
+source, the fingerprint that moves when the evidence moves and not when a
+sync merely re-reads it, and the fast refresh's window), the sync pipeline
+(including
 "new actual → webhook"), the webhook dispatcher, the **interface vocabulary**
 (number precision, dates, badges, table alignment and the absence of raw
 Markdown), the **chart horizons** (a window must really rescale the plotted
@@ -799,6 +839,7 @@ The count above is the current one; the suite grows as the platform does.
 | `FRED_ECONOMIC_SERIES` | 34 economic series | comma separated series list |
 | `FRED_FULL_HISTORY` | `false` | pull the complete history instead of the trailing window |
 | `FRED_HISTORY_LOOKBACK_DAYS` | `120` | incremental window in days |
+| `FRED_FAST_LOOKBACK_DAYS` | `30` | the window the fast refresh (`--fast`) re-requests |
 | `DB_PATH` | `data/economist_hub.db` | SQLite location |
 | `CURATED_DIR` | `data/curated` | parquet snapshots |
 | `FIXTURES_DIR` | `data/fixtures` | offline fixtures |
