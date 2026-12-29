@@ -7,6 +7,10 @@ Two execution modes (plus a convenience ``market`` and ``all`` mode):
     of existing observations and refreshes the curated parquet snapshots.
     It pulls **both** the original macro series and the economic intelligence
     series (``settings.fred_macro_series`` + ``settings.fred_economic_series``).
+    ``--fred-lookback-days`` shortens the window a run re-requests, which is
+    what the fast scheduled refresh uses::
+
+        python pipelines/sync_hub.py --mode macro --fred-lookback-days 30
 
 ``--mode calendar``
     Fast polling loop for the live release calendar.  Detects newly populated
@@ -169,7 +173,13 @@ def _fetch_series(
             LOGGER.warning("[fred] %s failed: %s", series_id, exc)
             continue
         if not observations:
-            LOGGER.warning("[fred] %s returned no observations", series_id)
+            # Not a fault: a series that publishes less often than the window
+            # (quarterly GDP, annual debt) simply has nothing inside it.  The
+            # stored observations of that series stay as they are.
+            LOGGER.info(
+                "[fred] %s has no observation inside the window (it publishes less often)",
+                series_id,
+            )
             continue
         results.append(
             FetchedSeries(
@@ -281,7 +291,13 @@ def sync_macro(
 
     missing = [s for s in series_ids if s not in {f.series_id for f in fetched}]
     if missing:
-        report.notes.append(f"No observations returned for: {', '.join(missing)}")
+        # A series with nothing inside the window is not a failure: it simply
+        # publishes less often than the window (quarterly GDP, annual debt).
+        # Its stored observations stay as they are.
+        report.notes.append(
+            "No observation inside the window (these publish less often): "
+            f"{', '.join(missing)}"
+        )
 
     # The registry is persisted for every tracked series, not only for the
     # ones that answered - a series that has not reported yet still has a
@@ -693,6 +709,28 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--lookback-days", type=int, default=None)
     parser.add_argument(
+        "--fred-lookback-days",
+        type=int,
+        default=None,
+        help=(
+            "How many days of FRED history a --mode macro run re-requests.  A "
+            "short window (30 days) is the fast refresh: it is small, it "
+            "finds every new print and every revision of the recent past, and "
+            "it is what the scheduled refresh uses.  Omit it to use the "
+            "configured window (FRED_HISTORY_LOOKBACK_DAYS)."
+        ),
+    )
+    parser.add_argument(
+        "--fast",
+        action="store_true",
+        help=(
+            "The scheduled refresh: pull the macro series on the short window "
+            "(FRED_FAST_LOOKBACK_DAYS, 30 days by default) instead of the "
+            "configured one.  It finds every new print and every recent "
+            "revision at a fraction of the traffic."
+        ),
+    )
+    parser.add_argument(
         "--full-history",
         dest="full_history",
         action="store_true",
@@ -733,6 +771,10 @@ def _apply_overrides(settings: Settings, args: argparse.Namespace) -> Settings:
         changes["webhook_url"] = args.webhook_url
     if args.lookback_days is not None:
         changes["sync_lookback_days"] = args.lookback_days
+    if args.fred_lookback_days is not None:
+        changes["fred_history_lookback_days"] = args.fred_lookback_days
+    elif args.fast:
+        changes["fred_history_lookback_days"] = settings.fred_fast_lookback_days
     if args.full_history:
         changes["fred_full_history"] = True
     if args.export_parquet is not None:
