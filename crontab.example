@@ -1,0 +1,104 @@
+# ===========================================================================
+# Economist Hub - crontab examples for a VPS (Ubuntu/Debian)
+#
+# Install:   crontab -e
+# Inspect:   crontab -l
+#
+# Everything runs out of /opt/economist-hub with its own virtualenv so the
+# scheduler never depends on the login shell's PATH.
+# ===========================================================================
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PY=/opt/economist-hub/.venv/bin/python
+HUB=/opt/economist-hub
+LOGDIR=/var/log/economist-hub
+
+# --- 1. Daily macro sync ----------------------------------------------------
+# FRED refresh: new prints, revisions and the curated parquet snapshot.
+# 06:10 UTC = 14:10 Manila / 01:10 New York - after the US data releases.
+10 6 * * * cd $HUB && $PY pipelines/sync_hub.py --mode macro --verbose >> $LOGDIR/macro.log 2>&1
+
+# --- 2. Fast calendar poll --------------------------------------------------
+# Every minute during the US session and the hour around it (13:00-21:00 UTC).
+# This is the mode that fires the release webhooks.
+* 13-21 * * * cd $HUB && $PY pipelines/sync_hub.py --mode calendar --verbose >> $LOGDIR/calendar.log 2>&1
+# Hourly outside the active window (cheap safety net for late releases).
+0 * * * * cd $HUB && $PY pipelines/sync_hub.py --mode calendar >> $LOGDIR/calendar_hourly.log 2>&1
+
+# --- 3. Market proxy refresh ------------------------------------------------
+# DXY / UUP / EURUSD / 2Y / 10Y on a 5 minute cadence.
+*/5 * * * * cd $HUB && $PY pipelines/sync_hub.py --mode market >> $LOGDIR/market.log 2>&1
+
+# --- 4. Session briefs ------------------------------------------------------
+# The USD condition brief before the Tokyo and the New York session.
+# The brief is only sent an hour before the session opens (and for half an
+# hour after that), so running it on a timer is safe: it sends exactly one
+# brief per session and stays quiet at every other run.  The times come from
+# the IANA zones, so a daylight-saving change cannot shift them.
+*/5 * * * * cd $HUB && $PY -m pipelines.session_alerts --session tokyo >> $LOGDIR/session_tokyo.log 2>&1
+*/5 * * * * cd $HUB && $PY -m pipelines.session_alerts --session newyork >> $LOGDIR/session_newyork.log 2>&1
+
+# --- 5. The economic bot ----------------------------------------------------
+# Live USD economic scenario updates to Discord.
+# The bot is safe on a timer: its deduplication decides whether an alert is
+# warranted, not the schedule, so a run that finds nothing new sends nothing.
+*/5 * * * * cd $HUB && $PY -m pipelines.econ_bot --once >> $LOGDIR/econ_bot.log 2>&1
+
+# --- 6. Keep the log directory tidy ----------------------------------------
+0 4 * * * find $LOGDIR -name "*.log" -type f -mtime +14 -delete
+
+# ---------------------------------------------------------------------------
+# Alternative: a single always-on poller instead of cron
+#
+#   cd /opt/economist-hub && \
+#   .venv/bin/python pipelines/sync_hub.py --mode calendar --interval 60 --iterations 0
+#
+# Run it under systemd:
+#
+#   [Unit]
+#   Description=Economist Hub calendar poller
+#   After=network-online.target
+#
+#   [Service]
+#   WorkingDirectory=/opt/economist-hub
+#   ExecStart=/opt/economist-hub/.venv/bin/python pipelines/sync_hub.py \
+#             --mode calendar --interval 60 --iterations 0
+#   Restart=always
+#   RestartSec=30
+#
+#   [Install]
+#   WantedBy=multi-user.target
+#
+# The same pattern fits the session briefs and the economic bot, and is the
+# cheaper way to run them on a VPS: one long-lived process that wakes on its
+# own cadence instead of a timer that starts Python every five minutes.
+#
+#   [Unit]
+#   Description=Economist Hub session briefs
+#   After=network-online.target
+#
+#   [Service]
+#   WorkingDirectory=/opt/economist-hub
+#   ExecStart=/opt/economist-hub/.venv/bin/python -m pipelines.session_alerts --watch
+#   Restart=always
+#   RestartSec=30
+#
+#   [Install]
+#   WantedBy=multi-user.target
+#
+# ... and for the economic bot, which polls every 300 seconds by default:
+#
+#   [Unit]
+#   Description=Economist Hub economic bot
+#   After=network-online.target
+#
+#   [Service]
+#   WorkingDirectory=/opt/economist-hub
+#   ExecStart=/opt/economist-hub/.venv/bin/python -m pipelines.econ_bot --watch
+#   Restart=always
+#   RestartSec=30
+#
+#   [Install]
+#   WantedBy=multi-user.target
+# ---------------------------------------------------------------------------
