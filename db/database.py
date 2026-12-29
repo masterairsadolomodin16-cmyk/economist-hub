@@ -12,6 +12,7 @@ Design notes
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 from dataclasses import dataclass, field
@@ -856,4 +857,115 @@ class Database:
             "calendar_events": _count("calendar_events"),
             "market_quotes": _count("market_quotes"),
             "last_sync": dict(last) if last else None,
+        }
+
+    # ------------------------------------------------------------------
+    def freshness(self) -> dict[str, Any]:
+        """When each source was last refreshed, and how current it is.
+
+        The terminal has to answer "is this still true today?" without the
+        reader having to trust the screen.  This is the evidence: the last
+        run of every sync mode, the newest observation stored for the macro
+        series, the market quotes and the daily market history, and the next
+        release still to come.
+
+        The market stamp is deliberately the **least** fresh quote of the set,
+        not the freshest: a screen that shows four proxies is only as fresh
+        as its stalest one.
+        """
+        runs: dict[str, dict[str, Any]] = {}
+        for row in self.conn.execute(
+            "SELECT mode, started_at, finished_at, status FROM sync_runs ORDER BY run_id DESC"
+        ).fetchall():
+            runs.setdefault(str(row["mode"]), dict(row))
+
+        def _scalar(sql: str) -> Any:
+            row = self.conn.execute(sql).fetchone()
+            return row[0] if row and row[0] is not None else None
+
+        quotes = self.conn.execute(
+            "SELECT symbol, name, proxy_for, value, as_of, updated_at FROM market_quotes"
+        ).fetchall()
+        quote_rows = [dict(row) for row in quotes]
+        oldest_quote = min(
+            (row["as_of"] for row in quote_rows if row.get("as_of")),
+            default=None,
+        )
+
+        upcoming = self.conn.execute(
+            "SELECT COUNT(*) AS c FROM calendar_events WHERE status = 'upcoming'"
+        ).fetchone()
+
+        macro_run = runs.get("macro") or {}
+        market_run = runs.get("market") or {}
+        calendar_run = runs.get("calendar") or {}
+        # A combined run ("all") covers every source, so it is the stamp for
+        # each of them when a source has no run of its own.
+        combined = runs.get("all") or {}
+        macro_run = macro_run or combined
+        market_run = market_run or combined
+        calendar_run = calendar_run or combined
+        # The bot refreshes the market inside its own cycle, so the quotes
+        # carry the stamp of that refresh; a market run on its own is the
+        # other way the market is refreshed.  The later of the two is the
+        # truth.
+        quote_refreshed = _scalar("SELECT MAX(updated_at) FROM market_quotes")
+        market_refreshed = max(
+            [stamp for stamp in (market_run.get("finished_at"), quote_refreshed) if stamp],
+            default="",
+        )
+        newest_vintage = _scalar("SELECT MAX(vintage_date) FROM macro_series")
+        stamp = {
+            "macro": {
+                "last_run": macro_run.get("finished_at") or "",
+                "last_run_status": macro_run.get("status") or "",
+                "newest_observation": _scalar("SELECT MAX(obs_date) FROM macro_series"),
+                "newest_vintage": newest_vintage,
+                "last_fetched": _scalar("SELECT MAX(fetched_at) FROM macro_series"),
+                "observations": _scalar("SELECT COUNT(*) FROM macro_series"),
+                "series": len(self.all_macro_series_ids()),
+            },
+            "market": {
+                "last_run": market_refreshed,
+                "last_run_status": market_run.get("status") or "",
+                "oldest_quote_as_of": oldest_quote or "",
+                "newest_close": _scalar("SELECT MAX(obs_date) FROM market_history"),
+                "quotes": quote_rows,
+            },
+            "calendar": {
+                "last_run": calendar_run.get("finished_at") or "",
+                "last_run_status": calendar_run.get("status") or "",
+                "events": _scalar("SELECT COUNT(*) FROM calendar_events"),
+                "upcoming": int(upcoming["c"]) if upcoming else 0,
+            },
+        }
+        # The fingerprint changes when the *stored evidence* changes - a new
+        # print, a revision, a new close, a new calendar event - and not when
+        # a sync merely re-verifies what is already there.  The screen uses
+        # it to decide whether anything on it needs repainting.
+        fingerprint = hashlib.sha256(
+            json.dumps(
+                {
+                    "macro": [
+                        stamp["macro"]["newest_observation"],
+                        stamp["macro"]["newest_vintage"],
+                        stamp["macro"]["observations"],
+                    ],
+                    "market": [
+                        stamp["market"]["oldest_quote_as_of"],
+                        stamp["market"]["newest_close"],
+                    ],
+                    "calendar": [
+                        stamp["calendar"]["events"],
+                        stamp["calendar"]["upcoming"],
+                    ],
+                },
+                sort_keys=True,
+            ).encode("utf-8")
+        ).hexdigest()[:16]
+        return {
+            "checked_at": utcnow_iso(),
+            "fingerprint": fingerprint,
+            **stamp,
+            "modes": runs,
         }
