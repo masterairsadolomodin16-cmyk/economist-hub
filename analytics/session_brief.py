@@ -327,11 +327,20 @@ def build_session_brief(
     )
 
     window_end = now + timedelta(hours=look_ahead_hours)
+    # The window is anchored to the moment the brief is *about*, not to the
+    # wall clock: a runner that wakes a little late must still see the
+    # releases that are due, and a brief prepared for a session must not
+    # depend on what time it happens to be when it is built.
+    since = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    until = window_end.strftime("%Y-%m-%dT%H:%M:%SZ")
     upcoming = [
         event
-        for event in db.upcoming_events(currency=settings.currency, limit=60)
-        if str(event.get("release_time_utc") or "") >= now.strftime("%Y-%m-%dT%H:%M:%SZ")
-        and str(event.get("release_time_utc") or "") <= window_end.strftime("%Y-%m-%dT%H:%M:%SZ")
+        for event in db.upcoming_events(
+            currency=settings.currency,
+            now=since,
+            limit=60,
+        )
+        if str(event.get("release_time_utc") or "") <= until
     ]
     watch = [
         _watch_row(event)
