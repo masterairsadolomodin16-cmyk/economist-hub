@@ -75,6 +75,7 @@ def freshness(db: Database, settings: Settings) -> dict[str, Any]:
             {
                 "key": "macro",
                 "label": "FRED macro series",
+                "short": "FRED",
                 "refreshed_at": macro.get("last_run") or "",
                 "status": macro.get("last_run_status") or "",
                 "as_of": macro.get("newest_observation") or "",
@@ -86,6 +87,7 @@ def freshness(db: Database, settings: Settings) -> dict[str, Any]:
             {
                 "key": "market",
                 "label": "Market proxies (DXY, gold)",
+                "short": "Market",
                 "refreshed_at": market.get("last_run") or "",
                 "status": market.get("last_run_status") or "",
                 "as_of": market.get("oldest_quote_as_of") or "",
@@ -97,6 +99,7 @@ def freshness(db: Database, settings: Settings) -> dict[str, Any]:
             {
                 "key": "calendar",
                 "label": "Release calendar",
+                "short": "Calendar",
                 "refreshed_at": calendar.get("last_run") or "",
                 "status": calendar.get("last_run_status") or "",
                 "as_of": calendar.get("last_run") or "",
