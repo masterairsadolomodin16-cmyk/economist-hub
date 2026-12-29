@@ -1,0 +1,3387 @@
+{
+ "id": "mcconnell-econ-21e",
+ "title": "Economics: Principles, Problems, and Policies",
+ "authors": [
+  "Campbell R. McConnell",
+  "Stanley L. Brue",
+  "Sean M. Flynn"
+ ],
+ "edition": "Twenty-First Edition",
+ "publisher": "McGraw-Hill Education",
+ "year": 2018,
+ "isbn": "978-1-259-72322-3",
+ "file": "reference/textbooks/McConnell Brue Flynn - Economics 21st Edition.pdf",
+ "page_count": 983,
+ "printed_to_pdf_offset": 36,
+ "note": "Structural metadata only - part, chapter and section titles with page numbers, so an assessment can cite a page that can be opened. No passage of the copyrighted work is reproduced.",
+ "parts": [
+  {
+   "number": 1,
+   "title": "Introduction to Economics and the Economy",
+   "label": "ONE",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 1,
+     "title": "Limits, Alternatives, and Choices",
+     "printed_page": 2,
+     "pdf_page": 38,
+     "sections": [
+      {
+       "label": null,
+       "title": "The Economic Perspective",
+       "printed_page": 3,
+       "pdf_page": 39,
+       "subheadings": [
+        "Scarcity and Choice/Purposeful Behavior/Marginal Analysis: Comparing Benefits and Costs"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Theories, Principles, and Models",
+       "printed_page": 4,
+       "pdf_page": 40
+      },
+      {
+       "label": null,
+       "title": "Microeconomics and Macroeconomics",
+       "printed_page": 5,
+       "pdf_page": 41,
+       "subheadings": [
+        "Microeconomics/Macroeconomics/Positive and Normative Economics"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Individual’s Economizing Problem",
+       "printed_page": 6,
+       "pdf_page": 42,
+       "subheadings": [
+        "Limited Income/Unlimited Wants/A Budget Line"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Society’s Economizing Problem",
+       "printed_page": 9,
+       "pdf_page": 45,
+       "subheadings": [
+        "Scarce Resources/Resource Categories"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Production Possibilities Model",
+       "printed_page": 9,
+       "pdf_page": 45,
+       "subheadings": [
+        "Production Possibilities Table/Production Possibilities Curve/Law of Increasing Opportunity Costs/Optimal Allocation"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Unemployment, Growth, and the Future",
+       "printed_page": 13,
+       "pdf_page": 49,
+       "subheadings": [
+        "A Growing Economy/Present Choices and Future Possibilities/A Qualification: International Trade"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Free for All?",
+       "printed_page": 3,
+       "pdf_page": 39
+      },
+      {
+       "kind": "Consider This",
+       "title": "Fast-Food Lines",
+       "printed_page": 4,
+       "pdf_page": 40
+      },
+      {
+       "kind": "Consider This",
+       "title": "Did Zuckerberg, Seacrest, and Swift Make Bad Choices?",
+       "printed_page": 8,
+       "pdf_page": 44
+      },
+      {
+       "kind": "Consider This",
+       "title": "The Economics of War",
+       "printed_page": 12,
+       "pdf_page": 48
+      },
+      {
+       "kind": "Last Word",
+       "title": "Pitfalls to Sound Economic Reasoning",
+       "printed_page": 16,
+       "pdf_page": 52
+      }
+     ],
+     "appendix": {
+      "title": "Graphs and Their Meaning",
+      "printed_page": 21,
+      "pdf_page": 57
+     }
+    },
+    {
+     "number": 2,
+     "title": "The Market System and the Circular Flow",
+     "printed_page": 27,
+     "pdf_page": 63,
+     "sections": [
+      {
+       "label": null,
+       "title": "Economic Systems",
+       "printed_page": 27,
+       "pdf_page": 63,
+       "subheadings": [
+        "Laissez-Faire Capitalism/The Command System/ The Market System"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Characteristics of the Market System",
+       "printed_page": 29,
+       "pdf_page": 65,
+       "subheadings": [
+        "Private Property/Freedom of Enterprise and Choice/ Self-Interest/Competition/Markets and Prices/ Technology and Capital Goods/Specialization/Use of Money/Active, but Limited, Government"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Five Fundamental Questions",
+       "printed_page": 32,
+       "pdf_page": 68,
+       "subheadings": [
+        "What Will Be Produced?/How Will the Goods and Services Be Produced?/Who Will Get the Output?/How Will the System Accommodate Change?/How Will the System Promote Progress?"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The “Invisible Hand”",
+       "printed_page": 36,
+       "pdf_page": 72,
+       "subheadings": [
+        "The Demise of the Command Systems/The Incentive Problem"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Circular Flow Model",
+       "printed_page": 37,
+       "pdf_page": 73,
+       "subheadings": [
+        "Households/Businesses/Product Market/Resource Market"
+       ]
+      },
+      {
+       "label": null,
+       "title": "How the Market System Deals with Risk",
+       "printed_page": 39,
+       "pdf_page": 75,
+       "subheadings": [
+        "The Profit System/Shielding Employees and Suppliers from Business Risk/Benefits of Restricting Business Risk to Owners"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "McHits and McMisses",
+       "printed_page": 33,
+       "pdf_page": 69
+      },
+      {
+       "kind": "Consider This",
+       "title": "The Two Koreas",
+       "printed_page": 37,
+       "pdf_page": 73
+      },
+      {
+       "kind": "Consider This",
+       "title": "Insurance",
+       "printed_page": 40,
+       "pdf_page": 76
+      },
+      {
+       "kind": "Last Word",
+       "title": "Shuffling the Deck",
+       "printed_page": 41,
+       "pdf_page": 77
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Price, Quantity, and Efficiency",
+   "label": "TWO",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 3,
+     "title": "Demand, Supply, and Market Equilibrium",
+     "printed_page": 47,
+     "pdf_page": 83,
+     "sections": [
+      {
+       "label": null,
+       "title": "Markets",
+       "printed_page": 48,
+       "pdf_page": 84
+      },
+      {
+       "label": null,
+       "title": "Demand",
+       "printed_page": 48,
+       "pdf_page": 84,
+       "subheadings": [
+        "Law of Demand/The Demand Curve/Market Demand/ Changes in Demand/Changes in Quantity Demanded"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Supply",
+       "printed_page": 53,
+       "pdf_page": 89,
+       "subheadings": [
+        "Law of Supply/The Supply Curve/Market Supply/Determinants of Supply/Changes in Supply/Changes in Quantity Supplied"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Market Equilibrium",
+       "printed_page": 56,
+       "pdf_page": 92,
+       "subheadings": [
+        "Equilibrium Price and Quantity/Rationing Function of Prices/Efficient Allocation"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Changes in Supply, Demand, and Equilibrium",
+       "printed_page": 58,
+       "pdf_page": 94,
+       "subheadings": [
+        "Changes in Demand/Changes in Supply/Complex Cases"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Application: Government-Set Prices",
+       "printed_page": 60,
+       "pdf_page": 96,
+       "subheadings": [
+        "Price Ceilings on Gasoline/Rent Controls/Price Floors on Wheat"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Uber and Dynamic Pricing",
+       "printed_page": 58,
+       "pdf_page": 94
+      },
+      {
+       "kind": "Consider This",
+       "title": "Salsa and Coffee Beans",
+       "printed_page": 60,
+       "pdf_page": 96
+      },
+      {
+       "kind": "Last Word",
+       "title": "Student Loans and Tuition Costs",
+       "printed_page": 62,
+       "pdf_page": 98
+      }
+     ],
+     "appendix": {
+      "title": "Additional Examples of Supply and Demand",
+      "printed_page": 69,
+      "pdf_page": 105
+     }
+    },
+    {
+     "number": 4,
+     "title": "Market Failures: Public Goods and Externalities",
+     "printed_page": 76,
+     "pdf_page": 112,
+     "sections": [
+      {
+       "label": null,
+       "title": "Market Failures in Competitive Markets",
+       "printed_page": 77,
+       "pdf_page": 113,
+       "subheadings": [
+        "Demand-Side Market Failures/Supply-Side Market Failures"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Efficiently Functioning Markets",
+       "printed_page": 77,
+       "pdf_page": 113,
+       "subheadings": [
+        "Consumer Surplus/Producer Surplus/Efficiency Revisited/Efficiency Losses (or Deadweight Losses)"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Public Goods",
+       "printed_page": 82,
+       "pdf_page": 118,
+       "subheadings": [
+        "Private Goods Characteristics/Public Goods Characteristics/Optimal Quantity of a Public Good/Demand for Public Goods/Comparing MB and MC/Cost-Benefit Analysis/Quasi-Public Goods/The Reallocation Process"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Externalities",
+       "printed_page": 88,
+       "pdf_page": 124,
+       "subheadings": [
+        "Negative Externalities/Positive Externalities/ Government Intervention/"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Society’s Optimal Amount of Externality Reduction",
+       "printed_page": 91,
+       "pdf_page": 127,
+       "subheadings": [
+        "MC, MB, and Equilibrium Quantity/Shifts in Locations of the Curves/Government’s Role in the Economy"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Street Entertainers",
+       "printed_page": 84,
+       "pdf_page": 120
+      },
+      {
+       "kind": "Consider This",
+       "title": "Responding to Digital Free Riding",
+       "printed_page": 85,
+       "pdf_page": 121
+      },
+      {
+       "kind": "Consider This",
+       "title": "The Fable of the Bees",
+       "printed_page": 90,
+       "pdf_page": 126
+      },
+      {
+       "kind": "Last Word",
+       "title": "Carbon Dioxide Emissions, Cap and Trade, and Carbon Taxes",
+       "printed_page": 93,
+       "pdf_page": 129
+      }
+     ],
+     "appendix": {
+      "title": "Information Failures",
+      "printed_page": 98,
+      "pdf_page": 134
+     }
+    },
+    {
+     "number": 5,
+     "title": "Government’s Role and Government Failure",
+     "printed_page": 102,
+     "pdf_page": 138,
+     "sections": [
+      {
+       "label": null,
+       "title": "Government’s Economic Role",
+       "printed_page": 102,
+       "pdf_page": 138,
+       "subheadings": [
+        "Government’s Right to Coerce/The Problem of Directing and Managing Government"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Government Failure",
+       "printed_page": 104,
+       "pdf_page": 140,
+       "subheadings": [
+        "Representative Democracy and the Principal-Agent Problem/Clear Benefits, Hidden Costs/Unfunded Liabilities/Chronic Budget Deficits/Misdirection of Stabilization Policy/Limited and Bundled Choice/ Bureaucracy and Inefficiency/Inefficient Regulation and Intervention/Corruption/Imperfect Institutions"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Does Big Government Equal Bad Government?",
+       "printed_page": 103,
+       "pdf_page": 139
+      },
+      {
+       "kind": "Consider This",
+       "title": "Mohair and the Collective Action Problem",
+       "printed_page": 105,
+       "pdf_page": 141
+      },
+      {
+       "kind": "Consider This",
+       "title": "Government, Scofflaw",
+       "printed_page": 108,
+       "pdf_page": 144
+      },
+      {
+       "kind": "Last Word",
+       "title": "“Government Failure” in the News",
+       "printed_page": 112,
+       "pdf_page": 148
+      }
+     ],
+     "appendix": {
+      "title": "Public Choice Theory and Voting Paradoxes",
+      "printed_page": 115,
+      "pdf_page": 151
+     }
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Consumer Behavior",
+   "label": "THREE",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 6,
+     "title": "Elasticity",
+     "printed_page": 122,
+     "pdf_page": 158,
+     "sections": [
+      {
+       "label": null,
+       "title": "Price Elasticity of Demand",
+       "printed_page": 122,
+       "pdf_page": 158,
+       "subheadings": [
+        "The Price-Elasticity Coefficient and Formula/Interpretations of Ed"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Total-Revenue Test",
+       "printed_page": 124,
+       "pdf_page": 160,
+       "subheadings": [
+        "Elastic Demand/Inelastic Demand/Unit Elasticity/Price Elasticity along a Linear Demand Curve/Price Elasticity and the Total-Revenue Curve"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Determinants of Price Elasticity of Demand",
+       "printed_page": 128,
+       "pdf_page": 164,
+       "subheadings": [
+        "Applications of Price Elasticity of Demand"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Price Elasticity of Supply",
+       "printed_page": 130,
+       "pdf_page": 166,
+       "subheadings": [
+        "Price Elasticity of Supply: The Immediate Market Period/ Price Elasticity of Supply: The Short Run/Price Elasticity of Supply: The Long Run/Applications of Price Elasticity of Supply"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Cross Elasticity and Income Elasticity of Demand",
+       "printed_page": 133,
+       "pdf_page": 169,
+       "subheadings": [
+        "Cross Elasticity of Demand/Income Elasticity of Demand"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "A Bit of a Stretch",
+       "printed_page": 126,
+       "pdf_page": 162
+      },
+      {
+       "kind": "Consider This",
+       "title": "Elasticity and College Costs",
+       "printed_page": 131,
+       "pdf_page": 167
+      },
+      {
+       "kind": "Last Word",
+       "title": "Elasticity and Pricing Power: Why Different Consumers Pay Different Prices",
+       "printed_page": 134,
+       "pdf_page": 170
+      }
+     ]
+    },
+    {
+     "number": 7,
+     "title": "Utility Maximization",
+     "printed_page": 139,
+     "pdf_page": 175,
+     "sections": [
+      {
+       "label": null,
+       "title": "Law of Diminishing Marginal Utility",
+       "printed_page": 139,
+       "pdf_page": 175,
+       "subheadings": [
+        "Terminology/Total Utility and Marginal Utility/Marginal Utility and Demand"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Theory of Consumer Behavior",
+       "printed_page": 142,
+       "pdf_page": 178,
+       "subheadings": [
+        "Consumer Choice and the Budget Constraint/ Utility-Maximizing Rule/Numerical Example/ Algebraic Generalization"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Utility Maximization and the Demand Curve",
+       "printed_page": 144,
+       "pdf_page": 180,
+       "subheadings": [
+        "Deriving the Demand Schedule and Curve"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Income and Substitution Effects",
+       "printed_page": 145,
+       "pdf_page": 181
+      },
+      {
+       "label": null,
+       "title": "Applications and Extensions",
+       "printed_page": 146,
+       "pdf_page": 182,
+       "subheadings": [
+        "iPads/The Diamond-Water Paradox/Opportunity Cost and the Value of Time/Medical Care Purchases/Cash and Noncash Gifts"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "There’s No Accounting for Taste",
+       "printed_page": 144,
+       "pdf_page": 180
+      },
+      {
+       "kind": "Last Word",
+       "title": "Criminal Behavior",
+       "printed_page": 147,
+       "pdf_page": 183
+      }
+     ],
+     "appendix": {
+      "title": "Indifference Curve Analysis",
+      "printed_page": 152,
+      "pdf_page": 188
+     }
+    },
+    {
+     "number": 8,
+     "title": "Behavioral Economics",
+     "printed_page": 159,
+     "pdf_page": 195,
+     "sections": [
+      {
+       "label": null,
+       "title": "Systematic Errors and the Origin of Behavioral Economics",
+       "printed_page": 160,
+       "pdf_page": 196,
+       "subheadings": [
+        "Comparing Behavioral Economics with Neoclassical Economics"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Our Efficient, Error-Prone Brains",
+       "printed_page": 162,
+       "pdf_page": 198,
+       "subheadings": [
+        "Heuristics Are Energy Savers/Brain Modularity"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Prospect Theory",
+       "printed_page": 166,
+       "pdf_page": 202,
+       "subheadings": [
+        "Losses and Shrinking Packages/Framing Effects and Advertising/Anchoring and Credit Card Bills/Mental Accounting and Overpriced Warranties/The Endowment Effect and Market Transactions/Status Quo Bias"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Myopia and Time Inconsistency",
+       "printed_page": 169,
+       "pdf_page": 205,
+       "subheadings": [
+        "Myopia/Time Inconsistency"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Fairness and Self-Interest",
+       "printed_page": 171,
+       "pdf_page": 207,
+       "subheadings": [
+        "Field Evidence for Fairness/Experimental Evidence for Fairness"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Wannamaker’s Lament",
+       "printed_page": 162,
+       "pdf_page": 198
+      },
+      {
+       "kind": "Consider This",
+       "title": "Rising Consumption and the Hedonic Treadmill",
+       "printed_page": 166,
+       "pdf_page": 202
+      },
+      {
+       "kind": "Consider This",
+       "title": "A Bright Idea",
+       "printed_page": 170,
+       "pdf_page": 206
+      },
+      {
+       "kind": "Last Word",
+       "title": "The Behavioral Insights Team",
+       "printed_page": 174,
+       "pdf_page": 210
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Microeconomics of Product Markets",
+   "label": "FOUR",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 9,
+     "title": "Businesses and the Costs of Production",
+     "printed_page": 180,
+     "pdf_page": 216,
+     "sections": [
+      {
+       "label": null,
+       "title": "Economic Costs",
+       "printed_page": 180,
+       "pdf_page": 216,
+       "subheadings": [
+        "Explicit and Implicit Costs/Accounting Profit and Normal Profit/Economic Profit/Short Run and Long Run"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Short-Run Production Relationships",
+       "printed_page": 183,
+       "pdf_page": 219,
+       "subheadings": [
+        "Law of Diminishing Returns"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Short-Run Production Costs",
+       "printed_page": 187,
+       "pdf_page": 223,
+       "subheadings": [
+        "Fixed, Variable, and Total Costs/Per-Unit, or Average, Costs/Marginal Cost/Shifts of the Cost Curves"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Long-Run Production Costs",
+       "printed_page": 192,
+       "pdf_page": 228,
+       "subheadings": [
+        "Firm Size and Costs/The Long-Run Cost Curve/Economies and Diseconomies of Scale/Minimum Efficient Scale and Industry Structure"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Applications and Illustrations",
+       "printed_page": 197,
+       "pdf_page": 233,
+       "subheadings": [
+        "Rising Gasoline Prices/Successful Start-Up Firms/ The Verson Stamping Machine/The Daily Newspaper/Aircraft and Concrete Plants"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Diminishing Returns from Study",
+       "printed_page": 184,
+       "pdf_page": 220
+      },
+      {
+       "kind": "Consider This",
+       "title": "Ignoring Sunk Costs",
+       "printed_page": 189,
+       "pdf_page": 225
+      },
+      {
+       "kind": "Last Word",
+       "title": "3-D Printers",
+       "printed_page": 196,
+       "pdf_page": 232
+      }
+     ]
+    },
+    {
+     "number": 10,
+     "title": "Pure Competition in the Short Run",
+     "printed_page": 202,
+     "pdf_page": 238,
+     "sections": [
+      {
+       "label": null,
+       "title": "Four Market Models",
+       "printed_page": 202,
+       "pdf_page": 238
+      },
+      {
+       "label": null,
+       "title": "Pure Competition: Characteristics and Occurrence",
+       "printed_page": 203,
+       "pdf_page": 239
+      },
+      {
+       "label": null,
+       "title": "Demand as Seen by a Purely Competitive Seller",
+       "printed_page": 204,
+       "pdf_page": 240,
+       "subheadings": [
+        "Perfectly Elastic Demand/Average, Total, and Marginal Revenue"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Profit Maximization in the Short Run: Total-Revenue–Total-Cost Approach",
+       "printed_page": 205,
+       "pdf_page": 241
+      },
+      {
+       "label": null,
+       "title": "Profit Maximization in the Short Run: Marginal- Revenue–Marginal-Cost Approach",
+       "printed_page": 206,
+       "pdf_page": 242,
+       "subheadings": [
+        "Profit-Maximizing Case/Loss-Minimizing Case/ Shutdown Case"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Marginal Cost and Short-Run Supply",
+       "printed_page": 211,
+       "pdf_page": 247,
+       "subheadings": [
+        "Generalized Depiction/Diminishing Returns, Production Costs, and Product Supply/Changes in Supply/Firm and Industry: Equilibrium Price"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "The “Still There” Motel",
+       "printed_page": 213,
+       "pdf_page": 249
+      },
+      {
+       "kind": "Last Word",
+       "title": "Fixed Costs: Digging Yourself Out of a Hole",
+       "printed_page": 214,
+       "pdf_page": 250
+      }
+     ]
+    },
+    {
+     "number": 11,
+     "title": "Pure Competition in the Long Run",
+     "printed_page": 220,
+     "pdf_page": 256,
+     "sections": [
+      {
+       "label": null,
+       "title": "The Long Run in Pure Competition",
+       "printed_page": 220,
+       "pdf_page": 256,
+       "subheadings": [
+        "Profit Maximization in the Long Run"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Long-Run Adjustment Process in Pure Competition",
+       "printed_page": 221,
+       "pdf_page": 257,
+       "subheadings": [
+        "Long-Run Equilibrium"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Long-Run Supply Curves",
+       "printed_page": 223,
+       "pdf_page": 259,
+       "subheadings": [
+        "Long-Run Supply for a Constant-Cost Industry/Long-Run Supply for an Increasing-Cost Industry/Long-Run Supply for a Decreasing-Cost Industry"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Pure Competition and Efficiency",
+       "printed_page": 225,
+       "pdf_page": 261,
+       "subheadings": [
+        "Productive Efficiency: P= Minimum ATC/Allocative Efficiency: P= MC/Maximum Consumer and Producer Surplus/Dynamic Adjustments/“Invisible Hand” Revisited"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Technological Advance and Competition",
+       "printed_page": 228,
+       "pdf_page": 264,
+       "subheadings": [
+        "Creative Destruction"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Last Word",
+       "title": "A Patent Failure?",
+       "printed_page": 228,
+       "pdf_page": 264
+      },
+      {
+       "kind": "Consider This",
+       "title": "Running a Company Is Hard Business",
+       "printed_page": 230,
+       "pdf_page": 266
+      }
+     ]
+    },
+    {
+     "number": 12,
+     "title": "Pure Monopoly",
+     "printed_page": 234,
+     "pdf_page": 270,
+     "sections": [
+      {
+       "label": null,
+       "title": "An Introduction to Pure Monopoly",
+       "printed_page": 234,
+       "pdf_page": 270,
+       "subheadings": [
+        "Examples of Monopoly/Dual Objectives of the Study of Monopoly"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Barriers to Entry",
+       "printed_page": 235,
+       "pdf_page": 271,
+       "subheadings": [
+        "Economies of Scale/Legal Barriers to Entry: Patents and Licenses/Ownership or Control of Essential Resources/Pricing and Other Strategic Barriers to Entry"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Monopoly Demand",
+       "printed_page": 237,
+       "pdf_page": 273,
+       "subheadings": [
+        "Marginal Revenue Is Less Than Price/The Monopolist Is a Price Maker/The Monopolist Sets Prices in the Elastic Region of Demand"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Output and Price Determination",
+       "printed_page": 240,
+       "pdf_page": 276,
+       "subheadings": [
+        "Cost Data/MR = MC Rule/No Monopoly Supply Curve/Misconceptions Concerning Monopoly Pricing/Possibility of Losses by Monopolist"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Economic Effects of Monopoly",
+       "printed_page": 243,
+       "pdf_page": 279,
+       "subheadings": [
+        "Price, Output, and Efficiency/Income Transfer/ Cost Complications/Assessment and Policy Options"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Price Discrimination",
+       "printed_page": 247,
+       "pdf_page": 283,
+       "subheadings": [
+        "Conditions/Examples of Price Discrimination/ Graphical Analysis"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Regulated Monopoly",
+       "printed_page": 249,
+       "pdf_page": 285,
+       "subheadings": [
+        "Socially Optimal Price: P= MC/Fair-Return Price: P= ATC/Dilemma of Regulation"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Some Price Differences at the Ballpark",
+       "printed_page": 248,
+       "pdf_page": 284
+      },
+      {
+       "kind": "Last Word",
+       "title": "Personalized Pricing",
+       "printed_page": 251,
+       "pdf_page": 287
+      }
+     ]
+    },
+    {
+     "number": 13,
+     "title": "Monopolistic Competition",
+     "printed_page": 256,
+     "pdf_page": 292,
+     "sections": [
+      {
+       "label": null,
+       "title": "Monopolistic Competition",
+       "printed_page": 256,
+       "pdf_page": 292,
+       "subheadings": [
+        "Relatively Large Number of Sellers/Differentiated Products/Easy Entry and Exit/Advertising/Monopolistically Competitive Industries"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Price and Output in Monopolistic Competition",
+       "printed_page": 259,
+       "pdf_page": 295,
+       "subheadings": [
+        "The Firm’s Demand Curve/The Short Run: Profit or Loss/The Long Run: Only a Normal Profit"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Monopolistic Competition and Efficiency",
+       "printed_page": 261,
+       "pdf_page": 297,
+       "subheadings": [
+        "Neither Productive nor Allocative Efficiency/Excess Capacity"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Product Variety",
+       "printed_page": 262,
+       "pdf_page": 298,
+       "subheadings": [
+        "Benefits of Product Variety/Further Complexity"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Last Word",
+       "title": "Higher Wages, More McRestaurants",
+       "printed_page": 263,
+       "pdf_page": 299
+      },
+      {
+       "kind": "Consider This",
+       "title": "The Spice of Life",
+       "printed_page": 264,
+       "pdf_page": 300
+      }
+     ]
+    },
+    {
+     "number": 14,
+     "title": "Oligopoly and Strategic Behavior",
+     "printed_page": 267,
+     "pdf_page": 303,
+     "sections": [
+      {
+       "label": null,
+       "title": "Oligopoly",
+       "printed_page": 268,
+       "pdf_page": 304,
+       "subheadings": [
+        "A Few Large Producers/Homogeneous or Differentiated Products/Control over Price, but Mutual Interdependence/ Entry Barriers/Mergers/Oligopolistic Industries"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Oligopoly Behavior: A Game Theory Overview",
+       "printed_page": 270,
+       "pdf_page": 306,
+       "subheadings": [
+        "Mutual Interdependence Revisited/Collusion/ Incentive to Cheat"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Three Oligopoly Models",
+       "printed_page": 272,
+       "pdf_page": 308,
+       "subheadings": [
+        "Kinked-Demand Theory: Noncollusive Oligopoly/Cartels and Other Collusion/Price Leadership Model"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Oligopoly and Advertising",
+       "printed_page": 278,
+       "pdf_page": 314,
+       "subheadings": [
+        "Positive Effects of Advertising/Potential Negative Effects of Advertising"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Oligopoly and Efficiency",
+       "printed_page": 279,
+       "pdf_page": 315,
+       "subheadings": [
+        "Productive and Allocative Efficiency/Qualifications"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Additional Game Theory Applications",
+       "printed_page": 280,
+       "pdf_page": 316,
+       "subheadings": [
+        "A One-Time Game: Strategies and Equilibrium/Credible and Empty Threats",
+        "Repeated Games and Reciprocity Strategies",
+        "First-Mover Advantages and Preemption of Entry",
+        "Extensive Form Representation of Sequential Games",
+        "A Leader-Follower (Stackelberg Duopoly) Game"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Creative Strategic Behavior",
+       "printed_page": 269,
+       "pdf_page": 305
+      },
+      {
+       "kind": "Consider This",
+       "title": "The Prisoner’s Dilemma",
+       "printed_page": 271,
+       "pdf_page": 307
+      },
+      {
+       "kind": "Last Word",
+       "title": "Internet Oligopolies",
+       "printed_page": 286,
+       "pdf_page": 322
+      }
+     ]
+    },
+    {
+     "number": 15,
+     "title": "Technology, R&D, and Efficiency",
+     "printed_page": 292,
+     "pdf_page": 328,
+     "sections": [
+      {
+       "label": null,
+       "title": "Invention, Innovation, and Diffusion",
+       "printed_page": 293,
+       "pdf_page": 329,
+       "subheadings": [
+        "Invention/Innovation/Diffusion/R&D Expenditures/Modern View of Technological Advance"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Role of Entrepreneurs and Other Innovators",
+       "printed_page": 295,
+       "pdf_page": 331,
+       "subheadings": [
+        "Forming Start-Ups/Innovating within Existing Firms/Anticipating the Future/Exploiting University and Government Scientific Research"
+       ]
+      },
+      {
+       "label": null,
+       "title": "A Firm’s Optimal Amount of R&D",
+       "printed_page": 296,
+       "pdf_page": 332,
+       "subheadings": [
+        "Interest-Rate Cost of Funds/Expected Rate of Return/Optimal R&D Expenditures"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Increased Profit via Innovation",
+       "printed_page": 299,
+       "pdf_page": 335,
+       "subheadings": [
+        "Increased Revenue via Product Innovation/Reduced Cost via Process Innovation"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Imitation and R&D Incentives",
+       "printed_page": 301,
+       "pdf_page": 337,
+       "subheadings": [
+        "Benefits of Being First/Profitable Buyouts"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Role of Market Structure",
+       "printed_page": 303,
+       "pdf_page": 339,
+       "subheadings": [
+        "Market Structure and Technological Advance/Inverted-U Theory of R&D/Market Structure and Technological Advance: The Evidence"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Technological Advance and Efficiency",
+       "printed_page": 305,
+       "pdf_page": 341,
+       "subheadings": [
+        "Productive Efficiency/Allocative Efficiency/Creative Destruction"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Trade Secrets",
+       "printed_page": 302,
+       "pdf_page": 338
+      },
+      {
+       "kind": "Last Word",
+       "title": "The Relative Decline of Federal R&D Spending",
+       "printed_page": 306,
+       "pdf_page": 342
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Microeconomics of Resource Markets and Government",
+   "label": "FIVE",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 16,
+     "title": "The Demand for Resources",
+     "printed_page": 312,
+     "pdf_page": 348,
+     "sections": [
+      {
+       "label": null,
+       "title": "Significance of Resource Pricing",
+       "printed_page": 313,
+       "pdf_page": 349
+      },
+      {
+       "label": null,
+       "title": "Marginal Productivity Theory of Resource Demand",
+       "printed_page": 313,
+       "pdf_page": 349,
+       "subheadings": [
+        "Resource Demand as a Derived Demand/Marginal Revenue Product/Rule for Employing Resources: MRP = MRC/MRP as Resource Demand Schedule/Resource Demand under Imperfect Product Market Competition/Market Demand for a Resource"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Determinants of Resource Demand",
+       "printed_page": 316,
+       "pdf_page": 352,
+       "subheadings": [
+        "Changes in Product Demand/Changes in Productivity/Changes in the Prices of Other Resources/Occupational Employment Trends"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Elasticity of Resource Demand",
+       "printed_page": 320,
+       "pdf_page": 356
+      },
+      {
+       "label": null,
+       "title": "Optimal Combination of Resources",
+       "printed_page": 321,
+       "pdf_page": 357,
+       "subheadings": [
+        "The Least-Cost Rule/The Profit-Maximizing Rule/Numerical Illustration"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Marginal Productivity Theory of Income Distribution",
+       "printed_page": 325,
+       "pdf_page": 361
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Superstars",
+       "printed_page": 317,
+       "pdf_page": 353
+      },
+      {
+       "kind": "Last Word",
+       "title": "Labor and Capital: Substitutes or Complements?",
+       "printed_page": 324,
+       "pdf_page": 360
+      }
+     ]
+    },
+    {
+     "number": 17,
+     "title": "Wage Determination",
+     "printed_page": 329,
+     "pdf_page": 365,
+     "sections": [
+      {
+       "label": null,
+       "title": "Labor, Wages, and Earnings",
+       "printed_page": 330,
+       "pdf_page": 366,
+       "subheadings": [
+        "General Level of Wages/Role of Productivity/Real Wages and Productivity/Long-Run Trend of Real Wages"
+       ]
+      },
+      {
+       "label": null,
+       "title": "A Purely Competitive Labor Market",
+       "printed_page": 332,
+       "pdf_page": 368,
+       "subheadings": [
+        "Market Demand for Labor/Market Supply of Labor/Labor Market Equilibrium"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Monopsony Model",
+       "printed_page": 334,
+       "pdf_page": 370,
+       "subheadings": [
+        "Upsloping Labor Supply to Firm/MRC Higher Than the Wage Rate/Equilibrium Wage and Employment/ Examples of Monopsony Power"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Three Union Models",
+       "printed_page": 336,
+       "pdf_page": 372,
+       "subheadings": [
+        "Demand-Enhancement Model/Exclusive or Craft Union Model/Inclusive or Industrial Union Model/ Wage Increases and Job Loss"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Bilateral Monopoly Model",
+       "printed_page": 339,
+       "pdf_page": 375,
+       "subheadings": [
+        "Indeterminate Outcome of Bilateral Monopoly/ Desirability of Bilateral Monopoly"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Minimum-Wage Controversy",
+       "printed_page": 339,
+       "pdf_page": 375,
+       "subheadings": [
+        "Case against the Minimum Wage/Case for the Minimum Wage/Evidence and Conclusions"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Wage Differentials",
+       "printed_page": 340,
+       "pdf_page": 376,
+       "subheadings": [
+        "Marginal Revenue Productivity/Noncompeting Groups/ Compensating Differences/Market Imperfections"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Pay for Performance",
+       "printed_page": 344,
+       "pdf_page": 380,
+       "subheadings": [
+        "The Principal-Agent Problem/Addenda: Negative Side Effects of Pay for Performance"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Fringe Benefits vs. Take-Home Pay",
+       "printed_page": 334,
+       "pdf_page": 370
+      },
+      {
+       "kind": "Consider This",
+       "title": "My Entire Life",
+       "printed_page": 343,
+       "pdf_page": 379
+      },
+      {
+       "kind": "Last Word",
+       "title": "Occupational Licensing",
+       "printed_page": 346,
+       "pdf_page": 382
+      }
+     ],
+     "appendix": {
+      "title": "Labor Unions and Their Impacts",
+      "printed_page": 351,
+      "pdf_page": 387
+     }
+    },
+    {
+     "number": 18,
+     "title": "Rent, Interest, and Profit",
+     "printed_page": 357,
+     "pdf_page": 393,
+     "sections": [
+      {
+       "label": null,
+       "title": "Economic Rent",
+       "printed_page": 358,
+       "pdf_page": 394,
+       "subheadings": [
+        "Perfectly Inelastic Supply/Equilibrium Rent and Changes in Demand/Productivity Differences and Rent Differences/Land Rent: A Surplus Payment/Land Ownership: Fairness versus Allocative Efficiency/Application: A Single Tax on Land"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Interest",
+       "printed_page": 361,
+       "pdf_page": 397,
+       "subheadings": [
+        "Money Is Not a Resource/Interest Rates and Interest Income/Range of Interest Rates/Pure Rate of Interest"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Loanable Funds Theory of Interest Rates",
+       "printed_page": 362,
+       "pdf_page": 398,
+       "subheadings": [
+        "Supply of Loanable Funds/Demand for Loanable Funds/Extending the Model"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Time-Value of Money",
+       "printed_page": 364,
+       "pdf_page": 400,
+       "subheadings": [
+        "Compound Interest/Future Value and Present Value"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Role of Interest Rates",
+       "printed_page": 365,
+       "pdf_page": 401,
+       "subheadings": [
+        "Interest and Total Output/Interest and the Allocation of Capital/Interest and R&D Spending/Nominal and Real Interest Rates/Application: Usury Laws"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Economic Profit",
+       "printed_page": 367,
+       "pdf_page": 403,
+       "subheadings": [
+        "Entrepreneurship and Profit/Insurable and Uninsurable Risks/Sources of Uninsurable Risks/Profit as Compensation for Bearing Uninsurable Risks/Sources of Economic Profit/Profit Rations Entrepreneurship/Entrepreneurs, Profits, and Corporate Stockholders"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Income Shares",
+       "printed_page": 372,
+       "pdf_page": 408
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "That Is Interest",
+       "printed_page": 365,
+       "pdf_page": 401
+      },
+      {
+       "kind": "Consider This",
+       "title": "Profits and Efficiency",
+       "printed_page": 369,
+       "pdf_page": 405
+      },
+      {
+       "kind": "Last Word",
+       "title": "Determining the Price of Credit",
+       "printed_page": 370,
+       "pdf_page": 406
+      }
+     ]
+    },
+    {
+     "number": 19,
+     "title": "Natural Resource and Energy Economics",
+     "printed_page": 376,
+     "pdf_page": 412,
+     "sections": [
+      {
+       "label": null,
+       "title": "Resource Supplies: Doom or Boom?",
+       "printed_page": 376,
+       "pdf_page": 412,
+       "subheadings": [
+        "Population Growth/Resource Consumption per Person"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Energy Economics",
+       "printed_page": 381,
+       "pdf_page": 417,
+       "subheadings": [
+        "Energy Efficiency Is Increasing/Efficient Electricity Use"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Running Out of Energy?",
+       "printed_page": 383,
+       "pdf_page": 419
+      },
+      {
+       "label": null,
+       "title": "Natural Resource Economics",
+       "printed_page": 385,
+       "pdf_page": 421,
+       "subheadings": [
+        "Renewables vs. Nonrenewables/Optimal Resource Management/Using Present Values to Evaluate Future Possibilities/Nonrenewable Resources/Incomplete Property Rights Lead to Excessive Present Use/Application: Conflict Diamonds"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Renewable Resources",
+       "printed_page": 389,
+       "pdf_page": 425,
+       "subheadings": [
+        "Elephant Preservation/Forest Management/Optimal Fisheries Management/Policies to Limit Catch Sizes"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Can Governments Raise Birthrates?",
+       "printed_page": 378,
+       "pdf_page": 414
+      },
+      {
+       "kind": "Consider This",
+       "title": "Storage Wars",
+       "printed_page": 384,
+       "pdf_page": 420
+      },
+      {
+       "kind": "Consider This",
+       "title": "The Tragedy of the Commons",
+       "printed_page": 393,
+       "pdf_page": 429
+      },
+      {
+       "kind": "Last Word",
+       "title": "Is Economic Growth Bad for the Environment?",
+       "printed_page": 394,
+       "pdf_page": 430
+      }
+     ]
+    },
+    {
+     "number": 20,
+     "title": "Public Finance: Expenditures and Taxes",
+     "printed_page": 399,
+     "pdf_page": 435,
+     "sections": [
+      {
+       "label": null,
+       "title": "Government and the Circular Flow",
+       "printed_page": 400,
+       "pdf_page": 436
+      },
+      {
+       "label": null,
+       "title": "Government Finance",
+       "printed_page": 401,
+       "pdf_page": 437,
+       "subheadings": [
+        "Government Purchases and Transfers/Government Revenues"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Federal Finance",
+       "printed_page": 402,
+       "pdf_page": 438,
+       "subheadings": [
+        "Federal Expenditures/Federal Tax Revenues"
+       ]
+      },
+      {
+       "label": null,
+       "title": "State and Local Finance",
+       "printed_page": 404,
+       "pdf_page": 440,
+       "subheadings": [
+        "State Finances/Local Finances"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Local, State, and Federal Employment",
+       "printed_page": 406,
+       "pdf_page": 442
+      },
+      {
+       "label": null,
+       "title": "Apportioning the Tax Burden",
+       "printed_page": 406,
+       "pdf_page": 442,
+       "subheadings": [
+        "Benefits Received versus Ability to Pay/Progressive, Proportional, and Regressive Taxes"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Tax Incidence and Efficiency Loss",
+       "printed_page": 409,
+       "pdf_page": 445,
+       "subheadings": [
+        "Elasticity and Tax Incidence/Efficiency Loss of a Tax"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Probable Incidence of U.S. Taxes",
+       "printed_page": 412,
+       "pdf_page": 448,
+       "subheadings": [
+        "Personal Income Tax/Payroll Taxes/Corporate Income Tax/Sales and Excise Taxes/Property Taxes/The U.S. Tax Structure"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "State Lotteries: A Good Bet?",
+       "printed_page": 405,
+       "pdf_page": 441
+      },
+      {
+       "kind": "Consider This",
+       "title": "The VAT: A Very Alluring Tax?",
+       "printed_page": 409,
+       "pdf_page": 445
+      },
+      {
+       "kind": "Last Word",
+       "title": "Taxation and Spending: Redistribution versus Recycling",
+       "printed_page": 414,
+       "pdf_page": 450
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "title": "Microeconomic Issues and Policies",
+   "label": "SIX",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 21,
+     "title": "Antitrust Policy and Regulation",
+     "printed_page": 421,
+     "pdf_page": 457,
+     "sections": [
+      {
+       "label": null,
+       "title": "The Antitrust Laws",
+       "printed_page": 421,
+       "pdf_page": 457,
+       "subheadings": [
+        "Historical Background/Sherman Act of 1890/Clayton Act of 1914/Federal Trade Commission Act of /Celler-Kefauver Act of 1950"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Antitrust Policy: Issues and Impacts",
+       "printed_page": 423,
+       "pdf_page": 459,
+       "subheadings": [
+        "Issues of Interpretation/Issues of Enforcement/Effectiveness of Antitrust Laws"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Industrial Regulation",
+       "printed_page": 428,
+       "pdf_page": 464,
+       "subheadings": [
+        "Natural Monopoly/Problems with Industrial Regulation/Legal Cartel Theory/Deregulation"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Social Regulation",
+       "printed_page": 430,
+       "pdf_page": 466,
+       "subheadings": [
+        "Distinguishing Features/The Optimal Level of Social Regulation/Two Reminders"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Of Airfare and eBooks (and Other Things In Common)",
+       "printed_page": 427,
+       "pdf_page": 463
+      },
+      {
+       "kind": "Last Word",
+       "title": "Antitrust Online",
+       "printed_page": 433,
+       "pdf_page": 469
+      }
+     ]
+    },
+    {
+     "number": 22,
+     "title": "Agriculture: Economics and Policy",
+     "printed_page": 437,
+     "pdf_page": 473,
+     "sections": [
+      {
+       "label": null,
+       "title": "Economics of Agriculture",
+       "printed_page": 437,
+       "pdf_page": 473,
+       "subheadings": [
+        "The Short Run: Price and Income Instability"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Long Run: A Declining Industry",
+       "printed_page": 441,
+       "pdf_page": 477,
+       "subheadings": [
+        "Technology and Supply Increases/Lagging Demand/Graphical Portrayal/Consequences/ Farm-Household Income"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Economics of Farm Policy",
+       "printed_page": 444,
+       "pdf_page": 480,
+       "subheadings": [
+        "Rationale for Farm Subsidies/Background: The Parity Concept/Economics of Price Supports/Reduction of Surpluses"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Criticisms and Politics",
+       "printed_page": 447,
+       "pdf_page": 483,
+       "subheadings": [
+        "Criticisms of the Parity Concept/Criticisms of the Price- Support System/The Politics of Farm Policy"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Recent Farm Policies",
+       "printed_page": 449,
+       "pdf_page": 485,
+       "subheadings": [
+        "Freedom to Farm Act of 1996/The Food, Conservation, and Energy Act of 2008/The Agricultural Act of 2014"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Risky Business",
+       "printed_page": 442,
+       "pdf_page": 478
+      },
+      {
+       "kind": "Consider This",
+       "title": "Putting Corn in Your Gas Tank",
+       "printed_page": 447,
+       "pdf_page": 483
+      },
+      {
+       "kind": "Last Word",
+       "title": "The Sugar Program: A Sweet Deal",
+       "printed_page": 450,
+       "pdf_page": 486
+      }
+     ]
+    },
+    {
+     "number": 23,
+     "title": "Income Inequality, Poverty, and Discrimination",
+     "printed_page": 455,
+     "pdf_page": 491,
+     "sections": [
+      {
+       "label": null,
+       "title": "Facts about Income Inequality",
+       "printed_page": 456,
+       "pdf_page": 492,
+       "subheadings": [
+        "Distribution by Income Category/Distribution by Quintiles (Fifths)/The Lorenz Curve and Gini Ratio/Income Mobility: The Time Dimension/Effect of Government Redistribution"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Causes of Income Inequality",
+       "printed_page": 458,
+       "pdf_page": 494,
+       "subheadings": [
+        "Ability/Education and Training/Discrimination/Preferences and Risks/Unequal Distribution of Wealth/Market Power/Luck, Connections, and Misfortune"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Income Inequality over Time",
+       "printed_page": 460,
+       "pdf_page": 496,
+       "subheadings": [
+        "Rising Income Inequality since 1975/Causes of Growing Inequality"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Equality versus Efficiency",
+       "printed_page": 462,
+       "pdf_page": 498,
+       "subheadings": [
+        "The Case for Equality: Maximizing Total Utility/The Case for Inequality: Incentives and Efficiency/The Equality- Efficiency Trade-off"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Economics of Poverty",
+       "printed_page": 464,
+       "pdf_page": 500,
+       "subheadings": [
+        "Definition of Poverty/Incidence of Poverty/Poverty Trends/Measurement Issues"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The U.S. Income-Maintenance System",
+       "printed_page": 466,
+       "pdf_page": 502,
+       "subheadings": [
+        "Social Insurance Programs/Public Assistance Programs"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Economic Analysis of Discrimination",
+       "printed_page": 469,
+       "pdf_page": 505,
+       "subheadings": [
+        "Taste-for-Discrimination Model/Statistical Discrimination/Occupational Segregation: The Crowding Model/Cost to Society as Well as to Individuals"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Laughing at The Lego Movie",
+       "printed_page": 462,
+       "pdf_page": 498
+      },
+      {
+       "kind": "Consider This",
+       "title": "Slicing the Pizza",
+       "printed_page": 464,
+       "pdf_page": 500
+      },
+      {
+       "kind": "Consider This",
+       "title": "Welfare Cliffs",
+       "printed_page": 468,
+       "pdf_page": 504
+      },
+      {
+       "kind": "Last Word",
+       "title": "U.S. Family Wealth and Its Distribution",
+       "printed_page": 473,
+       "pdf_page": 509
+      }
+     ]
+    },
+    {
+     "number": 24,
+     "title": "Health Care",
+     "printed_page": 479,
+     "pdf_page": 515,
+     "sections": [
+      {
+       "label": null,
+       "title": "The Health Care Industry",
+       "printed_page": 479,
+       "pdf_page": 515,
+       "subheadings": [
+        "The U.S. Emphasis on Private Health Insurance/Twin Problems: Costs and Access/High and Rising Health Care Costs/Quality of Care: Are We Healthier?"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Economic Implications of Rising Costs?",
+       "printed_page": 482,
+       "pdf_page": 518,
+       "subheadings": [
+        "Reduced Access to Care/Labor Market Effects/Personal Bankruptcies/Impact on Government Budgets/Too Much Spending?"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Limited Access",
+       "printed_page": 484,
+       "pdf_page": 520
+      },
+      {
+       "label": null,
+       "title": "Why the Rapid Rise in Costs?",
+       "printed_page": 484,
+       "pdf_page": 520,
+       "subheadings": [
+        "Peculiarities of the Health Care Market/The Increasing Demand for Health Care/Role of Health Insurance/Supply Factors in Rising Health Care Prices/Relative Importance"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Cost Containment: Altering Incentives",
+       "printed_page": 491,
+       "pdf_page": 527,
+       "subheadings": [
+        "Deductibles and Copayments/Health Savings Accounts/Managed Care/Medicare and DRG/Limits on Malpractice Awards"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Patient Protection and Affordable Care Act",
+       "printed_page": 493,
+       "pdf_page": 529,
+       "subheadings": [
+        "Major Provisions/Objections and Alternatives"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Why Do Hospitals Sometimes Charge $25 for an Aspirin?",
+       "printed_page": 486,
+       "pdf_page": 522
+      },
+      {
+       "kind": "Consider This",
+       "title": "Electronic Medical Records",
+       "printed_page": 490,
+       "pdf_page": 526
+      },
+      {
+       "kind": "Consider This",
+       "title": "PPACA Implementation Problems",
+       "printed_page": 494,
+       "pdf_page": 530
+      },
+      {
+       "kind": "Last Word",
+       "title": "Singapore’s Efficient and Effective Health Care System",
+       "printed_page": 495,
+       "pdf_page": 531
+      }
+     ]
+    },
+    {
+     "number": 25,
+     "title": "Immigration",
+     "printed_page": 500,
+     "pdf_page": 536,
+     "sections": [
+      {
+       "label": null,
+       "title": "Number of Immigrants",
+       "printed_page": 500,
+       "pdf_page": 536,
+       "subheadings": [
+        "Legal Immigrants/Illegal Immigrants"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Decision to Migrate",
+       "printed_page": 502,
+       "pdf_page": 538,
+       "subheadings": [
+        "Earnings Opportunities/Moving Costs/Factors Affecting Costs and Benefits"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Economic Effects of Immigration",
+       "printed_page": 504,
+       "pdf_page": 540,
+       "subheadings": [
+        "Personal Gains/Impacts on Wage Rates, Efficiency, and Output/Income Shares/Complications and Modifications/Fiscal Impacts/Research Findings"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Illegal Immigration Debate",
+       "printed_page": 509,
+       "pdf_page": 545,
+       "subheadings": [
+        "Employment Effects/Wage Effects/Price Effects/Fiscal Impacts on Local and State Governments/Other Concerns"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Optimal Immigration",
+       "printed_page": 512,
+       "pdf_page": 548
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Stars and Stripes",
+       "printed_page": 506,
+       "pdf_page": 542
+      },
+      {
+       "kind": "Last Word",
+       "title": "The Startling Slowdown in Illegal Immigration",
+       "printed_page": 511,
+       "pdf_page": 547
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "title": "GDP, Growth, and Instability",
+   "label": "SEVEN",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 26,
+     "title": "An Introduction to Macroeconomics",
+     "printed_page": 517,
+     "pdf_page": 553,
+     "sections": [
+      {
+       "label": null,
+       "title": "Performance and Policy",
+       "printed_page": 517,
+       "pdf_page": 553
+      },
+      {
+       "label": null,
+       "title": "The Miracle of Modern Economic Growth",
+       "printed_page": 519,
+       "pdf_page": 555
+      },
+      {
+       "label": null,
+       "title": "Saving, Investment, and Choosing between Present and Future Consumption",
+       "printed_page": 520,
+       "pdf_page": 556,
+       "subheadings": [
+        "Banks and Other Financial Institutions"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Uncertainty, Expectations, and Shocks",
+       "printed_page": 521,
+       "pdf_page": 557,
+       "subheadings": [
+        "The Importance of Expectations and Shocks/Demand Shocks and Sticky Prices/Example: A Single Firm Dealing with Demand Shocks and Sticky Prices/Generalizing from a Single Firm to the Entire Economy"
+       ]
+      },
+      {
+       "label": null,
+       "title": "How Sticky Are Prices?",
+       "printed_page": 525,
+       "pdf_page": 561
+      },
+      {
+       "label": null,
+       "title": "Categorizing Macroeconomic Models Using Price Stickiness",
+       "printed_page": 526,
+       "pdf_page": 562
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Economic versus Financial Investment",
+       "printed_page": 521,
+       "pdf_page": 557
+      },
+      {
+       "kind": "Consider This",
+       "title": "The Great Recession",
+       "printed_page": 525,
+       "pdf_page": 561
+      },
+      {
+       "kind": "Last Word",
+       "title": "Debating the Great Recession",
+       "printed_page": 527,
+       "pdf_page": 563
+      }
+     ]
+    },
+    {
+     "number": 27,
+     "title": "Measuring Domestic Output and National Income",
+     "printed_page": 531,
+     "pdf_page": 567,
+     "sections": [
+      {
+       "label": null,
+       "title": "Assessing the Economy’s Performance",
+       "printed_page": 531,
+       "pdf_page": 567,
+       "subheadings": [
+        "Gross Domestic Product/A Monetary Measure/Avoiding Multiple Counting/GDP Excludes Nonproduction Transactions/Two Ways of Looking at GDP: Spending and Income"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Expenditures Approach",
+       "printed_page": 535,
+       "pdf_page": 571,
+       "subheadings": [
+        "Personal Consumption Expenditures (C)/Gross Private Domestic Investment (Ig)/Government Purchases (G)/Net Exports (Xn)/Putting It All Together: GDP =C+Ig+ G+Xn"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Income Approach",
+       "printed_page": 538,
+       "pdf_page": 574,
+       "subheadings": [
+        "Compensation of Employees/Rents/Interest/ Proprietors’ Income/Corporate Profits/Taxes on Production and Imports/From National Income to GDP"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Other National Accounts",
+       "printed_page": 539,
+       "pdf_page": 575,
+       "subheadings": [
+        "Net Domestic Product/National Income/Personal Income/Disposable Income/The Circular Flow Revisited"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Nominal GDP versus Real GDP",
+       "printed_page": 541,
+       "pdf_page": 577,
+       "subheadings": [
+        "Adjustment Process in a One-Product Economy/An Alternative Method/Real-World Considerations and Data"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Shortcomings of GDP",
+       "printed_page": 545,
+       "pdf_page": 581,
+       "subheadings": [
+        "Nonmarket Activities/Leisure/Improved Product Quality/The Underground Economy/GDP and the Environment/Composition and Distribution of Output/Noneconomic Sources of Well-Being/The Importance of Intermediate Output"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Stocks versus Flows",
+       "printed_page": 537,
+       "pdf_page": 573
+      },
+      {
+       "kind": "Last Word",
+       "title": "Magical Mystery Tour",
+       "printed_page": 547,
+       "pdf_page": 583
+      }
+     ]
+    },
+    {
+     "number": 28,
+     "title": "Economic Growth",
+     "printed_page": 552,
+     "pdf_page": 588,
+     "sections": [
+      {
+       "label": null,
+       "title": "Economic Growth",
+       "printed_page": 553,
+       "pdf_page": 589,
+       "subheadings": [
+        "Growth as a Goal/Arithmetic of Growth/Growth in the United States"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Modern Economic Growth",
+       "printed_page": 554,
+       "pdf_page": 590,
+       "subheadings": [
+        "The Uneven Distribution of Growth/Catching Up Is Possible/Institutional Structures That Promote Modern Economic Growth"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Determinants of Growth",
+       "printed_page": 559,
+       "pdf_page": 595,
+       "subheadings": [
+        "Supply Factors/Demand Factor/Efficiency Factor/Production Possibilities Analysis"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Accounting for Growth",
+       "printed_page": 561,
+       "pdf_page": 597,
+       "subheadings": [
+        "Labor Inputs versus Labor Productivity/Technological Advance/Quantity of Capital/Education and Training/Economies of Scale and Resource Allocation"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Recent Fluctuations in the Average Rate of Productivity Growth",
+       "printed_page": 564,
+       "pdf_page": 600,
+       "subheadings": [
+        "Reasons for the Rise in the Average Rate of Productivity Growth between 1995 and 2010/Implications for Economic Growth/The Recent Productivity Slow Down"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Is Growth Desirable and Sustainable?",
+       "printed_page": 567,
+       "pdf_page": 603,
+       "subheadings": [
+        "The Antigrowth View/In Defense of Economic Growth"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Economic Growth Rates Matter!",
+       "printed_page": 557,
+       "pdf_page": 593
+      },
+      {
+       "kind": "Consider This",
+       "title": "Patents and Innovation",
+       "printed_page": 559,
+       "pdf_page": 595
+      },
+      {
+       "kind": "Consider This",
+       "title": "Women, the Labor Force, and Economic Growth",
+       "printed_page": 562,
+       "pdf_page": 598
+      },
+      {
+       "kind": "Last Word",
+       "title": "Can Economic Growth Survive Population Decline?",
+       "printed_page": 568,
+       "pdf_page": 604
+      }
+     ]
+    },
+    {
+     "number": 29,
+     "title": "Business Cycles, Unemployment, and Inflation",
+     "printed_page": 573,
+     "pdf_page": 609,
+     "sections": [
+      {
+       "label": null,
+       "title": "The Business Cycle",
+       "printed_page": 573,
+       "pdf_page": 609,
+       "subheadings": [
+        "Phases of the Business Cycle/Causation: A First Glance/Cyclical Impact: Durables and Nondurables"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Unemployment",
+       "printed_page": 576,
+       "pdf_page": 612,
+       "subheadings": [
+        "Measurement of Unemployment/Types of Unemployment/Definition of Full Employment/ Economic Cost of Unemployment/Noneconomic Costs/International Comparisons"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Inflation",
+       "printed_page": 582,
+       "pdf_page": 618,
+       "subheadings": [
+        "Meaning of Inflation/Measurement of Inflation/Facts of Inflation/Types of Inflation/Complexities/Core Inflation"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Redistribution Effects of Inflation",
+       "printed_page": 585,
+       "pdf_page": 621,
+       "subheadings": [
+        "Nominal and Real Income/Anticipations/Who Is Hurt by Inflation?/Who Is Unaffected or Helped by Inflation?/Anticipated Inflation/Negative Nominal Interest Rates/Other Redistribution Issues"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Does Inflation Affect Output?",
+       "printed_page": 588,
+       "pdf_page": 624,
+       "subheadings": [
+        "Cost-Push Inflation and Real Output/Demand-Pull Inflation and Real Output/Hyperinflation"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Downwardly Sticky Wages and Unemployment",
+       "printed_page": 577,
+       "pdf_page": 613
+      },
+      {
+       "kind": "Consider This",
+       "title": "Clipping Coins",
+       "printed_page": 584,
+       "pdf_page": 620
+      },
+      {
+       "kind": "Consider This",
+       "title": "The Specter of Deflation",
+       "printed_page": 588,
+       "pdf_page": 624
+      },
+      {
+       "kind": "Last Word",
+       "title": "Unemployment after the Great Recession",
+       "printed_page": 589,
+       "pdf_page": 625
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "title": "Macroeconomic Models and Fiscal Policy",
+   "label": "EIGHT",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 30,
+     "title": "Basic Macroeconomic Relationships",
+     "printed_page": 595,
+     "pdf_page": 631,
+     "sections": [
+      {
+       "label": null,
+       "title": "The Income-Consumption and Income-Saving Relationships",
+       "printed_page": 595,
+       "pdf_page": 631,
+       "subheadings": [
+        "The Consumption Schedule/The Saving Schedule/Average and Marginal Propensities"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Nonincome Determinants of Consumption and Saving",
+       "printed_page": 600,
+       "pdf_page": 636,
+       "subheadings": [
+        "Other Important Considerations"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Interest-Rate–Investment Relationship",
+       "printed_page": 602,
+       "pdf_page": 638,
+       "subheadings": [
+        "Expected Rate of Return/The Real Interest Rate/Investment Demand Curve"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Shifts of the Investment Demand Curve",
+       "printed_page": 605,
+       "pdf_page": 641,
+       "subheadings": [
+        "Instability of Investment"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Multiplier Effect",
+       "printed_page": 607,
+       "pdf_page": 643,
+       "subheadings": [
+        "Rationale/The Multiplier and the Marginal Propensities/How Large Is the Actual Multiplier Effect?"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "The Great Recession and the Paradox of Thrift",
+       "printed_page": 602,
+       "pdf_page": 638
+      },
+      {
+       "kind": "Consider This",
+       "title": "The Great Recession and the Investment Riddle",
+       "printed_page": 607,
+       "pdf_page": 643
+      },
+      {
+       "kind": "Last Word",
+       "title": "Toppling Dominoes",
+       "printed_page": 610,
+       "pdf_page": 646
+      }
+     ]
+    },
+    {
+     "number": 31,
+     "title": "The Aggregate Expenditures Model",
+     "printed_page": 615,
+     "pdf_page": 651,
+     "sections": [
+      {
+       "label": null,
+       "title": "Assumptions and Simplifications",
+       "printed_page": 616,
+       "pdf_page": 652
+      },
+      {
+       "label": null,
+       "title": "Consumption and Investment Schedules",
+       "printed_page": 616,
+       "pdf_page": 652
+      },
+      {
+       "label": null,
+       "title": "Equilibrium GDP: C+Ig= GDP",
+       "printed_page": 617,
+       "pdf_page": 653,
+       "subheadings": [
+        "Tabular Analysis/Graphical Analysis"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Other Features of Equilibrium GDP",
+       "printed_page": 620,
+       "pdf_page": 656,
+       "subheadings": [
+        "Saving Equals Planned Investment/No Unplanned Changes in Inventories"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Changes in Equilibrium GDP and the Multiplier",
+       "printed_page": 621,
+       "pdf_page": 657
+      },
+      {
+       "label": null,
+       "title": "Adding International Trade",
+       "printed_page": 622,
+       "pdf_page": 658,
+       "subheadings": [
+        "Net Exports and Aggregate Expenditures/The Net Export Schedule/Net Exports and Equilibrium GDP/International Economic Linkages"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Adding the Public Sector",
+       "printed_page": 625,
+       "pdf_page": 661,
+       "subheadings": [
+        "Government Purchases and Equilibrium GDP/Taxation and Equilibrium GDP"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Equilibrium versus Full-Employment GDP",
+       "printed_page": 628,
+       "pdf_page": 664,
+       "subheadings": [
+        "Recessionary Expenditure Gap/Inflationary Expenditure Gap/Application: The Recession of 2007–2009"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Last Word",
+       "title": "Say’s Law, the Great Depression, and Keynes",
+       "printed_page": 631,
+       "pdf_page": 667
+      }
+     ]
+    },
+    {
+     "number": 32,
+     "title": "Aggregate Demand and Aggregate Supply",
+     "printed_page": 637,
+     "pdf_page": 673,
+     "sections": [
+      {
+       "label": null,
+       "title": "Aggregate Demand",
+       "printed_page": 638,
+       "pdf_page": 674,
+       "subheadings": [
+        "Aggregate Demand Curve"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Changes in Aggregate Demand",
+       "printed_page": 639,
+       "pdf_page": 675,
+       "subheadings": [
+        "Consumer Spending/Investment Spending/ Government Spending/Net Export Spending"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Aggregate Supply",
+       "printed_page": 642,
+       "pdf_page": 678,
+       "subheadings": [
+        "Aggregate Supply in the Immediate Short Run/ Aggregate Supply in the Short Run/Aggregate Supply in the Long Run/Focusing on the Short Run"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Changes in Aggregate Supply",
+       "printed_page": 645,
+       "pdf_page": 681,
+       "subheadings": [
+        "Input Prices/Productivity/Legal-Institutional Environment"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Equilibrium in the AD-AS Model",
+       "printed_page": 647,
+       "pdf_page": 683
+      },
+      {
+       "label": null,
+       "title": "Changes in Equilibrium",
+       "printed_page": 647,
+       "pdf_page": 683,
+       "subheadings": [
+        "Increases in AD: Demand-Pull Inflation/Decreases in AD: Recession and Cyclical Unemployment/Decreases in AS: Cost-Push Inflation/Increases in AS: Full Employment with Price-Level Stability"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Ratchet Effect",
+       "printed_page": 650,
+       "pdf_page": 686
+      },
+      {
+       "kind": "Last Word",
+       "title": "Stimulus and the Great Recession",
+       "printed_page": 652,
+       "pdf_page": 688
+      }
+     ],
+     "appendix": {
+      "title": "The Relationship of the Aggregate Demand Curve to the Aggregate Expenditures Model",
+      "printed_page": 657,
+      "pdf_page": 693
+     }
+    },
+    {
+     "number": 33,
+     "title": "Fiscal Policy, Deficits, and Debt",
+     "printed_page": 660,
+     "pdf_page": 696,
+     "sections": [
+      {
+       "label": null,
+       "title": "Fiscal Policy and the AD-AS Model",
+       "printed_page": 660,
+       "pdf_page": 696,
+       "subheadings": [
+        "Expansionary Fiscal Policy/Contractionary Fiscal Policy/Policy Options: G or T?"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Built-In Stability",
+       "printed_page": 664,
+       "pdf_page": 700,
+       "subheadings": [
+        "Automatic or Built-In Stabilizers"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Evaluating How Expansionary or Contractionary Fiscal Policy Is Determined",
+       "printed_page": 665,
+       "pdf_page": 701,
+       "subheadings": [
+        "Cyclically Adjusted Budget"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Recent and Projected U.S. Fiscal Policy",
+       "printed_page": 667,
+       "pdf_page": 703,
+       "subheadings": [
+        "Fiscal Policy from 2000 to 2007/Fiscal Policy during and after the Great Recession/Past and Projected Budget Deficits and Surpluses"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Problems, Criticisms, and Complications of Implementing Fiscal Policy",
+       "printed_page": 669,
+       "pdf_page": 705,
+       "subheadings": [
+        "Problems of Timing/Political Considerations/Future Policy Reversals/Offsetting State and Local Finance/Crowding- Out Effect/Current Thinking on Fiscal Policy"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The U.S. Public Debt",
+       "printed_page": 672,
+       "pdf_page": 708,
+       "subheadings": [
+        "Ownership/Debt and GDP/International Comparisons/Interest Charges/False Concerns/Bankruptcy/Burdening Future Generations/Substantive Issues/Income Distribution/Incentives/Foreign-Owned Public Debt/Crowding-Out Effect Revisited"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Last Word",
+       "title": "The Social Security and Medicare Shortfalls",
+       "printed_page": 676,
+       "pdf_page": 712
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "title": "Money, Banking, and Monetary Policy",
+   "label": "NINE",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 34,
+     "title": "Money, Banking, and Financial Institutions",
+     "printed_page": 683,
+     "pdf_page": 719,
+     "sections": [
+      {
+       "label": null,
+       "title": "The Functions of Money",
+       "printed_page": 684,
+       "pdf_page": 720
+      },
+      {
+       "label": null,
+       "title": "The Components of the Money Supply",
+       "printed_page": 684,
+       "pdf_page": 720,
+       "subheadings": [
+        "Money Definition M 1 /Money Definition M 2"
+       ]
+      },
+      {
+       "label": null,
+       "title": "What “Backs” the Money Supply?",
+       "printed_page": 687,
+       "pdf_page": 723,
+       "subheadings": [
+        "Money as Debt/Value of Money/Money and Prices/Stabilizing Money’s Purchasing Power"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Federal Reserve and the Banking System",
+       "printed_page": 689,
+       "pdf_page": 725,
+       "subheadings": [
+        "Historical Background/Board of Governors/The 12 Federal Reserve Banks/FOMC/Commercial Banks and Thrifts"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Fed Functions, Responsibilities, and Independence",
+       "printed_page": 692,
+       "pdf_page": 728,
+       "subheadings": [
+        "Federal Reserve Independence"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Financial Crisis of2007 and 2008",
+       "printed_page": 693,
+       "pdf_page": 729,
+       "subheadings": [
+        "The Mortgage Default Crisis/Securitization/Failures and Near-Failures of Financial Firms"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Policy Response to the Financial Crisis",
+       "printed_page": 695,
+       "pdf_page": 731,
+       "subheadings": [
+        "The Treasury Bailout: TARP/The Fed’s Lender-of- Last- Resort Activities"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Postcrisis U.S. Financial Services Industry",
+       "printed_page": 696,
+       "pdf_page": 732
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Are Credit Cards Money?",
+       "printed_page": 687,
+       "pdf_page": 723
+      },
+      {
+       "kind": "Last Word",
+       "title": "Extend and Pretend",
+       "printed_page": 698,
+       "pdf_page": 734
+      }
+     ]
+    },
+    {
+     "number": 35,
+     "title": "Money Creation",
+     "printed_page": 702,
+     "pdf_page": 738,
+     "sections": [
+      {
+       "label": null,
+       "title": "The Fractional Reserve System",
+       "printed_page": 702,
+       "pdf_page": 738,
+       "subheadings": [
+        "Illustrating the Idea: The Goldsmiths/Significant Characteristics of Fractional Reserve Banking"
+       ]
+      },
+      {
+       "label": null,
+       "title": "A Single Commercial Bank",
+       "printed_page": 703,
+       "pdf_page": 739,
+       "subheadings": [
+        "Transaction 1: Creating a Bank/Transaction 2: Acquiring Property and Equipment/Transaction 3: Accepting Deposits/Transaction 4: Depositing Reserves in a Federal Reserve Bank/Transaction 5: Clearing a Check Drawn against the Bank"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Money-Creating Transactions of a Commercial Bank",
+       "printed_page": 707,
+       "pdf_page": 743,
+       "subheadings": [
+        "Transaction 6: Granting a Loan/Transaction 7: Buying Government Securities/Profits, Liquidity, and the Federal Funds Market"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Banking System: Multiple-Deposit Expansion",
+       "printed_page": 710,
+       "pdf_page": 746,
+       "subheadings": [
+        "The Banking System’s Lending Potential"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Monetary Multiplier",
+       "printed_page": 712,
+       "pdf_page": 748,
+       "subheadings": [
+        "Reversibility: The Multiple Destruction of Money"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Last Word",
+       "title": "Banking, Leverage, and Financial Instability",
+       "printed_page": 713,
+       "pdf_page": 749
+      }
+     ]
+    },
+    {
+     "number": 36,
+     "title": "Interest Rates and Monetary Policy",
+     "printed_page": 717,
+     "pdf_page": 753,
+     "sections": [
+      {
+       "label": null,
+       "title": "Interest Rates",
+       "printed_page": 717,
+       "pdf_page": 753,
+       "subheadings": [
+        "The Demand for Money/The Equilibrium Interest Rate/Interest Rates and Bond Prices"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Consolidated Balance Sheet of the Federal Reserve Banks",
+       "printed_page": 720,
+       "pdf_page": 756,
+       "subheadings": [
+        "Assets/Liabilities"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Tools of Monetary Policy",
+       "printed_page": 721,
+       "pdf_page": 757,
+       "subheadings": [
+        "Open-Market Operations/The Reserve Ratio/The Discount Rate/Interest on Reserves/Relative Importance"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Targeting the Federal Funds Rate",
+       "printed_page": 727,
+       "pdf_page": 763,
+       "subheadings": [
+        "Expansionary Monetary Policy/Restrictive Monetary Policy/The Taylor Rule"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Monetary Policy, Real GDP, and the Price Level",
+       "printed_page": 732,
+       "pdf_page": 768,
+       "subheadings": [
+        "Cause-Effect Chain/Effects of an Expansionary Monetary Policy/Effects of a Restrictive Monetary Policy"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Monetary Policy: Evaluation and Issues",
+       "printed_page": 736,
+       "pdf_page": 772,
+       "subheadings": [
+        "Recent U.S. Monetary Policy/Problems and Complications"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The “Big Picture”",
+       "printed_page": 739,
+       "pdf_page": 775
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Repo, Man",
+       "printed_page": 725,
+       "pdf_page": 761
+      },
+      {
+       "kind": "Last Word",
+       "title": "Less Than Zero",
+       "printed_page": 738,
+       "pdf_page": 774
+      }
+     ]
+    },
+    {
+     "number": 37,
+     "title": "Financial Economics",
+     "printed_page": 746,
+     "pdf_page": 782,
+     "sections": [
+      {
+       "label": null,
+       "title": "Financial Investment",
+       "printed_page": 747,
+       "pdf_page": 783
+      },
+      {
+       "label": null,
+       "title": "Present Value",
+       "printed_page": 747,
+       "pdf_page": 783,
+       "subheadings": [
+        "Compound Interest/The Present Value Model/Applications"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Some Popular Investments",
+       "printed_page": 750,
+       "pdf_page": 786,
+       "subheadings": [
+        "Stocks/Bonds/Mutual Funds"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Calculating Investment Returns",
+       "printed_page": 752,
+       "pdf_page": 788,
+       "subheadings": [
+        "Percentage Rates of Return/The Inverse Relationship between Asset Prices and Rates of Return"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Arbitrage",
+       "printed_page": 753,
+       "pdf_page": 789
+      },
+      {
+       "label": null,
+       "title": "Risk",
+       "printed_page": 753,
+       "pdf_page": 789,
+       "subheadings": [
+        "Diversification"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Comparing Risky Investments",
+       "printed_page": 755,
+       "pdf_page": 791,
+       "subheadings": [
+        "Average Expected Rate of Return/Beta/Relationship of Risk and Average Expected Rates of Return/The Risk- Free Rate of Return"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Security Market Line",
+       "printed_page": 757,
+       "pdf_page": 793,
+       "subheadings": [
+        "Security Market Line: Applications"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Corporate Ownership",
+       "printed_page": 752,
+       "pdf_page": 788
+      },
+      {
+       "kind": "Last Word",
+       "title": "Index Funds versus Actively Managed Funds",
+       "printed_page": 761,
+       "pdf_page": 797
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "title": "Extensions and Issues",
+   "label": "TEN",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 38,
+     "title": "Extending the Analysis of Aggregate Supply",
+     "printed_page": 767,
+     "pdf_page": 803,
+     "sections": [
+      {
+       "label": null,
+       "title": "From Short Run to Long Run",
+       "printed_page": 768,
+       "pdf_page": 804,
+       "subheadings": [
+        "Short-Run Aggregate Supply/Long-Run Aggregate Supply/Long-Run Equilibrium in the AD-AS Model"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Applying the Extended AD-AS Model",
+       "printed_page": 770,
+       "pdf_page": 806,
+       "subheadings": [
+        "Demand-Pull Inflation in the Extended AD-AS Model/ Cost-Push Inflation in the Extended AD-AS Model/ Recession and the Extended AD-AS Model/Economic Growth with Ongoing Inflation"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Inflation-Unemployment Relationship",
+       "printed_page": 774,
+       "pdf_page": 810,
+       "subheadings": [
+        "The Phillips Curve/Aggregate Supply Shocks and the Phillips Curve"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Long-Run Phillips Curve",
+       "printed_page": 778,
+       "pdf_page": 814,
+       "subheadings": [
+        "Short-Run Phillips Curve/Long-Run Vertical Phillips Curve/Disinflation"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Taxation and Aggregate Supply",
+       "printed_page": 779,
+       "pdf_page": 815,
+       "subheadings": [
+        "Taxes and Incentives to Work/Incentives to Save and Invest/The Laffer Curve/Criticisms of the Laffer Curve/Rebuttal and Evaluation"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Sherwood Forest",
+       "printed_page": 781,
+       "pdf_page": 817
+      },
+      {
+       "kind": "Last Word",
+       "title": "Do Tax Increases Reduce Real GDP?",
+       "printed_page": 782,
+       "pdf_page": 818
+      }
+     ]
+    },
+    {
+     "number": 39,
+     "title": "Current Issues in Macro Theory and Policy",
+     "printed_page": 787,
+     "pdf_page": 823,
+     "sections": [
+      {
+       "label": null,
+       "title": "What Causes Macro Instability?",
+       "printed_page": 787,
+       "pdf_page": 823,
+       "subheadings": [
+        "Mainstream View/Monetarist View/Real-Business- Cycle View/Coordination Failures"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Does the Economy “Self-Correct”?",
+       "printed_page": 791,
+       "pdf_page": 827,
+       "subheadings": [
+        "New Classical View of Self-Correction/Mainstream View of Self-Correction"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Rules or Discretion?",
+       "printed_page": 795,
+       "pdf_page": 831,
+       "subheadings": [
+        "In Support of Policy Rules/In Defense of Discretionary Stabilization Policy/Policy Successes"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Summary of Alternative Views",
+       "printed_page": 798,
+       "pdf_page": 834
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "Too Much Money?",
+       "printed_page": 790,
+       "pdf_page": 826
+      },
+      {
+       "kind": "Consider This",
+       "title": "On the Road Again",
+       "printed_page": 795,
+       "pdf_page": 831
+      },
+      {
+       "kind": "Last Word",
+       "title": "Market Monetarism",
+       "printed_page": 799,
+       "pdf_page": 835
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "title": "International Economics",
+   "label": "ELEVEN",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 40,
+     "title": "International Trade",
+     "printed_page": 804,
+     "pdf_page": 840,
+     "sections": [
+      {
+       "label": null,
+       "title": "Some Key Trade Facts",
+       "printed_page": 805,
+       "pdf_page": 841
+      },
+      {
+       "label": null,
+       "title": "The Economic Basis for Trade",
+       "printed_page": 806,
+       "pdf_page": 842,
+       "subheadings": [
+        "Comparative Advantage/Two Isolated Nations/Specializing Based on Comparative Advantage/Terms of Trade/Gains from Trade/Trade with Increasing Costs/The Case for Free Trade"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Supply and Demand Analysis of Exports and Imports",
+       "printed_page": 813,
+       "pdf_page": 849,
+       "subheadings": [
+        "Supply and Demand in the United States/Supply and Demand in Canada/Equilibrium World Price, Exports, and Imports"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Trade Barriers and Export Subsidies",
+       "printed_page": 817,
+       "pdf_page": 853,
+       "subheadings": [
+        "Economic Impact of Tariffs/Economic Impact of Quotas/Net Costs of Tariffs and Quotas"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Case for Protection: A Critical Review",
+       "printed_page": 819,
+       "pdf_page": 855,
+       "subheadings": [
+        "Military Self-Sufficiency Argument/Diversification- for-Stability Argument/Infant Industry Argument/ Protection-against-Dumping Argument/Increased Domestic Employment Argument/Cheap Foreign Labor Argument"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Multilateral Trade Agreements and Free-Trade Zones",
+       "printed_page": 822,
+       "pdf_page": 858,
+       "subheadings": [
+        "General Agreement on Tariffs and Trade/World Trade Organization/The European Union/North American Free Trade Agreement/Recognizing Those Hurt by Free Trade/Trade Adjustment Assistance/Offshoring of Jobs"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "A CPA and a House Painter",
+       "printed_page": 807,
+       "pdf_page": 843
+      },
+      {
+       "kind": "Consider This",
+       "title": "Misunderstanding the Gains from Trade",
+       "printed_page": 812,
+       "pdf_page": 848
+      },
+      {
+       "kind": "Consider This",
+       "title": "Buy American?",
+       "printed_page": 817,
+       "pdf_page": 853
+      },
+      {
+       "kind": "Last Word",
+       "title": "Petition of the Candlemakers, 1845",
+       "printed_page": 825,
+       "pdf_page": 861
+      }
+     ]
+    },
+    {
+     "number": 41,
+     "title": "The Balance of Payments, Exchange Rates, and Trade Deficits",
+     "printed_page": 830,
+     "pdf_page": 866,
+     "sections": [
+      {
+       "label": null,
+       "title": "International Financial Transactions",
+       "printed_page": 830,
+       "pdf_page": 866
+      },
+      {
+       "label": null,
+       "title": "The Balance of Payments",
+       "printed_page": 831,
+       "pdf_page": 867,
+       "subheadings": [
+        "Current Account/Capital and Financial Account/Why the Balance?"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Flexible Exchange Rates",
+       "printed_page": 834,
+       "pdf_page": 870,
+       "subheadings": [
+        "Depreciation and Appreciation/Determinants of Exchange Rates/Disadvantages of Flexible Exchange Rates"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Fixed Exchange Rates",
+       "printed_page": 839,
+       "pdf_page": 875,
+       "subheadings": [
+        "Foreign Exchange Market/Official Reserves/The Sizes of Currency Purchases and Sales/Small and Alternating Changes in FX Reserves and the Domestic Money Supply/Large and Continuous Changes in FX Reserves and the Domestic Money Supply/Confusing Payments Terminology"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Current Exchange Rate System: The Managed Float",
+       "printed_page": 844,
+       "pdf_page": 880
+      },
+      {
+       "label": null,
+       "title": "Recent U.S. Trade Deficits",
+       "printed_page": 846,
+       "pdf_page": 882,
+       "subheadings": [
+        "Causes of the Trade Deficits/Implications of U.S. Trade Deficits"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Consider This",
+       "title": "China’s Inflationary Peg",
+       "printed_page": 842,
+       "pdf_page": 878
+      },
+      {
+       "kind": "Last Word",
+       "title": "Are Common Currencies Common Sense?",
+       "printed_page": 848,
+       "pdf_page": 884
+      }
+     ],
+     "appendix": {
+      "title": "Previous International Exchange-Rate Systems",
+      "printed_page": 853,
+      "pdf_page": 889
+     }
+    },
+    {
+     "number": 42,
+     "title": "The Economics of Developing Countries",
+     "printed_page": 857,
+     "pdf_page": 893,
+     "sections": [
+      {
+       "label": null,
+       "title": "The Rich and the Poor",
+       "printed_page": 857,
+       "pdf_page": 893,
+       "subheadings": [
+        "Classifications/Comparisons/Growth, Decline, and Income Gaps/The Human Realities of Poverty"
+       ]
+      },
+      {
+       "label": null,
+       "title": "Obstacles to Economic Development",
+       "printed_page": 860,
+       "pdf_page": 896,
+       "subheadings": [
+        "Natural Resources/Human Resources/Capital Accumulation/Technological Advance/Sociocultural and Institutional Factors"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Vicious Circle",
+       "printed_page": 866,
+       "pdf_page": 902
+      },
+      {
+       "label": null,
+       "title": "The Role of Government",
+       "printed_page": 867,
+       "pdf_page": 903,
+       "subheadings": [
+        "A Positive Role/Public-Sector Problems"
+       ]
+      },
+      {
+       "label": null,
+       "title": "The Role of Advanced Nations",
+       "printed_page": 869,
+       "pdf_page": 905,
+       "subheadings": [
+        "Expanding Trade/Admitting Temporary Workers/Discouraging Arms Sales/Foreign Aid: Public Loans and Grants/Flows of Private Capital"
+       ]
+      }
+     ],
+     "features": [
+      {
+       "kind": "Last Word",
+       "title": "Microfinance and Cash Transfers",
+       "printed_page": 872,
+       "pdf_page": 908
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "appendices": [],
+ "backmatter": [
+  {
+   "label": "Tables",
+   "title": "Tables",
+   "printed_page": null,
+   "pdf_page": null,
+   "page_label": null
+  },
+  {
+   "label": "Glossary",
+   "title": "Glossary",
+   "printed_page": null,
+   "pdf_page": null,
+   "page_label": "G-0"
+  },
+  {
+   "label": "Index",
+   "title": "Index",
+   "printed_page": null,
+   "pdf_page": null,
+   "page_label": "I-1"
+  }
+ ]
+}
