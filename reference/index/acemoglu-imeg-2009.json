@@ -1,0 +1,1930 @@
+{
+ "id": "acemoglu-imeg-2009",
+ "title": "Introduction to Modern Economic Growth",
+ "authors": [
+  "Daron Acemoglu"
+ ],
+ "edition": "First edition",
+ "publisher": "Princeton University Press",
+ "year": 2009,
+ "isbn": "978-0-691-13292-1",
+ "file": "reference/textbooks/Acemoglu - Introduction to Modern Economic Growth (2009).pdf",
+ "page_count": 1009,
+ "printed_to_pdf_offset": 18,
+ "note": "Structural metadata only - part, chapter and section titles with page numbers, so an assessment can cite a page that can be opened. No passage of the copyrighted work is reproduced.",
+ "parts": [
+  {
+   "number": 0,
+   "title": "Introduction",
+   "label": "I",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 1,
+     "title": "Economic Growth and Economic Development: The Questions",
+     "printed_page": 3,
+     "pdf_page": 21,
+     "sections": [
+      {
+       "label": "1.1",
+       "title": "Cross-Country Income Differences",
+       "printed_page": 3,
+       "pdf_page": 21
+      },
+      {
+       "label": "1.2",
+       "title": "Income and Welfare",
+       "printed_page": 7,
+       "pdf_page": 25
+      },
+      {
+       "label": "1.3",
+       "title": "Economic Growth and Income Differences",
+       "printed_page": 9,
+       "pdf_page": 27
+      },
+      {
+       "label": "1.4",
+       "title": "Origins of Today’s Income Differences and World Economic Growth",
+       "printed_page": 11,
+       "pdf_page": 29
+      },
+      {
+       "label": "1.5",
+       "title": "Conditional Convergence",
+       "printed_page": 15,
+       "pdf_page": 33
+      },
+      {
+       "label": "1.6",
+       "title": "Correlates of Economic Growth",
+       "printed_page": 18,
+       "pdf_page": 36
+      },
+      {
+       "label": "1.7",
+       "title": "From Correlates to Fundamental Causes",
+       "printed_page": 19,
+       "pdf_page": 37
+      },
+      {
+       "label": "1.8",
+       "title": "The Agenda",
+       "printed_page": 21,
+       "pdf_page": 39
+      },
+      {
+       "label": "1.9",
+       "title": "References and Literature",
+       "printed_page": 23,
+       "pdf_page": 41
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 2,
+     "title": "The Solow Growth Model",
+     "printed_page": 26,
+     "pdf_page": 44,
+     "sections": [
+      {
+       "label": "2.1",
+       "title": "The Economic Environment of the Basic Solow Model",
+       "printed_page": 27,
+       "pdf_page": 45
+      },
+      {
+       "label": "2.2",
+       "title": "The Solow Model in Discrete Time",
+       "printed_page": 34,
+       "pdf_page": 52
+      },
+      {
+       "label": "2.3",
+       "title": "Transitional Dynamics in the Discrete-Time Solow Model",
+       "printed_page": 43,
+       "pdf_page": 61
+      },
+      {
+       "label": "2.4",
+       "title": "The Solow Model in Continuous Time",
+       "printed_page": 47,
+       "pdf_page": 65
+      },
+      {
+       "label": "2.5",
+       "title": "Transitional Dynamics in the Continuous-Time Solow Model",
+       "printed_page": 51,
+       "pdf_page": 69
+      },
+      {
+       "label": "2.6",
+       "title": "A First Look at Sustained Growth",
+       "printed_page": 55,
+       "pdf_page": 73
+      },
+      {
+       "label": "2.7",
+       "title": "Solow Model with Technological Progress",
+       "printed_page": 56,
+       "pdf_page": 74
+      },
+      {
+       "label": "2.8",
+       "title": "Comparative Dynamics",
+       "printed_page": 67,
+       "pdf_page": 85
+      },
+      {
+       "label": "2.9",
+       "title": "Taking Stock",
+       "printed_page": 68,
+       "pdf_page": 86
+      },
+      {
+       "label": "2.10",
+       "title": "References and Literature",
+       "printed_page": 69,
+       "pdf_page": 87
+      },
+      {
+       "label": "2.11",
+       "title": "Exercises",
+       "printed_page": 71,
+       "pdf_page": 89
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 3,
+     "title": "The Solow Model and the Data",
+     "printed_page": 77,
+     "pdf_page": 95,
+     "sections": [
+      {
+       "label": "3.1",
+       "title": "Growth Accounting",
+       "printed_page": 77,
+       "pdf_page": 95
+      },
+      {
+       "label": "3.2",
+       "title": "The Solow Model and Regression Analyses",
+       "printed_page": 80,
+       "pdf_page": 98
+      },
+      {
+       "label": "3.3",
+       "title": "The Solow Model with Human Capital",
+       "printed_page": 85,
+       "pdf_page": 103
+      },
+      {
+       "label": "3.4",
+       "title": "Solow Model and Cross-Country Income Differences: Regression Analyses",
+       "printed_page": 90,
+       "pdf_page": 108
+      },
+      {
+       "label": "3.5",
+       "title": "Calibrating Productivity Differences",
+       "printed_page": 96,
+       "pdf_page": 114
+      },
+      {
+       "label": "3.6",
+       "title": "Estimating Productivity Differences",
+       "printed_page": 100,
+       "pdf_page": 118
+      },
+      {
+       "label": "3.7",
+       "title": "Taking Stock",
+       "printed_page": 105,
+       "pdf_page": 123
+      },
+      {
+       "label": "3.8",
+       "title": "References and Literature",
+       "printed_page": 106,
+       "pdf_page": 124
+      },
+      {
+       "label": "3.9",
+       "title": "Exercises",
+       "printed_page": 107,
+       "pdf_page": 125
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 4,
+     "title": "Fundamental Determinants of Differences in Economic Performance",
+     "printed_page": 109,
+     "pdf_page": 127,
+     "sections": [
+      {
+       "label": "4.1",
+       "title": "Proximate versus Fundamental Causes",
+       "printed_page": 109,
+       "pdf_page": 127
+      },
+      {
+       "label": "4.2",
+       "title": "Economies of Scale, Population, Technology, and World Growth",
+       "printed_page": 112,
+       "pdf_page": 130
+      },
+      {
+       "label": "4.3",
+       "title": "The Four Fundamental Causes",
+       "printed_page": 114,
+       "pdf_page": 132
+      },
+      {
+       "label": "4.4",
+       "title": "The Effect of Institutions on Economic Growth",
+       "printed_page": 123,
+       "pdf_page": 141
+      },
+      {
+       "label": "4.5",
+       "title": "What Types of Institutions?",
+       "printed_page": 136,
+       "pdf_page": 154
+      },
+      {
+       "label": "4.6",
+       "title": "Disease and Development",
+       "printed_page": 137,
+       "pdf_page": 155
+      },
+      {
+       "label": "4.7",
+       "title": "Political Economy of Institutions: First Thoughts",
+       "printed_page": 140,
+       "pdf_page": 158
+      },
+      {
+       "label": "4.8",
+       "title": "Taking Stock",
+       "printed_page": 140,
+       "pdf_page": 158
+      },
+      {
+       "label": "4.9",
+       "title": "References and Literature",
+       "printed_page": 141,
+       "pdf_page": 159
+      },
+      {
+       "label": "4.10",
+       "title": "Exercises",
+       "printed_page": 143,
+       "pdf_page": 161
+      }
+     ],
+     "features": []
+    }
+   ]
+  },
+  {
+   "number": 0,
+   "title": "Toward Neoclassical Growth",
+   "label": "II",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 5,
+     "title": "Foundations of Neoclassical Growth",
+     "printed_page": 147,
+     "pdf_page": 165,
+     "sections": [
+      {
+       "label": "5.1",
+       "title": "Preliminaries",
+       "printed_page": 147,
+       "pdf_page": 165
+      },
+      {
+       "label": "5.2",
+       "title": "The Representative Household",
+       "printed_page": 149,
+       "pdf_page": 167
+      },
+      {
+       "label": "5.3",
+       "title": "Inﬁnite Planning Horizon",
+       "printed_page": 156,
+       "pdf_page": 174
+      },
+      {
+       "label": "5.4",
+       "title": "The Representative Firm",
+       "printed_page": 158,
+       "pdf_page": 176
+      },
+      {
+       "label": "5.5",
+       "title": "Problem Formulation",
+       "printed_page": 160,
+       "pdf_page": 178
+      },
+      {
+       "label": "5.6",
+       "title": "Welfare Theorems",
+       "printed_page": 161,
+       "pdf_page": 179
+      },
+      {
+       "label": "5.7",
+       "title": "Proof of the Second Welfare Theorem (Theorem 5.7) *",
+       "printed_page": 168,
+       "pdf_page": 186
+      },
+      {
+       "label": "5.8",
+       "title": "Sequential Trading",
+       "printed_page": 171,
+       "pdf_page": 189
+      },
+      {
+       "label": "5.9",
+       "title": "Optimal Growth",
+       "printed_page": 174,
+       "pdf_page": 192
+      },
+      {
+       "label": "5.10",
+       "title": "Taking Stock",
+       "printed_page": 176,
+       "pdf_page": 194
+      },
+      {
+       "label": "5.11",
+       "title": "References and Literature",
+       "printed_page": 176,
+       "pdf_page": 194
+      },
+      {
+       "label": "5.12",
+       "title": "Exercises",
+       "printed_page": 178,
+       "pdf_page": 196
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 6,
+     "title": "Inﬁnite-Horizon Optimization and Dynamic Programming",
+     "printed_page": 182,
+     "pdf_page": 200,
+     "sections": [
+      {
+       "label": "6.1",
+       "title": "Discrete-Time Inﬁnite-Horizon Optimization",
+       "printed_page": 182,
+       "pdf_page": 200
+      },
+      {
+       "label": "6.2",
+       "title": "Stationary Dynamic Programming",
+       "printed_page": 185,
+       "pdf_page": 203
+      },
+      {
+       "label": "6.3",
+       "title": "Stationary Dynamic Programming Theorems",
+       "printed_page": 187,
+       "pdf_page": 205
+      },
+      {
+       "label": "6.4",
+       "title": "The Contraction Mapping Theorem and Applications *",
+       "printed_page": 190,
+       "pdf_page": 208
+      },
+      {
+       "label": "6.5",
+       "title": "Proofs of the Main Dynamic Programming Theorems *",
+       "printed_page": 194,
+       "pdf_page": 212
+      },
+      {
+       "label": "6.6",
+       "title": "Applications of Stationary Dynamic Programming",
+       "printed_page": 201,
+       "pdf_page": 219
+      },
+      {
+       "label": "6.7",
+       "title": "Nonstationary Inﬁnite-Horizon Optimization",
+       "printed_page": 211,
+       "pdf_page": 229
+      },
+      {
+       "label": "6.8",
+       "title": "Optimal Growth in Discrete Time",
+       "printed_page": 215,
+       "pdf_page": 233
+      },
+      {
+       "label": "6.9",
+       "title": "Competitive Equilibrium Growth",
+       "printed_page": 219,
+       "pdf_page": 237
+      },
+      {
+       "label": "6.10",
+       "title": "Computation",
+       "printed_page": 221,
+       "pdf_page": 239
+      },
+      {
+       "label": "6.11",
+       "title": "Taking Stock",
+       "printed_page": 221,
+       "pdf_page": 239
+      },
+      {
+       "label": "6.12",
+       "title": "References and Literature",
+       "printed_page": 222,
+       "pdf_page": 240
+      },
+      {
+       "label": "6.13",
+       "title": "Exercises",
+       "printed_page": 223,
+       "pdf_page": 241
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 7,
+     "title": "An Introduction to the Theory of Optimal Control",
+     "printed_page": 227,
+     "pdf_page": 245,
+     "sections": [
+      {
+       "label": "7.1",
+       "title": "Variational Arguments",
+       "printed_page": 228,
+       "pdf_page": 246
+      },
+      {
+       "label": "7.2",
+       "title": "The Maximum Principle: A First Look",
+       "printed_page": 235,
+       "pdf_page": 253
+      },
+      {
+       "label": "7.3",
+       "title": "Inﬁnite-Horizon Optimal Control",
+       "printed_page": 240,
+       "pdf_page": 258
+      },
+      {
+       "label": "7.4",
+       "title": "More on Transversality Conditions",
+       "printed_page": 250,
+       "pdf_page": 268
+      },
+      {
+       "label": "7.5",
+       "title": "Discounted Inﬁnite-Horizon Optimal Control",
+       "printed_page": 253,
+       "pdf_page": 271
+      },
+      {
+       "label": "7.6",
+       "title": "Existence of Solutions, Concavity, and Differentiability *",
+       "printed_page": 259,
+       "pdf_page": 277
+      },
+      {
+       "label": "7.7",
+       "title": "A First Look at Optimal Growth in Continuous Time",
+       "printed_page": 268,
+       "pdf_page": 286
+      },
+      {
+       "label": "7.8",
+       "title": "The q-Theory of Investment and Saddle-Path Stability",
+       "printed_page": 269,
+       "pdf_page": 287
+      },
+      {
+       "label": "7.9",
+       "title": "Taking Stock",
+       "printed_page": 274,
+       "pdf_page": 292
+      },
+      {
+       "label": "7.10",
+       "title": "References and Literature",
+       "printed_page": 275,
+       "pdf_page": 293
+      },
+      {
+       "label": "7.11",
+       "title": "Exercises",
+       "printed_page": 278,
+       "pdf_page": 296
+      }
+     ],
+     "features": []
+    }
+   ]
+  },
+  {
+   "number": 0,
+   "title": "Neoclassical Growth",
+   "label": "III",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 8,
+     "title": "The Neoclassical Growth Model",
+     "printed_page": 287,
+     "pdf_page": 305,
+     "sections": [
+      {
+       "label": "8.1",
+       "title": "Preferences, Technology, and Demographics",
+       "printed_page": 287,
+       "pdf_page": 305
+      },
+      {
+       "label": "8.2",
+       "title": "Characterization of Equilibrium",
+       "printed_page": 293,
+       "pdf_page": 311
+      },
+      {
+       "label": "8.3",
+       "title": "Optimal Growth",
+       "printed_page": 298,
+       "pdf_page": 316
+      },
+      {
+       "label": "8.4",
+       "title": "Steady-State Equilibrium",
+       "printed_page": 300,
+       "pdf_page": 318
+      },
+      {
+       "label": "8.5",
+       "title": "Transitional Dynamics and Uniqueness of Equilibrium",
+       "printed_page": 302,
+       "pdf_page": 320
+      },
+      {
+       "label": "8.6",
+       "title": "Neoclassical Growth in Discrete Time",
+       "printed_page": 305,
+       "pdf_page": 323
+      },
+      {
+       "label": "8.7",
+       "title": "Technological Change and the Canonical Neoclassical Model",
+       "printed_page": 306,
+       "pdf_page": 324
+      },
+      {
+       "label": "8.8",
+       "title": "The Role of Policy",
+       "printed_page": 312,
+       "pdf_page": 330
+      },
+      {
+       "label": "8.9",
+       "title": "Comparative Dynamics",
+       "printed_page": 313,
+       "pdf_page": 331
+      },
+      {
+       "label": "8.10",
+       "title": "A Quantitative Evaluation",
+       "printed_page": 315,
+       "pdf_page": 333
+      },
+      {
+       "label": "8.11",
+       "title": "Extensions",
+       "printed_page": 317,
+       "pdf_page": 335
+      },
+      {
+       "label": "8.12",
+       "title": "Taking Stock",
+       "printed_page": 317,
+       "pdf_page": 335
+      },
+      {
+       "label": "8.13",
+       "title": "References and Literature",
+       "printed_page": 318,
+       "pdf_page": 336
+      },
+      {
+       "label": "8.14",
+       "title": "Exercises",
+       "printed_page": 319,
+       "pdf_page": 337
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 9,
+     "title": "Growth with Overlapping Generations",
+     "printed_page": 327,
+     "pdf_page": 345,
+     "sections": [
+      {
+       "label": "9.1",
+       "title": "Problems of Inﬁnity",
+       "printed_page": 328,
+       "pdf_page": 346
+      },
+      {
+       "label": "9.2",
+       "title": "The Baseline Overlapping Generations Model",
+       "printed_page": 329,
+       "pdf_page": 347
+      },
+      {
+       "label": "9.3",
+       "title": "The Canonical Overlapping Generations Model",
+       "printed_page": 335,
+       "pdf_page": 353
+      },
+      {
+       "label": "9.4",
+       "title": "Overaccumulation and Pareto Optimality of Competitive Equilibrium in the Overlapping Generations Model",
+       "printed_page": 336,
+       "pdf_page": 354
+      },
+      {
+       "label": "9.5",
+       "title": "Role of Social Security in Capital Accumulation",
+       "printed_page": 339,
+       "pdf_page": 357
+      },
+      {
+       "label": "9.6",
+       "title": "Overlapping Generations with Impure Altruism",
+       "printed_page": 342,
+       "pdf_page": 360
+      },
+      {
+       "label": "9.7",
+       "title": "Overlapping Generations with Perpetual Youth",
+       "printed_page": 345,
+       "pdf_page": 363
+      },
+      {
+       "label": "9.8",
+       "title": "Overlapping Generations in Continuous Time",
+       "printed_page": 348,
+       "pdf_page": 366
+      },
+      {
+       "label": "9.9",
+       "title": "Taking Stock",
+       "printed_page": 353,
+       "pdf_page": 371
+      },
+      {
+       "label": "9.10",
+       "title": "References and Literature",
+       "printed_page": 354,
+       "pdf_page": 372
+      },
+      {
+       "label": "9.11",
+       "title": "Exercises",
+       "printed_page": 355,
+       "pdf_page": 373
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 10,
+     "title": "Human Capital and Economic Growth",
+     "printed_page": 359,
+     "pdf_page": 377,
+     "sections": [
+      {
+       "label": "10.1",
+       "title": "A Simple Separation Theorem",
+       "printed_page": 359,
+       "pdf_page": 377
+      },
+      {
+       "label": "10.2",
+       "title": "Schooling Investments and Returns to Education",
+       "printed_page": 361,
+       "pdf_page": 379
+      },
+      {
+       "label": "10.3",
+       "title": "The Ben-Porath Model",
+       "printed_page": 363,
+       "pdf_page": 381
+      },
+      {
+       "label": "10.4",
+       "title": "Neoclassical Growth with Physical and Human Capital",
+       "printed_page": 367,
+       "pdf_page": 385
+      },
+      {
+       "label": "10.5",
+       "title": "Capital-Skill Complementarity in an Overlapping Generations Model",
+       "printed_page": 371,
+       "pdf_page": 389
+      },
+      {
+       "label": "10.6",
+       "title": "Physical and Human Capital with Imperfect Labor Markets",
+       "printed_page": 374,
+       "pdf_page": 392
+      },
+      {
+       "label": "10.7",
+       "title": "Human Capital Externalities",
+       "printed_page": 379,
+       "pdf_page": 397
+      },
+      {
+       "label": "10.8",
+       "title": "The Nelson-Phelps Model of Human Capital",
+       "printed_page": 380,
+       "pdf_page": 398
+      },
+      {
+       "label": "10.9",
+       "title": "Taking Stock",
+       "printed_page": 382,
+       "pdf_page": 400
+      },
+      {
+       "label": "10.10",
+       "title": "References and Literature",
+       "printed_page": 384,
+       "pdf_page": 402
+      },
+      {
+       "label": "10.11",
+       "title": "Exercises",
+       "printed_page": 384,
+       "pdf_page": 402
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 11,
+     "title": "First-Generation Models of Endogenous Growth",
+     "printed_page": 387,
+     "pdf_page": 405,
+     "sections": [
+      {
+       "label": "11.1",
+       "title": "The AK Model Revisited",
+       "printed_page": 388,
+       "pdf_page": 406
+      },
+      {
+       "label": "11.2",
+       "title": "The AK Model with Physical and Human Capital",
+       "printed_page": 393,
+       "pdf_page": 411
+      },
+      {
+       "label": "11.3",
+       "title": "The Two-Sector AK Model",
+       "printed_page": 395,
+       "pdf_page": 413
+      },
+      {
+       "label": "11.4",
+       "title": "Growth with Externalities",
+       "printed_page": 398,
+       "pdf_page": 416
+      },
+      {
+       "label": "11.5",
+       "title": "Taking Stock",
+       "printed_page": 402,
+       "pdf_page": 420
+      },
+      {
+       "label": "11.6",
+       "title": "References and Literature",
+       "printed_page": 404,
+       "pdf_page": 422
+      },
+      {
+       "label": "11.7",
+       "title": "Exercises",
+       "printed_page": 404,
+       "pdf_page": 422
+      }
+     ],
+     "features": []
+    }
+   ]
+  },
+  {
+   "number": 0,
+   "title": "Endogenous Technological Change",
+   "label": "IV",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 12,
+     "title": "Modeling Technological Change",
+     "printed_page": 411,
+     "pdf_page": 429,
+     "sections": [
+      {
+       "label": "12.1",
+       "title": "Different Conceptions of Technology",
+       "printed_page": 411,
+       "pdf_page": 429
+      },
+      {
+       "label": "12.2",
+       "title": "Science and Proﬁts",
+       "printed_page": 414,
+       "pdf_page": 432
+      },
+      {
+       "label": "12.3",
+       "title": "The Value of Innovation in Partial Equilibrium",
+       "printed_page": 416,
+       "pdf_page": 434
+      },
+      {
+       "label": "12.4",
+       "title": "The Dixit-Stiglitz Model and Aggregate Demand Externalities",
+       "printed_page": 422,
+       "pdf_page": 440
+      },
+      {
+       "label": "12.5",
+       "title": "Individual R&D Uncertainty and the Stock Market",
+       "printed_page": 428,
+       "pdf_page": 446
+      },
+      {
+       "label": "12.6",
+       "title": "Taking Stock",
+       "printed_page": 429,
+       "pdf_page": 447
+      },
+      {
+       "label": "12.7",
+       "title": "References and Literature",
+       "printed_page": 430,
+       "pdf_page": 448
+      },
+      {
+       "label": "12.8",
+       "title": "Exercises",
+       "printed_page": 431,
+       "pdf_page": 449
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 13,
+     "title": "Expanding Variety Models",
+     "printed_page": 433,
+     "pdf_page": 451,
+     "sections": [
+      {
+       "label": "13.1",
+       "title": "The Lab-Equipment Model of Growth with Input Varieties",
+       "printed_page": 433,
+       "pdf_page": 451
+      },
+      {
+       "label": "13.2",
+       "title": "Growth with Knowledge Spillovers",
+       "printed_page": 444,
+       "pdf_page": 462
+      },
+      {
+       "label": "13.3",
+       "title": "Growth without Scale Effects",
+       "printed_page": 446,
+       "pdf_page": 464
+      },
+      {
+       "label": "13.4",
+       "title": "Growth with Expanding Product Varieties",
+       "printed_page": 448,
+       "pdf_page": 466
+      },
+      {
+       "label": "13.5",
+       "title": "Taking Stock",
+       "printed_page": 452,
+       "pdf_page": 470
+      },
+      {
+       "label": "13.6",
+       "title": "References and Literature",
+       "printed_page": 453,
+       "pdf_page": 471
+      },
+      {
+       "label": "13.7",
+       "title": "Exercises",
+       "printed_page": 453,
+       "pdf_page": 471
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 14,
+     "title": "Models of Schumpeterian Growth",
+     "printed_page": 458,
+     "pdf_page": 476,
+     "sections": [
+      {
+       "label": "14.1",
+       "title": "A Baseline Model of Schumpeterian Growth",
+       "printed_page": 459,
+       "pdf_page": 477
+      },
+      {
+       "label": "14.2",
+       "title": "A One-Sector Schumpeterian Growth Model",
+       "printed_page": 468,
+       "pdf_page": 486
+      },
+      {
+       "label": "14.3",
+       "title": "Innovation by Incumbents and Entrants",
+       "printed_page": 472,
+       "pdf_page": 490
+      },
+      {
+       "label": "14.4",
+       "title": "Step-by-Step Innovations *",
+       "printed_page": 479,
+       "pdf_page": 497
+      },
+      {
+       "label": "14.5",
+       "title": "Taking Stock",
+       "printed_page": 489,
+       "pdf_page": 507
+      },
+      {
+       "label": "14.6",
+       "title": "References and Literature",
+       "printed_page": 490,
+       "pdf_page": 508
+      },
+      {
+       "label": "14.7",
+       "title": "Exercises",
+       "printed_page": 491,
+       "pdf_page": 509
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 15,
+     "title": "Directed Technological Change",
+     "printed_page": 497,
+     "pdf_page": 515,
+     "sections": [
+      {
+       "label": "15.1",
+       "title": "Importance of Biased Technological Change",
+       "printed_page": 498,
+       "pdf_page": 516
+      },
+      {
+       "label": "15.2",
+       "title": "Basics and Deﬁnitions",
+       "printed_page": 500,
+       "pdf_page": 518
+      },
+      {
+       "label": "15.3",
+       "title": "Baseline Model of Directed Technological Change",
+       "printed_page": 503,
+       "pdf_page": 521
+      },
+      {
+       "label": "15.4",
+       "title": "Directed Technological Change with Knowledge Spillovers",
+       "printed_page": 514,
+       "pdf_page": 532
+      },
+      {
+       "label": "15.5",
+       "title": "Directed Technological Change without Scale Effects",
+       "printed_page": 518,
+       "pdf_page": 536
+      },
+      {
+       "label": "15.6",
+       "title": "Endogenous Labor-Augmenting Technological Change",
+       "printed_page": 519,
+       "pdf_page": 537
+      },
+      {
+       "label": "15.7",
+       "title": "Generalizations and Other Applications",
+       "printed_page": 522,
+       "pdf_page": 540
+      },
+      {
+       "label": "15.8",
+       "title": "An Alternative Approach to Labor-Augmenting Technological Change*",
+       "printed_page": 523,
+       "pdf_page": 541
+      },
+      {
+       "label": "15.9",
+       "title": "Taking Stock",
+       "printed_page": 526,
+       "pdf_page": 544
+      },
+      {
+       "label": "15.10",
+       "title": "References and Literature",
+       "printed_page": 527,
+       "pdf_page": 545
+      },
+      {
+       "label": "15.11",
+       "title": "Exercises",
+       "printed_page": 529,
+       "pdf_page": 547
+      }
+     ],
+     "features": []
+    }
+   ]
+  },
+  {
+   "number": 0,
+   "title": "Stochastic Growth",
+   "label": "V",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 16,
+     "title": "Stochastic Dynamic Programming",
+     "printed_page": 537,
+     "pdf_page": 555,
+     "sections": [
+      {
+       "label": "16.1",
+       "title": "Dynamic Programming with Expectations",
+       "printed_page": 537,
+       "pdf_page": 555
+      },
+      {
+       "label": "16.2",
+       "title": "Proofs of the Stochastic Dynamic Programming Theorems *",
+       "printed_page": 544,
+       "pdf_page": 562
+      },
+      {
+       "label": "16.3",
+       "title": "Stochastic Euler Equations",
+       "printed_page": 549,
+       "pdf_page": 567
+      },
+      {
+       "label": "16.4",
+       "title": "Generalization to Markov Processes *",
+       "printed_page": 552,
+       "pdf_page": 570
+      },
+      {
+       "label": "16.5",
+       "title": "Applications of Stochastic Dynamic Programming",
+       "printed_page": 554,
+       "pdf_page": 572
+      },
+      {
+       "label": "16.6",
+       "title": "Taking Stock",
+       "printed_page": 561,
+       "pdf_page": 579
+      },
+      {
+       "label": "16.7",
+       "title": "References and Literature",
+       "printed_page": 561,
+       "pdf_page": 579
+      },
+      {
+       "label": "16.8",
+       "title": "Exercises",
+       "printed_page": 562,
+       "pdf_page": 580
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 17,
+     "title": "Stochastic Growth Models",
+     "printed_page": 566,
+     "pdf_page": 584,
+     "sections": [
+      {
+       "label": "17.1",
+       "title": "The Brock-Mirman Model",
+       "printed_page": 567,
+       "pdf_page": 585
+      },
+      {
+       "label": "17.2",
+       "title": "Equilibrium Growth under Uncertainty",
+       "printed_page": 571,
+       "pdf_page": 589
+      },
+      {
+       "label": "17.3",
+       "title": "Application: Real Business Cycle Models",
+       "printed_page": 579,
+       "pdf_page": 597
+      },
+      {
+       "label": "17.4",
+       "title": "Growth with Incomplete Markets: The Bewley Model",
+       "printed_page": 583,
+       "pdf_page": 601
+      },
+      {
+       "label": "17.5",
+       "title": "The Overlapping Generations Model with Uncertainty",
+       "printed_page": 586,
+       "pdf_page": 604
+      },
+      {
+       "label": "17.6",
+       "title": "Risk, Diversiﬁcation, and Growth",
+       "printed_page": 588,
+       "pdf_page": 606
+      },
+      {
+       "label": "17.7",
+       "title": "Taking Stock",
+       "printed_page": 603,
+       "pdf_page": 621
+      },
+      {
+       "label": "17.8",
+       "title": "References and Literature",
+       "printed_page": 604,
+       "pdf_page": 622
+      },
+      {
+       "label": "17.9",
+       "title": "Exercises",
+       "printed_page": 605,
+       "pdf_page": 623
+      }
+     ],
+     "features": []
+    }
+   ]
+  },
+  {
+   "number": 0,
+   "title": "Technology Diffusion, Trade, and Interdependences",
+   "label": "VI",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 18,
+     "title": "Diffusion of Technology",
+     "printed_page": 611,
+     "pdf_page": 629,
+     "sections": [
+      {
+       "label": "18.1",
+       "title": "Productivity Differences and Technology",
+       "printed_page": 611,
+       "pdf_page": 629
+      },
+      {
+       "label": "18.2",
+       "title": "A Benchmark Model of Technology Diffusion",
+       "printed_page": 613,
+       "pdf_page": 631
+      },
+      {
+       "label": "18.3",
+       "title": "Technology Diffusion and Endogenous Growth",
+       "printed_page": 619,
+       "pdf_page": 637
+      },
+      {
+       "label": "18.4",
+       "title": "Appropriate and Inappropriate Technologies and Productivity Differences",
+       "printed_page": 623,
+       "pdf_page": 641
+      },
+      {
+       "label": "18.5",
+       "title": "Contracting Institutions and Technology Adoption",
+       "printed_page": 630,
+       "pdf_page": 648
+      },
+      {
+       "label": "18.6",
+       "title": "Taking Stock",
+       "printed_page": 642,
+       "pdf_page": 660
+      },
+      {
+       "label": "18.7",
+       "title": "References and Literature",
+       "printed_page": 643,
+       "pdf_page": 661
+      },
+      {
+       "label": "18.8",
+       "title": "Exercises",
+       "printed_page": 644,
+       "pdf_page": 662
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 19,
+     "title": "Trade and Growth",
+     "printed_page": 648,
+     "pdf_page": 666,
+     "sections": [
+      {
+       "label": "19.1",
+       "title": "Growth and Financial Capital Flows",
+       "printed_page": 648,
+       "pdf_page": 666
+      },
+      {
+       "label": "19.2",
+       "title": "Why Does Capital Not Flow from Rich to Poor Countries?",
+       "printed_page": 653,
+       "pdf_page": 671
+      },
+      {
+       "label": "19.3",
+       "title": "Economic Growth in a Heckscher-Ohlin World",
+       "printed_page": 655,
+       "pdf_page": 673
+      },
+      {
+       "label": "19.4",
+       "title": "Trade, Specialization, and the World Income Distribution",
+       "printed_page": 663,
+       "pdf_page": 681
+      },
+      {
+       "label": "19.5",
+       "title": "Trade, Technology Diffusion, and the Product Cycle",
+       "printed_page": 674,
+       "pdf_page": 692
+      },
+      {
+       "label": "19.6",
+       "title": "Trade and Endogenous Technological Change",
+       "printed_page": 678,
+       "pdf_page": 696
+      },
+      {
+       "label": "19.7",
+       "title": "Learning-by-Doing, Trade, and Growth",
+       "printed_page": 680,
+       "pdf_page": 698
+      },
+      {
+       "label": "19.8",
+       "title": "Taking Stock",
+       "printed_page": 684,
+       "pdf_page": 702
+      },
+      {
+       "label": "19.9",
+       "title": "References and Literature",
+       "printed_page": 685,
+       "pdf_page": 703
+      },
+      {
+       "label": "19.10",
+       "title": "Exercises",
+       "printed_page": 687,
+       "pdf_page": 705
+      }
+     ],
+     "features": []
+    }
+   ]
+  },
+  {
+   "number": 0,
+   "title": "Economic Development and Economic Growth",
+   "label": "VII",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 20,
+     "title": "Structural Change and Economic Growth",
+     "printed_page": 697,
+     "pdf_page": 715,
+     "sections": [
+      {
+       "label": "20.1",
+       "title": "Nonbalanced Growth: The Demand Side",
+       "printed_page": 697,
+       "pdf_page": 715
+      },
+      {
+       "label": "20.2",
+       "title": "Nonbalanced Growth: The Supply Side",
+       "printed_page": 703,
+       "pdf_page": 721
+      },
+      {
+       "label": "20.3",
+       "title": "Agricultural Productivity and Industrialization",
+       "printed_page": 715,
+       "pdf_page": 733
+      },
+      {
+       "label": "20.4",
+       "title": "Taking Stock",
+       "printed_page": 719,
+       "pdf_page": 737
+      },
+      {
+       "label": "20.5",
+       "title": "References and Literature",
+       "printed_page": 720,
+       "pdf_page": 738
+      },
+      {
+       "label": "20.6",
+       "title": "Exercises",
+       "printed_page": 721,
+       "pdf_page": 739
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 21,
+     "title": "Structural Transformations and Market Failures in Development",
+     "printed_page": 725,
+     "pdf_page": 743,
+     "sections": [
+      {
+       "label": "21.1",
+       "title": "Financial Development",
+       "printed_page": 726,
+       "pdf_page": 744
+      },
+      {
+       "label": "21.2",
+       "title": "Fertility, Mortality, and the Demographic Transition",
+       "printed_page": 729,
+       "pdf_page": 747
+      },
+      {
+       "label": "21.3",
+       "title": "Migration, Urbanization, and the Dual Economy",
+       "printed_page": 736,
+       "pdf_page": 754
+      },
+      {
+       "label": "21.4",
+       "title": "Distance to the Frontier and Changes in the Organization of Production",
+       "printed_page": 744,
+       "pdf_page": 762
+      },
+      {
+       "label": "21.5",
+       "title": "Multiple Equilibria from Aggregate Demand Externalities and the Big Push",
+       "printed_page": 752,
+       "pdf_page": 770
+      },
+      {
+       "label": "21.6",
+       "title": "Inequality, Credit Market Imperfections, and Human Capital",
+       "printed_page": 758,
+       "pdf_page": 776
+      },
+      {
+       "label": "21.7",
+       "title": "Toward a Uniﬁed Theory of Development and Growth?",
+       "printed_page": 764,
+       "pdf_page": 782
+      },
+      {
+       "label": "21.8",
+       "title": "Taking Stock",
+       "printed_page": 768,
+       "pdf_page": 786
+      },
+      {
+       "label": "21.9",
+       "title": "References and Literature",
+       "printed_page": 769,
+       "pdf_page": 787
+      },
+      {
+       "label": "21.10",
+       "title": "Exercises",
+       "printed_page": 771,
+       "pdf_page": 789
+      }
+     ],
+     "features": []
+    }
+   ]
+  },
+  {
+   "number": 0,
+   "title": "The Political Economy of Growth",
+   "label": "VIII",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": [
+    {
+     "number": 22,
+     "title": "Institutions, Political Economy, and Growth",
+     "printed_page": 781,
+     "pdf_page": 799,
+     "sections": [
+      {
+       "label": "22.1",
+       "title": "The Impact of Institutions on Long-Run Development",
+       "printed_page": 781,
+       "pdf_page": 799
+      },
+      {
+       "label": "22.2",
+       "title": "Distributional Conﬂict and Economic Growth in a Simple Society",
+       "printed_page": 784,
+       "pdf_page": 802
+      },
+      {
+       "label": "22.3",
+       "title": "The Canonical Cobb-Douglas Model of Distributional Conﬂict",
+       "printed_page": 792,
+       "pdf_page": 810
+      },
+      {
+       "label": "22.4",
+       "title": "Distributional Conﬂict and Competition",
+       "printed_page": 793,
+       "pdf_page": 811
+      },
+      {
+       "label": "22.5",
+       "title": "Subgame Perfect versus Markov Perfect Equilibria",
+       "printed_page": 799,
+       "pdf_page": 817
+      },
+      {
+       "label": "22.6",
+       "title": "Inefﬁcient Economic Institutions: A First Pass",
+       "printed_page": 802,
+       "pdf_page": 820
+      },
+      {
+       "label": "22.7",
+       "title": "Heterogeneous Preferences, Social Choice, and the Median Voter *",
+       "printed_page": 805,
+       "pdf_page": 823
+      },
+      {
+       "label": "22.8",
+       "title": "Distributional Conﬂict and Economic Growth: Heterogeneity and the Median Voter",
+       "printed_page": 814,
+       "pdf_page": 832
+      },
+      {
+       "label": "22.9",
+       "title": "The Provision of Public Goods: Weak versus Strong States",
+       "printed_page": 817,
+       "pdf_page": 835
+      },
+      {
+       "label": "22.10",
+       "title": "Taking Stock",
+       "printed_page": 822,
+       "pdf_page": 840
+      },
+      {
+       "label": "22.11",
+       "title": "References and Literature",
+       "printed_page": 823,
+       "pdf_page": 841
+      },
+      {
+       "label": "22.12",
+       "title": "Exercises",
+       "printed_page": 825,
+       "pdf_page": 843
+      }
+     ],
+     "features": []
+    },
+    {
+     "number": 23,
+     "title": "Political Institutions and Economic Growth",
+     "printed_page": 831,
+     "pdf_page": 849,
+     "sections": [
+      {
+       "label": "23.1",
+       "title": "Political Regimes and Economic Growth",
+       "printed_page": 832,
+       "pdf_page": 850
+      },
+      {
+       "label": "23.2",
+       "title": "Political Institutions and Growth-Enhancing Policies",
+       "printed_page": 834,
+       "pdf_page": 852
+      },
+      {
+       "label": "23.3",
+       "title": "Dynamic Trade-offs",
+       "printed_page": 837,
+       "pdf_page": 855
+      },
+      {
+       "label": "23.4",
+       "title": "Understanding Endogenous Political Change",
+       "printed_page": 850,
+       "pdf_page": 868
+      },
+      {
+       "label": "23.5",
+       "title": "Taking Stock",
+       "printed_page": 856,
+       "pdf_page": 874
+      },
+      {
+       "label": "23.6",
+       "title": "References and Literature",
+       "printed_page": 857,
+       "pdf_page": 875
+      },
+      {
+       "label": "23.7",
+       "title": "Exercises",
+       "printed_page": 858,
+       "pdf_page": 876
+      }
+     ],
+     "features": []
+    }
+   ]
+  },
+  {
+   "number": 0,
+   "title": "Mathematical Appendixes",
+   "label": "IX",
+   "printed_page": null,
+   "pdf_page": null,
+   "chapters": []
+  }
+ ],
+ "appendices": [
+  {
+   "label": "A",
+   "title": "Odds and Ends in Real Analysis and Applications to Optimization",
+   "printed_page": 877,
+   "pdf_page": 895,
+   "sections": [
+    {
+     "label": "A.1",
+     "title": "Distances and Metric Spaces",
+     "printed_page": 878,
+     "pdf_page": 896
+    },
+    {
+     "label": "A.2",
+     "title": "Mappings, Functions, Sequences, Nets, and Continuity",
+     "printed_page": 880,
+     "pdf_page": 898
+    },
+    {
+     "label": "A.3",
+     "title": "A Minimal Amount of Topology: Continuity and Compactness *",
+     "printed_page": 885,
+     "pdf_page": 903
+    },
+    {
+     "label": "A.4",
+     "title": "The Product Topology *",
+     "printed_page": 889,
+     "pdf_page": 907
+    },
+    {
+     "label": "A.5",
+     "title": "Absolute Continuity and Equicontinuity *",
+     "printed_page": 891,
+     "pdf_page": 909
+    },
+    {
+     "label": "A.6",
+     "title": "Correspondences and Berge’s Maximum Theorem",
+     "printed_page": 894,
+     "pdf_page": 912
+    },
+    {
+     "label": "A.7",
+     "title": "Convexity, Concavity, Quasi-Concavity, and Fixed Points",
+     "printed_page": 898,
+     "pdf_page": 916
+    },
+    {
+     "label": "A.8",
+     "title": "Differentiation, Taylor Series, and the Mean Value Theorem",
+     "printed_page": 900,
+     "pdf_page": 918
+    },
+    {
+     "label": "A.9",
+     "title": "Functions of Several Variables and the Inverse and Implicit Function Theorems",
+     "printed_page": 904,
+     "pdf_page": 922
+    },
+    {
+     "label": "A.10",
+     "title": "Separation Theorems *",
+     "printed_page": 907,
+     "pdf_page": 925
+    },
+    {
+     "label": "A.11",
+     "title": "Constrained Optimization",
+     "printed_page": 910,
+     "pdf_page": 928
+    },
+    {
+     "label": "A.12",
+     "title": "Exercises",
+     "printed_page": 915,
+     "pdf_page": 933
+    }
+   ]
+  },
+  {
+   "label": "B",
+   "title": "Review of Ordinary Differential Equations",
+   "printed_page": 917,
+   "pdf_page": 935,
+   "sections": [
+    {
+     "label": "B.1",
+     "title": "Eigenvalues and Eigenvectors",
+     "printed_page": 917,
+     "pdf_page": 935
+    },
+    {
+     "label": "B.2",
+     "title": "Some Basic Results on Integrals",
+     "printed_page": 918,
+     "pdf_page": 936
+    },
+    {
+     "label": "B.3",
+     "title": "Linear Differential Equations",
+     "printed_page": 920,
+     "pdf_page": 938
+    },
+    {
+     "label": "B.4",
+     "title": "Solutions to Linear First-Order Differential Equations",
+     "printed_page": 921,
+     "pdf_page": 939
+    },
+    {
+     "label": "B.5",
+     "title": "Systems of Linear Differential Equations",
+     "printed_page": 924,
+     "pdf_page": 942
+    },
+    {
+     "label": "B.6",
+     "title": "Local Analysis and Stability of Nonlinear Differential Equations",
+     "printed_page": 926,
+     "pdf_page": 944
+    },
+    {
+     "label": "B.7",
+     "title": "Separable and Exact Differential Equations",
+     "printed_page": 927,
+     "pdf_page": 945
+    },
+    {
+     "label": "B.8",
+     "title": "Existence and Uniqueness of Solutions",
+     "printed_page": 929,
+     "pdf_page": 947
+    },
+    {
+     "label": "B.9",
+     "title": "Continuity and Differentiability of Solutions",
+     "printed_page": 930,
+     "pdf_page": 948
+    },
+    {
+     "label": "B.10",
+     "title": "Difference Equations",
+     "printed_page": 930,
+     "pdf_page": 948
+    },
+    {
+     "label": "B.11",
+     "title": "Exercises",
+     "printed_page": 932,
+     "pdf_page": 950
+    }
+   ]
+  },
+  {
+   "label": "C",
+   "title": "Brief Review of Dynamic Games",
+   "printed_page": 934,
+   "pdf_page": 952,
+   "sections": [
+    {
+     "label": "C.1",
+     "title": "Basic Deﬁnitions",
+     "printed_page": 934,
+     "pdf_page": 952
+    },
+    {
+     "label": "C.2",
+     "title": "Some Basic Results",
+     "printed_page": 937,
+     "pdf_page": 955
+    },
+    {
+     "label": "C.3",
+     "title": "Application: Repeated Games with Perfect Observability",
+     "printed_page": 941,
+     "pdf_page": 959
+    },
+    {
+     "label": "C.4",
+     "title": "Exercises",
+     "printed_page": 942,
+     "pdf_page": 960
+    }
+   ]
+  },
+  {
+   "label": "D",
+   "title": "List of Theorems",
+   "printed_page": 944,
+   "pdf_page": 962,
+   "sections": [
+    {
+     "label": "Chapter 2",
+     "title": "",
+     "printed_page": 944,
+     "pdf_page": 962
+    },
+    {
+     "label": "Chapter 5",
+     "title": "",
+     "printed_page": 944,
+     "pdf_page": 962
+    },
+    {
+     "label": "Chapter 6",
+     "title": "",
+     "printed_page": 944,
+     "pdf_page": 962
+    },
+    {
+     "label": "Chapter 7",
+     "title": "",
+     "printed_page": 945,
+     "pdf_page": 963
+    },
+    {
+     "label": "Chapter 10",
+     "title": "",
+     "printed_page": 945,
+     "pdf_page": 963
+    },
+    {
+     "label": "Chapter 16",
+     "title": "",
+     "printed_page": 945,
+     "pdf_page": 963
+    },
+    {
+     "label": "Chapter 22",
+     "title": "",
+     "printed_page": 946,
+     "pdf_page": 964
+    },
+    {
+     "label": "Appendix A",
+     "title": "",
+     "printed_page": 946,
+     "pdf_page": 964
+    },
+    {
+     "label": "Appendix B",
+     "title": "",
+     "printed_page": 947,
+     "pdf_page": 965
+    },
+    {
+     "label": "Appendix C",
+     "title": "",
+     "printed_page": 947,
+     "pdf_page": 965
+    }
+   ]
+  }
+ ],
+ "backmatter": [
+  {
+   "label": "Epilogue",
+   "title": "Mechanics and Causes of Economic Growth",
+   "printed_page": 861,
+   "pdf_page": 879
+  },
+  {
+   "label": null,
+   "title": "What Have We Learned?",
+   "printed_page": 861,
+   "pdf_page": 879
+  },
+  {
+   "label": null,
+   "title": "A Possible Perspective on Growth and Stagnation over the Past 200 Years",
+   "printed_page": 864,
+   "pdf_page": 882
+  },
+  {
+   "label": null,
+   "title": "Many Remaining Questions",
+   "printed_page": 872,
+   "pdf_page": 890
+  },
+  {
+   "label": null,
+   "title": "References",
+   "printed_page": 949,
+   "pdf_page": 967
+  },
+  {
+   "label": null,
+   "title": "Name Index",
+   "printed_page": 971,
+   "pdf_page": 989
+  },
+  {
+   "label": null,
+   "title": "Subject Index",
+   "printed_page": 977,
+   "pdf_page": 995
+  }
+ ]
+}
