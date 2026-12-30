@@ -15,10 +15,16 @@ from pipelines.sync_hub import _apply_overrides, build_parser
 from server import api
 
 
-def _seed_macro(db: Database, series_id: str = "UNRATE", obs_date: str = "2026-12-01") -> None:
+def _seed_macro(
+    db: Database,
+    series_id: str = "UNRATE",
+    obs_date: str = "2026-12-01",
+    vintage_date: str = "2026-12-01",
+) -> None:
     db.upsert_macro_observations(
         series_id,
         [{"obs_date": obs_date, "value": 4.2}],
+        vintage_date=vintage_date,
     )
 
 
@@ -100,6 +106,21 @@ def test_the_market_stamp_follows_the_quotes(db: Database):
     assert fresh["market"]["last_run"] >= fresh["market"]["oldest_quote_as_of"]
 
 
+def test_the_market_line_states_an_older_quote_stamp(db: Database, settings):
+    """One quote can carry an older trade stamp than the latest close.
+
+    Yahoo reports the last *trade* of an instrument, which is not always the
+    last bar it draws.  The market line says so instead of hiding it.
+    """
+    _seed_quote(db, as_of="2026-12-21T14:17:45Z")
+
+    payload = api.freshness(db, settings)
+    market = next(source for source in payload["sources"] if source["key"] == "market")
+
+    assert "latest close" in market["detail"]
+    assert "quotes" in market["detail"]
+
+
 # ---------------------------------------------------------------------------
 # The fingerprint
 # ---------------------------------------------------------------------------
@@ -122,16 +143,37 @@ def test_the_fingerprint_moves_when_a_print_lands(db: Database):
     assert db.freshness()["fingerprint"] != before
 
 
+def _record_revision(db: Database, series_id: str, obs_date: str, value: float, vintage: str) -> None:
+    """A revision, the way a sync records it: the new value and the count."""
+    db.upsert_macro_observations(
+        series_id,
+        [{"obs_date": obs_date, "value": value}],
+        vintage_date=vintage,
+    )
+    run_id = db.start_sync_run("macro")
+    db.finish_sync_run(run_id, "ok", {"revised_observations": 1})
+
+
 def test_the_fingerprint_moves_when_a_revision_lands(db: Database):
     """A revision is a new vintage beside the old one - the evidence moved."""
     _seed_macro(db, obs_date="2026-12-01")
     before = db.freshness()["fingerprint"]
 
-    db.upsert_macro_observations(
-        "UNRATE",
-        [{"obs_date": "2026-12-01", "value": 4.4}],
-        vintage_date="2026-12-30",
-    )
+    _record_revision(db, "UNRATE", "2026-12-01", 4.4, "2026-12-30")
+
+    assert db.freshness()["fingerprint"] != before
+
+
+def test_the_fingerprint_moves_when_a_same_day_revision_lands(db: Database):
+    """A revision published on the day of the print replaces the row in place.
+
+    The stored dates and the count of observations are all the same, so the
+    fingerprint has to digest the prints and the revisions the syncs recorded.
+    """
+    _seed_macro(db, obs_date="2026-12-01", vintage_date="2026-12-30")
+    before = db.freshness()["fingerprint"]
+
+    _record_revision(db, "UNRATE", "2026-12-01", 4.4, "2026-12-30")
 
     assert db.freshness()["fingerprint"] != before
 
