@@ -91,13 +91,19 @@ The fingerprint is a hash of the *stored evidence*:
 
 | Part | Moves when |
 |---|---|
-| macro | a new observation date, a new vintage (a revision) or a new row lands |
-| market | a quote is re-stamped, or a new daily close lands |
+| macro | a sync records a new print or a revision |
+| market | a quoted value changes, or a new daily close lands |
 | calendar | an event is added or its status changes |
 
 It does **not** move when a sync re-reads data that was already stored, so
 "the data was checked five minutes ago" and "the data changed" are different
 events on the screen.
+
+The macro part counts the prints and the revisions the syncs have recorded,
+rather than digesting the observation table: a revision published on the same
+day as the print it corrects replaces the row in place, so the stored dates
+and the count of observations would not show that a number moved. The digest
+is cheap enough to run on every request.
 
 ---
 
