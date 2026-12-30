@@ -943,6 +943,34 @@ class Database:
         # print, a revision, a new close, a new calendar event - and not when
         # a sync merely re-verifies what is already there.  The screen uses
         # it to decide whether anything on it needs repainting.
+        #
+        # The digest is deliberately cheap: the macro part counts the prints
+        # and the revisions the syncs have recorded (a same-day revision
+        # replaces the row in place, so the stored dates and counts alone
+        # would not show that a number moved), the market part digests the
+        # quoted values and the daily closes.  No scan of the observation
+        # table is needed.
+        macro_counts = self.conn.execute(
+            "SELECT COALESCE(SUM(new_observations), 0) AS n, "
+            "COALESCE(SUM(revised_observations), 0) AS r FROM sync_runs"
+        ).fetchone()
+        quote_values = [
+            [row["symbol"], row["value"]]
+            for row in self.conn.execute(
+                "SELECT symbol, value FROM market_quotes ORDER BY symbol"
+            )
+        ]
+        closes = [
+            [row["symbol"], row["obs_date"], row["value"]]
+            for row in self.conn.execute(
+                "SELECT m.symbol AS symbol, m.obs_date AS obs_date, m.value AS value "
+                "FROM market_history m "
+                "JOIN (SELECT symbol, MAX(obs_date) AS d FROM market_history "
+                "      GROUP BY symbol) t "
+                "  ON t.symbol = m.symbol AND t.d = m.obs_date "
+                "ORDER BY m.symbol"
+            )
+        ]
         fingerprint = hashlib.sha256(
             json.dumps(
                 {
@@ -950,10 +978,14 @@ class Database:
                         stamp["macro"]["newest_observation"],
                         stamp["macro"]["newest_vintage"],
                         stamp["macro"]["observations"],
+                        int(macro_counts["n"]) if macro_counts else 0,
+                        int(macro_counts["r"]) if macro_counts else 0,
                     ],
                     "market": [
                         stamp["market"]["oldest_quote_as_of"],
                         stamp["market"]["newest_close"],
+                        quote_values,
+                        closes,
                     ],
                     "calendar": [
                         stamp["calendar"]["events"],
