@@ -110,6 +110,16 @@ def _zone(name: str):
         return timezone.utc
 
 
+def session_zone(session: Session):
+    """The timezone a session opens in.
+
+    The public face of :func:`_zone`: other modules that work with a
+    session's clock - the continuity record among them - need the same zone
+    the brief itself uses, including its fallback.
+    """
+    return _zone(session.timezone)
+
+
 # ---------------------------------------------------------------------------
 # The clock
 # ---------------------------------------------------------------------------
