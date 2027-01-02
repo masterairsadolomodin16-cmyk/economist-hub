@@ -154,6 +154,8 @@ class TerminalHandler(BaseHTTPRequestHandler):
             return self._with_db(api.calendar)
         if path == "/api/data-health":
             return self._with_db(lambda db: api.data_health(db, self.settings))
+        if path == "/api/continuity":
+            return self._with_db(lambda db: api.continuity(db, self.settings))
         if path == "/api/annual-regime":
             return self._with_db(lambda db: api.annual_regime(db, self.settings))
         if path == "/api/reference":
