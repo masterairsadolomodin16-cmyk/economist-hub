@@ -2,9 +2,11 @@
 
 Design notes
 ------------
-* ``macro_series`` is keyed by ``(series_id, obs_date, vintage_date)``.  A
-  revised print is therefore *added* as a new vintage instead of overwriting
-  history, which keeps the revision trail auditable.
+* ``macro_series`` is keyed by ``(series_id, obs_date, vintage_date,
+  revision_seq)``.  A revised print is therefore *added* as a new row instead
+  of overwriting history, which keeps the revision trail auditable - including
+  a revision FRED publishes on the very day of the original print, which
+  shares the vintage date and is numbered by ``revision_seq``.
 * ``calendar_events`` is keyed by a stable ``event_id`` produced by the
   calendar merge stage, so the same USD event coming from Forex Factory and
   Investing.com collapses into a single row.
@@ -16,12 +18,17 @@ import hashlib
 import json
 import sqlite3
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 SCHEMA_VERSION = "1"
+
+
+#: A refresh that has been running for longer than this is not a refresh that
+#: is still working - it is a refresh whose host died in the middle of it.
+STUCK_RUN_MINUTES = 30
 
 
 def utcnow_iso() -> str:
@@ -70,6 +77,7 @@ class Database:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._conn: sqlite3.Connection | None = None
+        self._migrations_applied = False
 
     # ------------------------------------------------------------------
     # Connection management
@@ -99,6 +107,14 @@ class Database:
     # Schema
     # ------------------------------------------------------------------
     def init_schema(self) -> None:
+        """Create the schema, then bring the database up to date.
+
+        ``schema.sql`` describes the database a fresh install gets.
+        ``db/migrations/*.sql`` carries the changes an *existing* database
+        needs - a column added to a table, a new vintage key on the macro
+        series.  Running both here means a database is always in the shape
+        the code expects, whichever process opens it.
+        """
         sql = SCHEMA_PATH.read_text(encoding="utf-8")
         self.conn.executescript(sql)
         self.conn.execute(
@@ -107,6 +123,14 @@ class Database:
             (SCHEMA_VERSION,),
         )
         self.conn.commit()
+        if not self._migrations_applied:
+            # Imported here: the migration runner only needs the object it is
+            # given, and this keeps the two modules independent of import
+            # order.
+            from db.migrations import apply_migrations
+
+            apply_migrations(self)
+            self._migrations_applied = True
 
     # ------------------------------------------------------------------
     # Macro series
@@ -124,22 +148,36 @@ class Database:
         Each observation is a mapping with ``obs_date`` (ISO date) and
         ``value`` (float or ``None``).  ``vintage_date`` defaults to today,
         which is how FRED exposes the current real-time vintage.
+
+        A print that differs from the stored one is **added**, never written
+        over.  It gets its own row: a later vintage when the revision arrived
+        on a later day, and the next ``revision_seq`` under the same vintage
+        when it arrived on the same day - FRED does republish an observation
+        on the day it first published it, and that print must survive.
         """
         result = MacroUpsertResult()
         fetched_at = utcnow_iso()
         default_vintage = vintage_date or fetched_at[:10]
         rows = list(observations)
 
-        # Latest known value per observation date (one row per date, newest
-        # vintage wins) so revisions can be detected without re-querying.
-        known: dict[str, tuple[float, str]] = {}
+        # One read of the whole series: the current print of every observation
+        # date, and the sequence number already used under each vintage.
+        prints: dict[str, tuple[float, str, int]] = {}
+        seqs: dict[tuple[str, str], int] = {}
         for row in self.conn.execute(
-            "SELECT obs_date, value, vintage_date FROM macro_series "
-            "WHERE series_id = ? ORDER BY obs_date ASC, vintage_date ASC",
+            "SELECT obs_date, value, vintage_date, revision_seq FROM macro_series "
+            "WHERE series_id = ? ORDER BY obs_date ASC, vintage_date ASC, revision_seq ASC",
             (series_id,),
         ):
-            if row["value"] is not None:
-                known[row["obs_date"]] = (float(row["value"]), row["vintage_date"])
+            obs_date = str(row["obs_date"])
+            vintage = str(row["vintage_date"])
+            seq = int(row["revision_seq"] or 0)
+            seqs[(obs_date, vintage)] = max(seqs.get((obs_date, vintage), -1), seq)
+            if row["value"] is None:
+                continue
+            known = prints.get(obs_date)
+            if known is None or (vintage, seq) > (known[1], known[2]):
+                prints[obs_date] = (float(row["value"]), vintage, seq)
 
         for obs in rows:
             obs_date = obs.get("obs_date")
@@ -151,18 +189,18 @@ class Database:
             value = float(value)
             vintage = obs.get("vintage_date") or default_vintage
 
-            current = known.get(obs_date)
-            if current is None:
+            known = prints.get(obs_date)
+            if known is None:
                 result.new_observations += 1
-            elif abs(current[0] - value) > 1e-12:
+            elif abs(known[0] - value) > 1e-12:
                 result.revised_observations += 1
                 result.revisions.append(
                     {
                         "series_id": series_id,
                         "obs_date": obs_date,
-                        "old_value": current[0],
+                        "old_value": known[0],
                         "new_value": value,
-                        "old_vintage_date": current[1],
+                        "old_vintage_date": known[1],
                         "vintage_date": vintage,
                     }
                 )
@@ -172,15 +210,23 @@ class Database:
                 result.unchanged_observations += 1
                 continue
 
+            # The revised print takes the next free sequence number under its
+            # vintage: 0 for a vintage that is new, 1, 2, ... for a revision
+            # that lands on a day the store already knows.  Nothing is ever
+            # overwritten.
+            seq = seqs.get((obs_date, vintage), -1) + 1
+            seqs[(obs_date, vintage)] = seq
             self.conn.execute(
                 "INSERT INTO macro_series "
-                "(series_id, obs_date, value, vintage_date, fetched_at, source) "
-                "VALUES (?, ?, ?, ?, ?, ?) "
-                "ON CONFLICT(series_id, obs_date, vintage_date) DO UPDATE SET "
+                "(series_id, obs_date, value, vintage_date, fetched_at, source, revision_seq) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT(series_id, obs_date, vintage_date, revision_seq) DO UPDATE SET "
                 "value = excluded.value, fetched_at = excluded.fetched_at, "
                 "source = excluded.source",
-                (series_id, obs_date, value, vintage, fetched_at, source),
+                (series_id, obs_date, value, vintage, fetched_at, source, seq),
             )
+            if known is None or (vintage, seq) > (known[1], known[2]):
+                prints[obs_date] = (value, vintage, seq)
 
         self.conn.commit()
         return result
@@ -217,9 +263,9 @@ class Database:
     def latest_observation(self, series_id: str) -> dict[str, Any] | None:
         """Latest non-null value for a series (newest observation date)."""
         row = self.conn.execute(
-            "SELECT series_id, obs_date, value, vintage_date, fetched_at, source "
+            "SELECT series_id, obs_date, value, vintage_date, fetched_at, source, revision_seq "
             "FROM macro_series WHERE series_id = ? AND value IS NOT NULL "
-            "ORDER BY obs_date DESC, vintage_date DESC LIMIT 1",
+            "ORDER BY obs_date DESC, vintage_date DESC, revision_seq DESC LIMIT 1",
             (series_id,),
         ).fetchone()
         return dict(row) if row else None
@@ -229,14 +275,23 @@ class Database:
     ) -> list[dict[str, Any]]:
         """Observation history for a series, one row per observation date.
 
-        Only the newest vintage of each observation is returned so the series
+        Only the newest print of each observation is returned so the series
         reads like a classic time series, while the raw vintage history stays
         available in ``macro_series`` itself.
+
+        "Newest" means the highest vintage and, inside one vintage, the
+        highest revision sequence - which is how a revision published on the
+        day of the original print replaces it in the reading without erasing
+        it from the store.
         """
         sql = (
-            "SELECT series_id, obs_date, value, vintage_date, fetched_at, source "
-            "FROM macro_series WHERE series_id = ? AND value IS NOT NULL "
-            "GROUP BY obs_date ORDER BY obs_date "
+            "SELECT series_id, obs_date, value, vintage_date, fetched_at, source, revision_seq "
+            "FROM ("
+            "  SELECT *, ROW_NUMBER() OVER ("
+            "     PARTITION BY obs_date ORDER BY vintage_date DESC, revision_seq DESC"
+            "  ) AS print_rank"
+            "  FROM macro_series WHERE series_id = ? AND value IS NOT NULL"
+            ") WHERE print_rank = 1 ORDER BY obs_date "
         )
         params: list[Any] = [series_id]
         if newest_first:
@@ -248,9 +303,15 @@ class Database:
         return [dict(row) for row in rows]
 
     def macro_vintages(self, series_id: str, obs_date: str) -> list[dict[str, Any]]:
+        """Every print of one observation date, oldest first.
+
+        This is the revision trail: the original print and every revision of
+        it, each with the vintage it arrived under.
+        """
         rows = self.conn.execute(
-            "SELECT obs_date, value, vintage_date, fetched_at FROM macro_series "
-            "WHERE series_id = ? AND obs_date = ? ORDER BY vintage_date",
+            "SELECT obs_date, value, vintage_date, fetched_at, revision_seq "
+            "FROM macro_series "
+            "WHERE series_id = ? AND obs_date = ? ORDER BY vintage_date, revision_seq",
             (series_id, obs_date),
         ).fetchall()
         return [dict(row) for row in rows]
@@ -809,6 +870,72 @@ class Database:
         ).fetchall()
         return [dict(row) for row in rows]
 
+    def sync_runs_by_mode(self) -> dict[str, list[dict[str, Any]]]:
+        """Every finished run of every mode, oldest first.
+
+        The continuity record reads this to find the periods between two
+        refreshes that the cadence cannot explain.
+        """
+        rows = self.conn.execute(
+            "SELECT mode, started_at, finished_at, status FROM sync_runs "
+            "WHERE finished_at IS NOT NULL ORDER BY run_id ASC"
+        ).fetchall()
+        by_mode: dict[str, list[dict[str, Any]]] = {}
+        for row in rows:
+            by_mode.setdefault(str(row["mode"]), []).append(dict(row))
+        return by_mode
+
+    def delivered_event_ids(self) -> set[str]:
+        """The keys of the deliveries that went out successfully.
+
+        The continuity record compares these against the slots that were due:
+        a slot with no key here was missed.
+        """
+        rows = self.conn.execute(
+            "SELECT DISTINCT event_id FROM webhook_log WHERE status = 'sent'"
+        ).fetchall()
+        return {str(row["event_id"]) for row in rows if row["event_id"]}
+
+    def channel_start(self) -> str | None:
+        """When the platform first tried to reach the reader.
+
+        The delivery record starts later than the refresh record: the hub
+        synced for a while before it had somewhere to send anything.  A slot
+        that came due before the first attempt was not missed - the channel
+        did not exist yet.
+        """
+        row = self.conn.execute(
+            "SELECT MIN(created_at) AS s FROM webhook_log"
+        ).fetchone()
+        return str(row["s"]) if row and row["s"] else None
+
+    def unfinished_run_count(self) -> int:
+        """How many refresh runs started and never finished.
+
+        A run without a finish means the host was switched off in the middle
+        of it.  It says nothing about the data - only about the host.
+        """
+        row = self.conn.execute(
+            "SELECT COUNT(*) AS c FROM sync_runs WHERE finished_at IS NULL"
+        ).fetchone()
+        return int(row["c"]) if row else 0
+
+    def service_start(self) -> str | None:
+        """When the platform first recorded anything.
+
+        The continuity record starts its window here: a slot that came due
+        before the hub existed was never missed, it simply did not exist.
+        """
+        stamps: list[str] = []
+        for sql in (
+            "SELECT MIN(started_at) AS s FROM sync_runs",
+            "SELECT MIN(created_at) AS s FROM webhook_log",
+        ):
+            row = self.conn.execute(sql).fetchone()
+            if row and row["s"]:
+                stamps.append(str(row["s"]))
+        return min(stamps) if stamps else None
+
     def log_webhook(
         self,
         *,
@@ -874,10 +1001,18 @@ class Database:
         as its stalest one.
         """
         runs: dict[str, dict[str, Any]] = {}
+        finished: dict[str, dict[str, Any]] = {}
         for row in self.conn.execute(
             "SELECT mode, started_at, finished_at, status FROM sync_runs ORDER BY run_id DESC"
         ).fetchall():
-            runs.setdefault(str(row["mode"]), dict(row))
+            record = dict(row)
+            mode = str(record["mode"])
+            runs.setdefault(mode, record)
+            # A run that never finished says nothing about the freshness of the
+            # data - it only says the host died mid-pull.  The stamp comes from
+            # the newest run that *did* finish.
+            if record.get("finished_at"):
+                finished.setdefault(mode, record)
 
         def _scalar(sql: str) -> Any:
             row = self.conn.execute(sql).fetchone()
@@ -896,12 +1031,12 @@ class Database:
             "SELECT COUNT(*) AS c FROM calendar_events WHERE status = 'upcoming'"
         ).fetchone()
 
-        macro_run = runs.get("macro") or {}
-        market_run = runs.get("market") or {}
-        calendar_run = runs.get("calendar") or {}
+        macro_run = finished.get("macro") or {}
+        market_run = finished.get("market") or {}
+        calendar_run = finished.get("calendar") or {}
         # A combined run ("all") covers every source, so it is the stamp for
         # each of them when a source has no run of its own.
-        combined = runs.get("all") or {}
+        combined = finished.get("all") or {}
         macro_run = macro_run or combined
         market_run = market_run or combined
         calendar_run = calendar_run or combined
@@ -915,10 +1050,43 @@ class Database:
             default="",
         )
         newest_vintage = _scalar("SELECT MAX(vintage_date) FROM macro_series")
+        # A run that started and never finished is the host dying mid-pull.
+        # It is evidence about the *host*, not about the data, and the
+        # continuity record is where it belongs - but the count belongs here
+        # too, because a reader looking at a stale screen deserves to know
+        # that some refreshes died on the way.
+        unfinished = _scalar(
+            "SELECT COUNT(*) FROM sync_runs WHERE finished_at IS NULL"
+        )
+        def _run_state(mode: str) -> str:
+            """What the newest run of this mode is doing.
+
+            A run that is still working and a run whose host died in the
+            middle of it look the same in the log - both say ``running``.
+            The difference is the clock: a refresh that has been going for
+            half an hour is not working, it is orphaned.
+            """
+            run = runs.get(mode) or {}
+            status = str(run.get("status") or "")
+            if status != "running":
+                return status
+            started = str(run.get("started_at") or "")
+            if started:
+                try:
+                    began = datetime.fromisoformat(started.replace("Z", "+00:00"))
+                except ValueError:
+                    return status
+                if (datetime.now(timezone.utc) - began) > timedelta(
+                    minutes=STUCK_RUN_MINUTES
+                ):
+                    return "stuck"
+            return status
+
         stamp = {
             "macro": {
                 "last_run": macro_run.get("finished_at") or "",
                 "last_run_status": macro_run.get("status") or "",
+                "run_state": _run_state("macro"),
                 "newest_observation": _scalar("SELECT MAX(obs_date) FROM macro_series"),
                 "newest_vintage": newest_vintage,
                 "last_fetched": _scalar("SELECT MAX(fetched_at) FROM macro_series"),
@@ -928,6 +1096,7 @@ class Database:
             "market": {
                 "last_run": market_refreshed,
                 "last_run_status": market_run.get("status") or "",
+                "run_state": _run_state("market"),
                 "oldest_quote_as_of": oldest_quote or "",
                 "newest_close": _scalar("SELECT MAX(obs_date) FROM market_history"),
                 "quotes": quote_rows,
@@ -935,21 +1104,36 @@ class Database:
             "calendar": {
                 "last_run": calendar_run.get("finished_at") or "",
                 "last_run_status": calendar_run.get("status") or "",
+                "run_state": _run_state("calendar"),
                 "events": _scalar("SELECT COUNT(*) FROM calendar_events"),
                 "upcoming": int(upcoming["c"]) if upcoming else 0,
             },
         }
+
+        def _provenance(table: str, column: str) -> dict[str, int]:
+            """How many rows each source label holds.
+
+            A source label that says it is a fixture is a source label the
+            reader can act on: the numbers behind it are simulated, not
+            observed.
+            """
+            rows = self.conn.execute(
+                f"SELECT {column} AS label, COUNT(*) AS n FROM {table} "
+                f"GROUP BY {column} ORDER BY n DESC"
+            ).fetchall()
+            return {str(row["label"]): int(row["n"]) for row in rows}
+
         # The fingerprint changes when the *stored evidence* changes - a new
         # print, a revision, a new close, a new calendar event - and not when
         # a sync merely re-verifies what is already there.  The screen uses
         # it to decide whether anything on it needs repainting.
         #
         # The digest is deliberately cheap: the macro part counts the prints
-        # and the revisions the syncs have recorded (a same-day revision
-        # replaces the row in place, so the stored dates and counts alone
-        # would not show that a number moved), the market part digests the
-        # quoted values and the daily closes.  No scan of the observation
-        # table is needed.
+        # and the revisions the syncs have recorded (a revision is a new row
+        # beside the print it replaced, so the stored dates and the count of
+        # observations alone would not show that a number moved), the market
+        # part digests the quoted values and the daily closes.  No scan of the
+        # observation table is needed.
         macro_counts = self.conn.execute(
             "SELECT COALESCE(SUM(new_observations), 0) AS n, "
             "COALESCE(SUM(revised_observations), 0) AS r FROM sync_runs"
@@ -998,6 +1182,13 @@ class Database:
         return {
             "checked_at": utcnow_iso(),
             "fingerprint": fingerprint,
+            "unfinished_runs": int(unfinished or 0),
+            "provenance": {
+                "macro": _provenance("macro_series", "source"),
+                "market": _provenance("market_quotes", "source"),
+                "calendar": _provenance("calendar_events", "source"),
+            },
             **stamp,
             "modes": runs,
+            "finished_modes": finished,
         }
