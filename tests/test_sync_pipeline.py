@@ -6,10 +6,13 @@ from dataclasses import replace
 
 import pytest
 
+from analytics.data_quality import TIER_OFFICIAL, TIER_SIMULATED, classify_tier
+from connectors.calendar.forexfactory_client import ForexFactoryClient
 from connectors.calendar.models import CalendarEvent
+from connectors.fred_client import FredClient
 from db.database import Database
 from pipelines.notify import WebhookResult
-from pipelines.sync_hub import export_curated, sync_calendar, sync_macro
+from pipelines.sync_hub import export_curated, sync_calendar, sync_macro, sync_market
 
 
 class StubCalendarClient:
@@ -67,6 +70,32 @@ class StubFredClient:
                 },
             )()
         ]
+
+
+class StubLiveFredClient:
+    """A FRED client that pulls from the live feed and never falls back."""
+
+    offline = False
+    configured = True
+
+    def __init__(self, series_id="UNRATE", values=None):
+        self.series_id = series_id
+        self.values = values or [4.1, 4.0, 3.9]
+
+    def observations(self, series_id, observation_start=None, **kwargs):
+        if series_id != self.series_id:
+            return []
+        return [
+            {
+                "obs_date": f"2026-{10 + index:02d}-01",
+                "value": value,
+                "vintage_date": "2026-12-01",
+            }
+            for index, value in enumerate(self.values)
+        ]
+
+    def series_info(self, series_id):
+        return {"title": "Stub"}
 
 
 def _event(name="CPI m/m", impact="High", actual=None, forecast=0.3, minutes_ago=30):
@@ -180,3 +209,68 @@ def test_curated_export_writes_snapshots(db: Database, settings):
     assert notes
     written = list(settings.curated_dir.glob("macro_series.*"))
     assert written, "curated export must produce a macro snapshot"
+
+
+# ---------------------------------------------------------------------------
+# Provenance: where did the stored numbers come from?
+# ---------------------------------------------------------------------------
+def test_offline_fred_pull_is_stored_as_a_fixture(db: Database, settings):
+    """An offline pull is simulated evidence and must say so."""
+    client = FredClient(settings=settings)
+    assert client.offline
+
+    sync_macro(db, settings, client=client, export=False)
+
+    stored = db.latest_observation("UNRATE")
+    assert stored is not None
+    assert stored["source"] == "fred-fixture"
+    assert stored["source"] != "fred"
+    # ... and it must never tier as an official pull
+    assert classify_tier(stored["source"], False, False) == TIER_SIMULATED
+
+
+def test_fred_pull_without_an_api_key_is_stored_as_a_fixture(db: Database, settings):
+    """A client without a key serves the fixture - per series, not offline."""
+    live = replace(settings, offline=False)
+    client = FredClient(settings=live, api_key=None)
+    assert not client.configured
+
+    sync_macro(db, live, client=client, export=False)
+
+    stored = db.latest_observation("UNRATE")
+    assert stored is not None
+    assert stored["source"] == "fred-fixture"
+
+
+def test_live_fred_pull_is_stored_as_the_official_source(db: Database, settings):
+    """A live pull keeps the official label."""
+    sync_macro(db, settings, client=StubLiveFredClient(), export=False)
+
+    stored = db.latest_observation("UNRATE")
+    assert stored is not None
+    assert stored["source"] == "fred"
+    assert classify_tier(stored["source"], False, False) == TIER_OFFICIAL
+
+
+def test_calendar_fixture_events_are_stored_with_a_fixture_source(db: Database, settings):
+    """A simulated week of releases must not look like a live one."""
+    client = ForexFactoryClient(settings=settings)
+    report = sync_calendar(db, settings, clients=[client], notifier=StubNotifier())
+
+    assert report.inserted_events
+    stored = db.calendar_events()
+    assert stored
+    assert {event["source"] for event in stored} == {"forexfactory-fixture"}
+
+
+def test_market_sync_reports_the_proxies_without_a_value(db: Database, settings):
+    """The gap is reported, never filled with an invented number."""
+    report = sync_market(db, settings)
+
+    quotes = db.market_quotes()
+    assert quotes
+    assert {quote["source"] for quote in quotes} == {"yahoo-fixture"}
+
+    notes = " ".join(report.notes)
+    assert "no value" in notes
+    assert "USDJPY" in notes
