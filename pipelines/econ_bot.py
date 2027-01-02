@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import logging
 import sys
 import time as time_module
@@ -50,6 +51,8 @@ from analytics.annual_regime import (  # noqa: E402
     market_history_by_year,
     transmission_model,
 )
+from analytics.catchup import build_body as build_catch_up_body  # noqa: E402
+from analytics.catchup import catch_up as build_catch_up  # noqa: E402
 from analytics.economic_condition import analyze_economy  # noqa: E402
 from analytics.usd_regime import compute_regime  # noqa: E402
 from config import Settings, get_settings  # noqa: E402
@@ -416,6 +419,107 @@ def _deliver(
     return {"status": last.status, "http_code": last.http_code, "error": last.error}
 
 
+# ---------------------------------------------------------------------------
+# The catch-up
+# ---------------------------------------------------------------------------
+def _catch_up_report(
+    db: Database,
+    settings: Settings,
+    *,
+    now: datetime | None = None,
+) -> dict[str, Any] | None:
+    """The catch-up report, or ``None`` when there is nothing new to report.
+
+    The report is read from the delivery log and the refresh record - never
+    estimated - and it is wrapped so that a failure in the continuity record
+    can never stop the scenario update.
+    """
+    try:
+        return build_catch_up(db, settings, now=now)
+    except Exception as exc:  # noqa: BLE001 - the digest must not break the bot
+        LOGGER.warning("Catch-up report unavailable: %s", exc)
+        return None
+
+
+def _catch_up_preview(
+    db: Database,
+    settings: Settings,
+    *,
+    now: datetime | None = None,
+) -> dict[str, Any] | None:
+    """What the catch-up digest would say, without sending anything.
+
+    The dry run shows the digest exactly as it would go out, so the missed
+    briefs, the reason for the silence and the current stamps can be read
+    before anything reaches the channel.
+    """
+    report = _catch_up_report(db, settings, now=now)
+    if not report:
+        return None
+    return {
+        "event_id": report["event_id"],
+        "status": "dry-run",
+        "count": report["count"],
+        "missed": report["missed"],
+        "body": build_catch_up_body(report),
+        "report": report,
+    }
+
+
+def _send_catch_up(
+    db: Database,
+    settings: Settings,
+    notifier: WebhookNotifier,
+    *,
+    now: datetime | None = None,
+) -> dict[str, Any] | None:
+    """Send the catch-up digest when there are missed briefs to report.
+
+    The digest is keyed by the newest slot it covers, so the same outage is
+    never reported twice and a later outage is reported on its own.  It goes
+    out *before* the scenario update: a reader who missed a brief needs to
+    know that they missed it before the new reading lands on top of it.
+    """
+    report = _catch_up_report(db, settings, now=now)
+    if not report:
+        return None
+
+    event_id = report["event_id"]
+    if db.has_webhook_for(event_id):
+        return {
+            "event_id": event_id,
+            "status": "duplicate-skipped",
+            "count": report["count"],
+            "http_code": None,
+            "error": None,
+        }
+
+    body = build_catch_up_body(report)
+    result = _deliver(
+        notifier, body, event_id=event_id, event_name="Catch-up digest"
+    )
+    if result.get("status") == "sent" and not db.has_webhook_for(event_id):
+        # The notifier was not holding the store, so the delivery never
+        # reached the log - and the log is the only thing that stops the
+        # next cycle from reporting the same outage again.
+        db.log_webhook(
+            event_id=event_id,
+            event_name="Catch-up digest",
+            channel=detect_channel(
+                settings.discord_webhook_url or settings.webhook_url or ""
+            ),
+            payload=json.dumps(body, default=str),
+            status="sent",
+            http_code=result.get("http_code"),
+        )
+    return {
+        "event_id": event_id,
+        "count": report["count"],
+        "missed": report["missed"],
+        **result,
+    }
+
+
 def refresh_market(db: Database, settings: Settings) -> dict[str, Any]:
     """Refresh the market proxies the reading quotes.
 
@@ -462,7 +566,17 @@ def run_once(
             "error": None,
             "body": build_body(reading),
             "reading": reading,
+            "catch_up": _catch_up_preview(db, settings, now=now),
         }
+
+    url = settings.discord_webhook_url or settings.webhook_url
+    notifier = notifier if notifier is not None else WebhookNotifier(
+        url, timeout=settings.webhook_timeout, db=db
+    )
+
+    # The catch-up comes first: a reader who missed a brief needs to know
+    # that they missed it before the scenario lands on top of it.
+    catch_up_result = _send_catch_up(db, settings, notifier, now=now)
 
     if db.has_webhook_for(event_id):
         return {
@@ -471,19 +585,16 @@ def run_once(
             "channel": None,
             "http_code": None,
             "error": None,
+            "catch_up": catch_up_result,
         }
 
-    url = settings.discord_webhook_url or settings.webhook_url
-    notifier = notifier if notifier is not None else WebhookNotifier(
-        url, timeout=settings.webhook_timeout, db=db
-    )
     result = _deliver(
         notifier,
         build_body(reading),
         event_id=event_id,
         event_name="USD scenario update",
     )
-    return {"event_id": event_id, **result, "reading": reading}
+    return {"event_id": event_id, **result, "reading": reading, "catch_up": catch_up_result}
 
 
 def watch(
