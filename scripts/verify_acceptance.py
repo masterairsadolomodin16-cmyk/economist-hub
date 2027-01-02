@@ -199,7 +199,11 @@ def main() -> int:
     cur.execute("SELECT symbol, source FROM market_quotes LIMIT 12")
     quotes = cur.fetchall()
     sources = {row[1] for row in quotes}
-    ok = bool(quotes) and all(str(row[1]).lower() in {"market", "yahoo", "stooq", "proxy"} for row in quotes)
+    # A live provider (yahoo, stooq) and the bundled fallback (yahoo-fixture)
+    # are both honest labels: the second says the number is a stored example
+    # rather than an observed quote.
+    known_labels = {"market", "yahoo", "stooq", "proxy", "yahoo-fixture", "stooq-fixture"}
+    ok = bool(quotes) and all(str(row[1]).lower() in known_labels for row in quotes)
     record(
         "8",
         "Market proxy data is correctly labelled",
