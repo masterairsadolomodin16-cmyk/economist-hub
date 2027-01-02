@@ -632,6 +632,16 @@ def watch(
 # ---------------------------------------------------------------------------
 # The entry point
 # ---------------------------------------------------------------------------
+def _print_body(body: dict[str, Any]) -> None:
+    """Print one Discord body the way the channel would receive it."""
+    print(body.get("content", ""))
+    for embed in body.get("embeds") or []:
+        print(f"\n[{embed.get('title')}]")
+        print(embed.get("description", ""))
+        for field in embed.get("fields") or []:
+            print(f"  {field.get('name')}: {field.get('value')}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="econ_bot",
@@ -689,13 +699,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         db.close()
 
     if args.dry_run:
-        body = result.get("body") or {}
-        print(body.get("content", ""))
-        for embed in body.get("embeds") or []:
-            print(f"\n[{embed.get('title')}]")
-            print(embed.get("description", ""))
-            for field in embed.get("fields") or []:
-                print(f"  {field.get('name')}: {field.get('value')}")
+        # The digest goes out first, so it is shown first: the dry run must
+        # read exactly as the cycle would send it.
+        catch_up = result.get("catch_up") or {}
+        if catch_up.get("body"):
+            _print_body(catch_up["body"])
+        _print_body(result.get("body") or {})
         return 0
 
     print(
