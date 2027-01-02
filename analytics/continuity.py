@@ -114,6 +114,65 @@ def session_coverage(
     }
 
 
+def parse_stamp(stamp: str | None) -> datetime | None:
+    """An ISO-8601 stamp as an aware datetime."""
+    if not stamp:
+        return None
+    try:
+        return datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def missed_slots(
+    db: Database,
+    *,
+    now: datetime | None = None,
+    days: int = DEFAULT_WINDOW_DAYS,
+    since: datetime | None = None,
+) -> list[dict[str, Any]]:
+    """The session slots that came due, were not delivered, and are new.
+
+    ``since`` is the moment of the last catch-up report: the slots before it
+    have already been told about, so they are not repeated.
+
+    The window never reaches back before the channel existed - a slot that
+    came due before the platform had reached the reader was not missed, it
+    simply did not exist yet.  A platform with no delivery record and no
+    refresh record has no history at all, so it missed nothing.
+    """
+    now = now or datetime.now(timezone.utc)
+    delivered = db.delivered_event_ids()
+    channel_start = parse_stamp(db.channel_start()) or parse_stamp(db.service_start())
+    if channel_start is None:
+        return []
+    slots: list[dict[str, Any]] = []
+    for session in SESSIONS.values():
+        coverage = session_coverage(session, delivered, days, now, channel_start)
+        zone = session_zone(session)
+        for slot in coverage["slots"]:
+            if slot["status"] != "missed":
+                continue
+            due = parse_stamp(slot["due_at"])
+            if due is None:
+                continue
+            if since is not None and due <= since:
+                continue
+            local = due.astimezone(zone)
+            slots.append(
+                {
+                    "session": session.key,
+                    "label": session.label,
+                    "due_at": slot["due_at"],
+                    "local": local.strftime("%d %b %H:%M"),
+                    "zone": local.tzname() or session.timezone,
+                    "event_id": slot["event_id"],
+                }
+            )
+    slots.sort(key=lambda row: row["due_at"])
+    return slots
+
+
 def refresh_gaps(
     db: Database, threshold_minutes: int = DEFAULT_GAP_MINUTES
 ) -> list[dict[str, Any]]:
