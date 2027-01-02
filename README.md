@@ -396,6 +396,32 @@ from a tracked file.
 
 Full reference: [`docs/economic-bot.md`](docs/economic-bot.md).
 
+### 5d. The catch-up digest — what the hub missed while it was away
+
+A reader who gets a brief every session does not need to be told what happened
+while the host was off. A reader who **missed** a brief does. The **catch-up
+digest** is that message: when the bot's cycle finds session slots that came
+due, were never delivered and have not been reported, it posts one short note
+before the scenario update.
+
+It names the briefs that were missed with their due times in each session's own
+timezone, the longest refresh gap that overlaps the missed window, and the age
+of every source. It is read from the delivery log and the refresh record — never
+estimated — and the closing line is derived rather than asserted: the readings
+are called current only when every source was refreshed within the hour.
+
+The delivery key is `catchup-<newest missed slot due_at>`, so the same outage is
+never reported twice and a later outage is reported on its own. It rides the
+bot's existing cycle: no new scheduled task, no second dispatcher, and it goes
+out even when the scenario has not changed — which is the case that matters
+most.
+
+```bash
+python -m pipelines.econ_bot --dry-run   # prints the digest under the scenario
+```
+
+Full reference: [`docs/catch-up.md`](docs/catch-up.md).
+
 ### 6. Data health & observability
 
 `analytics/data_quality.py` reports each series with its provenance tier
@@ -430,6 +456,10 @@ rather than estimated**:
 It is served by `/api/continuity` and rides along in `/api/data-health`, and
 it appears in the **Data Health** view - the coverage tile, the per-session
 table and the *where the refreshes stopped* table.
+
+The record has a voice: when the bot's cycle finds session slots that were
+never delivered, the **catch-up digest** tells the reader which briefs were
+missed and why. See §5d.
 
 Full reference: [`docs/continuity.md`](docs/continuity.md).
 
@@ -553,6 +583,7 @@ Economist Hub/
 │   ├── cross_asset.py          # ★ Cross-asset intelligence & divergence detection
 │   ├── data_quality.py         # ★ Provenance tiers, staleness, series health
 │   ├── continuity.py           # ★ The continuity record: delivered, missed, and the refresh gaps
+│   ├── catchup.py              # ★ The catch-up digest: the briefs that were missed, and why
 │   └── charts.py               # Interactive Plotly research charts
 ├── connectors/
 │   ├── base.py                 # Retrying HTTP client + fixture loading
@@ -603,6 +634,7 @@ Economist Hub/
 │   ├── data-freshness.md       # ★ What is refreshed, how often, and how you check it
 │   ├── system-health.md        # Statuses, logging, health checks, recovery
 │   ├── continuity.md           # ★ The continuity record: delivered, missed, and the refresh gaps
+│   ├── catch-up.md             # ★ The catch-up digest: what the hub missed while it was away
 │   ├── interface.md            # ★ The web terminal, the analyst dock, the chart bands
 │   ├── github-actions-24x7.md  # ★ The always-on cloud runner
 │   ├── acceptance-report.md    # ★ The acceptance verification and its evidence
@@ -639,7 +671,7 @@ Economist Hub/
 │   ├── verify_acceptance.py    # ★ Run the 32 acceptance criteria against the live store
 │   ├── normalise_line_endings.py # ★ Normalise a file to CRLF, UTF-8 without BOM
 │   └── ...                      # and further maintenance and textbook-index scripts
-└── tests/                      # 500 pytest tests, fully offline
+└── tests/                      # 523 pytest tests, fully offline
 ```
 
 ---
@@ -863,7 +895,7 @@ Full reference: [`docs/economic-bot.md`](docs/economic-bot.md).
 python -m pytest tests -q
 ```
 
-**500 tests, no network access required.** They cover value parsing, the
+**523 tests, no network access required.** They cover value parsing, the
 polarity registry, the surprise engine and its advanced layer, both calendar
 connectors, cross-source de-duplication, revision detection, the USD regime
 scoring, the cross-asset module, the data-quality tiers, the migration runner,
@@ -883,7 +915,12 @@ transmission model separates the macro part from the residual), the
 **economic bot** (the signature is stable under a price move and changes
 under a regime change, the Discord body is shaped the way Discord accepts, the
 delivery is retried, the deduplication holds, and `DISCORD_WEBHOOK_URL` wins
-over `WEBHOOK_URL`), the **annual panel on the screen** (the new route
+over `WEBHOOK_URL`), the **catch-up digest** (the window never reaches back
+before the channel existed, a missed brief is named with its due time, the same
+outage is never reported twice, the digest goes out *before* the scenario
+update and is still sent when the scenario has not changed, and the closing
+line is derived from the source ages rather than asserted), the **annual panel
+on the screen** (the new route
 answers, it carries every classified year, and it carries the fitted
 transmission when the daily history is stored), the **always-on host** (the
 workflow is scheduled, it carries the three secrets, it runs the bot and both
