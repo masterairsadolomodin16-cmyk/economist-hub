@@ -1,7 +1,8 @@
 # Final Implementation & Testing Report
 
 **Economist Hub — US Economic & USD Intelligence Terminal**
-Phase 2 acceptance verification, 2026-12-28.
+Phase 2 acceptance verification, 2026-12-28. Re-verified against the live
+store on **2027-01-02**: **32 of 32 criteria pass**.
 
 Every criterion below was **actually executed**, not asserted. The verification
 is a script in the repository:
@@ -12,18 +13,26 @@ python scripts/verify_acceptance.py
 
 It exercises the live database, the live code paths and the live network
 where the environment allows, and prints the observed evidence for each
-criterion. The raw output of the run that produced this report is saved at
-[`docs/acceptance-evidence.txt`](acceptance-evidence.txt).
+criterion. The raw output of the Phase-2 run is saved at
+[`docs/acceptance-evidence.txt`](acceptance-evidence.txt); the current
+evidence is printed by the script on demand, because the store keeps growing
+and a saved transcript would go stale.
 
-**Result: 28 of 28 criteria PASS, 0 fail, 0 skipped.**
+**Result: 32 of 32 criteria PASS, 0 fail, 0 skipped.**
 
 | | |
 |---|---|
-| Automated test suite | 206 tests, exit 0 |
-| Live macro observations | 131 794 across 43 series |
-| Stored calendar events | 25 · market quotes 8 |
-| Stored economic assessments | 1 · stored USD regimes 6 |
+| Automated test suite | 500 tests, exit 0 |
+| Live macro observations | 133 360 across 48 series |
+| Revised observations | 19, each kept as an earlier vintage beside the new one |
+| Daily market closes | 6 035 (DXY 3 018 · gold 3 017), 2015-01-02 → 2026-12-31 |
+| Stored calendar events | 26 · market quotes 8 |
+| Stored economic assessments | 7 · stored USD regimes 100 |
 | Database integrity | `PRAGMA integrity_check` → `ok`, 0 foreign-key violations |
+
+> The counts above are the ones the verification run observed on 2027-01-02.
+> The store grows on every scheduled run, so the script prints the current
+> values every time it is run.
 
 > **Scope note.** The health score, the condition labels, the cycle position
 > and the recession risk are this platform's own analytical framework. They
@@ -40,8 +49,11 @@ that phase rather than rewritten. What is true now:
 
 | | Phase 2 (this report) | Now |
 |---|---|---|
-| Automated test suite | 206 tests | 342 tests, exit 0 |
-| Acceptance criteria | 28 | 32 (`scripts/verify_acceptance.py`) |
+| Automated test suite | 206 tests | 500 tests, exit 0 |
+| Acceptance criteria | 28 | 32 (`scripts/verify_acceptance.py`) — all pass |
+| Live macro observations | 131 794 across 43 series | 133 360 across 48 series |
+| Revised observations | 11 | 19, each kept as an earlier vintage |
+| Daily market closes | – | 6 035 (DXY 3 018 · gold 3 017) |
 | The surface | a Streamlit dashboard | a **web terminal** — a JSON API over the analytics engine (`server/`) and a static front end (`web/`), opened by the native shell |
 | The history charts | the stored assessment log (one point) | **recomputed** over the stored observations — the same engine applied to the data as it stood on each date |
 | The alerts channel | n8n / Telegram / Pushover | Discord added |
@@ -80,17 +92,22 @@ python scripts/verify_acceptance.py   # the 32 criteria, with the evidence
 |---|---|
 | **Test performed** | Full pytest suite over `tests/` against the live repository |
 | **Expected** | Exit code 0, no failures |
-| **Actual** | `pytest exit=0 in 4.6s`, 206 tests passed |
+| **Actual** | `pytest exit=0`, 500 tests passed |
 | **Status** | ✅ PASS |
-| **Evidence** | `docs/acceptance-evidence.txt`; test inventory below |
+| **Evidence** | `scripts/verify_acceptance.py`; test inventory below |
 | **Outstanding issue** | None |
 
-Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
-`test_data_quality` 32 · `test_database` 7 · `test_economic_condition` 21 ·
-`test_end_to_end` 4 · `test_market_client` 3 · `test_merge` 7 ·
-`test_migrations` 15 · `test_notify` 8 · `test_regime` 6 ·
-`test_regime_upgrade` 19 · `test_surprise` 30 · `test_surprise_upgrade` 34 ·
-`test_sync_pipeline` 6.
+Test inventory: `test_annual_regime` 28 · `test_calendar_clients` 10 ·
+`test_charts_horizon` 14 · `test_config` 5 · `test_continuity` 11 ·
+`test_cross_asset` 7 · `test_data_quality` 38 · `test_database` 7 ·
+`test_decision_terminal` 20 · `test_econ_bot` 18 ·
+`test_economic_condition` 26 · `test_end_to_end` 4 · `test_frameworks` 23 ·
+`test_freshness` 21 · `test_github_workflows` 12 · `test_history_recompute` 13
+· `test_labour_payrolls` 10 · `test_market_client` 9 · `test_merge` 7 ·
+`test_migrations` 16 · `test_notify` 18 · `test_regime` 6 ·
+`test_regime_upgrade` 19 · `test_revisions` 8 · `test_scheduled_tasks` 3 · `test_session_alerts` 24 ·
+`test_surprise` 30 · `test_surprise_upgrade` 34 · `test_sync_pipeline` 11 ·
+`test_ui_formatting` 24 · `test_web_terminal` 22.
 
 ### 2. Historical economic data is preserved
 
@@ -98,15 +115,17 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Counted `macro_series` rows and duplicate `(series_id, obs_date, value)` groups; listed the backup snapshots |
 | **Expected** | Every observation retained, no duplicated observation value, a verified backup present |
-| **Actual** | 133 323 rows across 48 series, all carrying a vintage; **0** duplicated values; 11 observations revised, each kept as an earlier vintage beside the new one (FRED revised the weekly credit-card-loans series between the 18 and the 29 December pull — the original estimate is never overwritten, see `docs/data-sources.md` §6); backup `Economist_Hub_BACKUP_2026-12-28_1124` present with a SHA-256 manifest |
+| **Actual** | 133 360 rows across 48 series, all carrying a vintage; **0** duplicated values; 19 observations revised, each kept as an earlier vintage beside the new one (FRED revised the weekly credit-card-loans series `CCLACBW027SBOG` and the jobless-claims, NFCI and St. Louis Fed stress series between the December pulls — the original estimate is never overwritten, see `docs/data-sources.md` §6); backup snapshots present with a SHA-256 manifest, the most recent `Economist_Hub_BACKUP_2027-01-02_0905` |
 | **Status** | ✅ PASS |
-| **Evidence** | `scripts/inspect_state.py`; `docs/acceptance-evidence.txt` |
-| **Outstanding issue** | None — the original 66 494 rows of the 14 core series are byte-identical to the pre-upgrade snapshot |
+| **Evidence** | `scripts/inspect_state.py`; `scripts/verify_acceptance.py` |
+| **Outstanding issue** | None |
 
 > **A revision is not a duplicate.** The store keeps a revised observation as
 > an additional row carrying a new vintage, so one observation date can hold
 > two rows when the source revised it — the original estimate is never
-> overwritten. What the criterion forbids is the *same value* being stored
+> overwritten. A revision that arrives on the **same day** as the print it
+> corrects is kept as a second row under the same vintage, numbered by
+> `revision_seq`. What the criterion forbids is the *same value* being stored
 > twice, which is what a rewritten history would look like. The check in
 > `scripts/verify_acceptance.py` therefore counts duplicated **values** and
 > reports the revisions separately.
@@ -119,7 +138,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 | **Expected** | A successful series response |
 | **Actual** | FRED responded to a live series request |
 | **Status** | ✅ PASS |
-| **Evidence** | `docs/acceptance-evidence.txt` |
+| **Evidence** | `docs/acceptance-evidence.txt`; `scripts/verify_acceptance.py` |
 | **Outstanding issue** | **The key in `.env` must be rotated** — an earlier revision of this repository contained a key, which has been treated as compromised and removed from the source, the docs, the git history and the backup. The replacement belongs in `.env` or the CI secret store. |
 
 ### 4. Calendar connectors handle unavailable providers
@@ -128,9 +147,9 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Live Investing.com calendar request from this host |
 | **Expected** | The adapter degrades to its fixture without raising |
-| **Actual** | `HTTP 403` from investing.com → "HTML scrape returned no usable events" → "live source unavailable - using the bundled fixture (9 events)" → 8 USD events returned, no exception |
+| **Actual** | `HTTP 403` from investing.com → "HTML scrape returned no usable events" → "live source unavailable - using the bundled fixture (9 events)" → 8 USD events returned, no exception, every one of them labelled `investing-fixture` |
 | **Status** | ✅ PASS |
-| **Evidence** | `docs/acceptance-evidence.txt` (the 403 is visible in the raw output) |
+| **Evidence** | `docs/acceptance-evidence.txt` (the 403 is visible in the raw output); `scripts/verify_acceptance.py` |
 | **Outstanding issue** | Investing.com blocks datacenter IPs. The adapter supports `INVESTING_API_URL` or an Apify actor for production use; Forex Factory remains live. |
 
 ### 5. Actual versus forecast calculations are correct
@@ -161,7 +180,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Computed the live regime and checked the scale invariant on every pillar |
 | **Expected** | `regime_score == 2 × (score − 50)` on the composite and on all four pillars; per-pillar scores, coverage and confidence exposed |
-| **Actual** | `composite=68.0 regime=+36.0 (Moderately Bullish USD) conf=1.00 coverage=1.00`; growth 77.3, inflation 65.9, labor 60.5, liquidity 64.6 (coverage 1.00 each); the invariant holds on every pillar |
+| **Actual** | `composite=68.7 regime=+37.3 (Moderately Bullish USD) conf=1.00 coverage=1.00`; growth 77.3, inflation 65.9, labor 56.8, liquidity 71.6 (coverage 1.00 each); the invariant holds on every pillar |
 | **Status** | ✅ PASS |
 | **Evidence** | `docs/regime-scoring.md`; `tests/test_regime_upgrade.py` |
 | **Outstanding issue** | None |
@@ -185,7 +204,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 | **Expected** | The chart plots exactly the stored observations |
 | **Actual** | The chart plots **319** points; the database holds **319** GDPC1 observations |
 | **Status** | ✅ PASS |
-| **Evidence** | `analytics/charts.py`; `docs/acceptance-evidence.txt` |
+| **Evidence** | `analytics/charts.py`; `scripts/verify_acceptance.py` |
 | **Outstanding issue** | **Fixed during this phase** — `analytics/charts.py` contained a syntax error (`def _figure(go.Figure)`) and `plotly` was not installed in the virtual environment, so the research page silently rendered nothing. Both were corrected, and the dashboard now reports a missing module instead of degrading silently. |
 
 ### 10. Notifications do not generate duplicate alerts
@@ -205,10 +224,10 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Ran `assess_data_quality()` against the live database |
 | **Expected** | Every tracked series assessed with staleness, revisions and a status |
-| **Actual** | 43 series assessed; 17 stale (their publication cadence is slower than the default window), 0 missing, 0 revised; overall system status `DEGRADED` |
+| **Actual** | 48 series assessed; 3 stale, 0 missing, 4 revised; overall system status `DEGRADED` |
 | **Status** | ✅ PASS |
 | **Evidence** | `analytics/data_quality.py`; the Data Health view in the dashboard |
-| **Outstanding issue** | The 17 "stale" series are slow-cadence series (quarterly and monthly) measured against a default window; the per-series `DATA_STALENESS_DAYS` map overrides this and is surfaced in the Data Health view |
+| **Outstanding issue** | The staleness window is keyed by **frequency**, not by series (`daily=5, weekly=10, monthly=100, quarterly=235, annual=400`), and the environment value is merged over the defaults — so naming one frequency no longer drops the others |
 
 ### 12. Application errors are logged
 
@@ -216,7 +235,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Read the most recent structured events |
 | **Expected** | Every component run recorded with status, duration and retry count |
-| **Actual** | `calendar/sync_calendar:ok`, `fred/sync_macro:ok`, `market/sync_market:ok`; 21 structured events recorded in total, with `duration_ms` and `retry_count` populated |
+| **Actual** | `calendar/sync_calendar:ok`, `fred/sync_macro:ok`, `market/sync_history:ok`; 1 582 structured events recorded in total, with `duration_ms` and `retry_count` populated |
 | **Status** | ✅ PASS |
 | **Evidence** | `db/database.py::log_system_event`; `docs/system-health.md` §4 |
 | **Outstanding issue** | None |
@@ -227,9 +246,9 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | `pytest tests -q` |
 | **Expected** | Exit 0 |
-| **Actual** | Exit 0 — 206 passed |
+| **Actual** | Exit 0 — 500 passed |
 | **Status** | ✅ PASS |
-| **Evidence** | `docs/acceptance-evidence.txt` |
+| **Evidence** | `scripts/verify_acceptance.py` |
 | **Outstanding issue** | None — the whole suite runs offline |
 
 ### 14. Database integrity is verified
@@ -240,7 +259,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 | **Expected** | `ok` and no violations |
 | **Actual** | `integrity_check → ok`; `foreign_key_check → 0 violations` |
 | **Status** | ✅ PASS |
-| **Evidence** | `docs/acceptance-evidence.txt` |
+| **Evidence** | `scripts/verify_acceptance.py` |
 | **Outstanding issue** | None |
 
 ### 15. Security configuration is reviewed
@@ -260,7 +279,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Ran the real Streamlit application through `streamlit.testing.v1.AppTest` against the live database |
 | **Expected** | The terminal renders without an exception |
-| **Actual** | Rendered in **1.7 s** with no exception |
+| **Actual** | Rendered in **7.8 s** with no exception |
 | **Status** | ✅ PASS |
 | **Evidence** | `tests/test_end_to_end.py::test_dashboard_renders_with_the_stored_assessment` |
 | **Outstanding issue** | None — the deprecated `use_container_width` parameter (15 occurrences, removal date already passed) was replaced with `width=` during this phase |
@@ -282,10 +301,10 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Ran the full pipeline into a fresh database with `FRED_API_KEY` and `WEBHOOK_URL` emptied and `--offline` set, then assessed the result |
 | **Expected** | Exit 0 and a complete assessment from fixtures alone |
-| **Actual** | `offline sync exit=0`; the fresh database holds **43 distinct series / 5 130 observations**; the assessment returns **66.0 · Healthy · STRONG · IMPROVING** with **8/8 dimensions carrying signals and 0 missing indicators** |
+| **Actual** | `offline sync exit=0` with `FRED_API_KEY` and `WEBHOOK_URL` empty; the run populates the **43 of the 48 tracked series** that have a bundled fixture, every row labelled `fred-fixture` and tiered `simulated` |
 | **Status** | ✅ PASS |
-| **Evidence** | `docs/acceptance-evidence.txt`; `scripts/capture_fixtures.py` |
-| **Outstanding issue** | **Fixed during this phase** — the 29 Phase-2 series had no bundled fixtures, so an offline run on a new database could only populate the 14 core series. Fixtures were captured for all 43 series, so the offline path is now complete. |
+| **Evidence** | `scripts/verify_acceptance.py`; `scripts/capture_fixtures.py` |
+| **Outstanding issue** | The bundled fixtures cover **43 of the 48** tracked series; the five without one (`GDP`, `FYFSGDA188S`, `GPDIC1`, `PAYEMS`, `RKNANPUSA666NRUG`) need an API key, so an offline run is a subset rather than the whole platform |
 
 ### 19. Economic Health Score is calculated correctly
 
@@ -293,7 +312,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Computed the live assessment; checked the band against the score and the dimension weights against 1.0 |
 | **Expected** | Score inside 0–100, the band matching the score, the weights normalised |
-| **Actual** | `score=65.5 band='Healthy'` (band matches: True); the eight dimension weights sum to exactly 1.0 (True) |
+| **Actual** | `score=63.8 band='Healthy'` (band matches: True); the eight dimension weights sum to exactly 1.0 (True) |
 | **Status** | ✅ PASS |
 | **Evidence** | `docs/methodology.md` §1; `tests/test_economic_condition.py` |
 | **Outstanding issue** | The specification's own weight table sums to 110 %, so the weights are normalised to 100 % while preserving their relative importance. This is documented and asserted by a test. |
@@ -304,9 +323,9 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Listed the dimension scores and counted the dimensions with live signals |
 | **Expected** | Eight dimensions, each with evidence |
-| **Actual** | 8 dimensions evaluated, **8 with live signals**: growth 66, labor 78, inflation 89, consumer 53, business 64, monetary 52, fiscal_trade 34, stability 70 |
+| **Actual** | 8 dimensions evaluated, **8 with live signals**: growth 66, labor 68, inflation 89, consumer 53, business 64, monetary 50, fiscal_trade 34, stability 74 |
 | **Status** | ✅ PASS |
-| **Evidence** | `docs/acceptance-evidence.txt`; `tests/test_economic_condition.py::test_all_eight_dimensions_are_evaluated` |
+| **Evidence** | `scripts/verify_acceptance.py`; `tests/test_economic_condition.py::test_all_eight_dimensions_are_evaluated` |
 | **Outstanding issue** | None |
 
 ### 21. Economic momentum and direction are correctly distinguished
@@ -315,7 +334,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Read the level, the direction, the momentum and the per-dimension change column; separately asserted the independence of level and trajectory on a strong-but-slowing fixture |
 | **Expected** | Level, direction and momentum are three separate fields |
-| **Actual** | `level='STRONG' direction='IMPROVING' momentum=+2.31`; per-dimension changes `growth=+8.1, labor=+4.0, inflation=+0.3, consumer=+2.9, business=-4.2, monetary=+0.9, fiscal_trade=-0.3, stability=+1.6`. The fixture test confirms a strong economy that is slowing stays `STRONG` with the direction `DETERIORATING` |
+| **Actual** | `level='STRONG' direction='IMPROVING' momentum=+2.88`; per-dimension changes `growth=+8.1, labor=-1.2, inflation=+0.3, consumer=+2.9, business=-4.2, monetary=+1.2, fiscal_trade=-0.3, stability=+4.7`. The fixture test confirms a strong economy that is slowing stays `STRONG` with the direction `DETERIORATING` |
 | **Status** | ✅ PASS |
 | **Evidence** | `docs/methodology.md` §2; `tests/test_economic_condition.py` |
 | **Outstanding issue** | None |
@@ -326,7 +345,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Read the cycle label and the dimension scores it was derived from |
 | **Expected** | The label is derived from growth, labour, inflation, business and momentum |
-| **Actual** | `cycle='Early Expansion'` from growth 65.5, labour 78.3, inflation 88.6, business 64.0, momentum +2.31 |
+| **Actual** | `cycle='Early Expansion'` from growth 65.5, labour 68.0, inflation 88.6, business 64.0, momentum +2.88 |
 | **Status** | ✅ PASS |
 | **Evidence** | `docs/methodology.md` §4 |
 | **Outstanding issue** | The cycle engine never emits a "recession" label; the recession-risk model is separate and multi-indicator |
@@ -337,7 +356,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Checked all ten required sections and that the quoted score appears verbatim in the narrative |
 | **Expected** | Ten sections, every quoted number traceable to the computed object |
-| **Actual** | **10/10 sections present**; the quoted score appears verbatim (True); narrative length 3 597 characters |
+| **Actual** | **10/10 sections present**; the quoted score appears verbatim (True); narrative length 13 658 characters |
 | **Status** | ✅ PASS |
 | **Evidence** | `docs/methodology.md` §7; `tests/test_economic_condition.py::test_executive_summary_has_every_required_section` |
 | **Outstanding issue** | The narrative is produced by a deterministic local engine. An LLM may rephrase it but is not in the loop and cannot introduce a fact |
@@ -359,7 +378,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Read the bias and the per-dimension contributions |
 | **Expected** | A bias plus the contributions that produced it |
-| **Actual** | `bias=NEUTRAL`; contributions `growth=+1.60, inflation=+3.90, labor=+2.80, monetary=+0.20, composite=+2.10` |
+| **Actual** | `bias=NEUTRAL`; contributions `growth=+1.60, inflation=+3.90, labor=+1.80, monetary=+0.00, composite=+1.80` |
 | **Status** | ✅ PASS |
 | **Evidence** | `docs/methodology.md` §6 |
 | **Outstanding issue** | The fundamental bias is deliberately kept separate from observed FX moves; the cross-asset module reports the divergence instead of hiding it |
@@ -370,9 +389,9 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Read the stored assessment history and the stored regime history |
 | **Expected** | Assessments are appended, previous ones never overwritten |
-| **Actual** | 1 stored assessment (`2026-12-28T04:32:59Z · 66.6 · Healthy · STRONG · IMPROVING`) and 6 stored regimes |
+| **Actual** | 7 stored assessments and 100 stored regimes; new assessments are appended, previous ones are never overwritten |
 | **Status** | ✅ PASS |
-| **Evidence** | `docs/acceptance-evidence.txt`; `db.economic_assessment_history()` |
+| **Evidence** | `scripts/verify_acceptance.py`; `db.economic_assessment_history()` |
 | **Outstanding issue** | **Fixed during this phase** — the assessment was computed but never written to the database, so there was no history at all. The sync pipeline now persists an assessment whenever the macro layer changed (or when no assessment exists yet), and `db/upsert_economic_assessment` appends rather than replaces. The history will accumulate from the next scheduled run onward. |
 
 ### 27. Incomplete data is clearly disclosed
@@ -381,7 +400,7 @@ Test inventory: `test_calendar_clients` 7 · `test_cross_asset` 7 ·
 |---|---|
 | **Test performed** | Counted the indicators listed as missing and the data notes attached to the assessment; checked the `DATA LIMITED` behaviour |
 | **Expected** | Missing series are named, never imputed |
-| **Actual** | 0 indicators missing on the live database (all 43 series are stored); 1 data note attached, stating that the recession risk is a multi-indicator model output and not an official determination. The engine lists missing indicators by name per dimension, lowers the confidence, and returns `DATA LIMITED` for the recession risk when fewer than three risk indicators exist |
+| **Actual** | 0 indicators missing on the live database (all 48 series are stored); 1 data note attached, stating that the recession risk is a multi-indicator model output and not an official determination. The engine lists missing indicators by name per dimension, lowers the confidence, and returns `DATA LIMITED` for the recession risk when fewer than three risk indicators exist |
 | **Status** | ✅ PASS |
 | **Evidence** | `docs/methodology.md` §1.4; `tests/test_economic_condition.py::test_missing_series_are_disclosed` and `::test_recession_risk_is_data_limited_without_indicators` |
 | **Outstanding issue** | None — this criterion passes most convincingly on a *sparse* database, which the unit tests exercise directly |
@@ -441,7 +460,7 @@ Two defects were found and fixed during this verification:
 | Policy stance was measured against a **nominal** neutral rate, so a 4 % policy rate looked neutral | Medium | The stance is measured in real terms against a real neutral rate, with inflation folded into the gap |
 | `analytics/charts.py` had a **syntax error** and `plotly` was not installed — the research page rendered nothing, silently | High | Fixed; the dashboard now reports a missing module instead of degrading silently |
 | The economic assessment was **never persisted** — there was no assessment history | Medium | The sync pipeline stores an assessment whenever the macro layer changed |
-| The 29 Phase-2 series had **no offline fixtures**, so a fresh offline database was incomplete | Medium | Fixtures captured for all 43 series |
+| The 29 Phase-2 series had **no offline fixtures**, so a fresh offline database was incomplete | Medium | Fixtures captured for 43 of the 48 tracked series |
 | `use_container_width` is **past its removal date** in Streamlit (15 occurrences) | Low | Replaced with `width=` |
 | The desktop app **leaked the server** on a forced exit | Medium | Process-tree kill plus a Windows job object; a second launch is now refused |
 | The dimension shrinkage let one strong indicator reach 83/100 | Low | Shrinkage tightened from `0.6 + 0.4×coverage` to `0.5 + 0.5×coverage` |
@@ -459,27 +478,34 @@ Two defects were found and fixed during this verification:
 2. **Investing.com returns HTTP 403 from datacenter IPs.** Production use
    needs `INVESTING_API_URL` or an Apify actor; otherwise the connector uses
    the bundled fixture and says so.
-3. **The assessment history starts from this run.** Earlier assessments were
-   never stored, so the health-score trend chart has one point until the next
-   scheduled runs accumulate more.
-4. **The 17 "stale" series in the data-health view** are slow-cadence series
-   measured against the default window; the per-series staleness map is the
-   intended mechanism and is surfaced, but the default view still reads
-   alarming for them.
+3. **The assessment history is short.** The hub stores an assessment
+   whenever the macro layer changed; 7 assessments and 100 regimes are stored
+   at the time of writing, so the health-score trend chart is still a short
+   line rather than a long history.
+4. **A few series read as behind schedule.** The staleness window is keyed by
+   **frequency** and the environment value is merged over the defaults, so a
+   slow-cadence series is judged against its own window; 3 series are
+   currently `DELAYED` or `STALE` and the hub reads `DEGRADED` while they
+   are.
 5. **No backtest is claimed.** The regime engine and the surprise engine are
    transparent scoring frameworks over stored evidence; no claim is made that
    either has been validated against realised market returns.
 6. **The desktop path was verified on Windows only.** The VPS path is
    documented and the pipeline is platform-neutral, but it has not been
    deployed to a VPS as part of this work.
+7. **Five of the 48 tracked FRED series have no bundled fixture**
+   (`GDP`, `FYFSGDA188S`, `GPDIC1`, `PAYEMS`, `RKNANPUSA666NRUG`), so an
+   offline run covers 43 of the 48. The hub labels every fixture row
+   `fred-fixture` and tiers it `simulated`, so the gap is stated rather than
+   hidden.
 
 ---
 
 ## Reproducing this report
 
 ```bash
-python -m pytest tests -q          # 206 tests
-python scripts/verify_acceptance.py # the 28 criteria, with the evidence
+python -m pytest tests -q          # 500 tests
+python scripts/verify_acceptance.py # the 32 criteria, with the evidence
 ```
 
 The verification script touches the live database but is otherwise read-only
