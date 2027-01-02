@@ -260,7 +260,7 @@ export function createLandscape(container, points) {
   const step = Math.max(1, Math.round(count / 6));
   for (let t = 0; t < count; t += step) {
     const entry = label(dates[t].slice(0, 7), "date");
-    entry.anchor.set(timeAt(t), 0, Z_SPAN / 2 + 1.0);
+    entry.anchor.set(timeAt(t), 0, Z_SPAN / 2 + 1.5);
   }
   DIMENSIONS.forEach((dimension, d) => {
     const entry = label(dimension.label, "dimension");
@@ -297,8 +297,8 @@ export function createLandscape(container, points) {
         if (gap < 16) entries[i].y = entries[i - 1].y + 16;
       }
       const last = entries[entries.length - 1];
-      if (last.y > height - 4) {
-        const shift = last.y - (height - 4);
+      if (last.y > height - 10) {
+        const shift = last.y - (height - 10);
         entries.forEach((entry) => {
           entry.y -= shift;
         });
@@ -312,13 +312,24 @@ export function createLandscape(container, points) {
       }
     });
 
+    // The depth column and the time axis meet at the near corner of the
+    // scene, so a date can still land on top of a dimension label.  A date
+    // that does is lifted clear of it; the time axis is spaced generously
+    // enough to take the nudge.
+    const depthLabels = groups.dimension;
+    groups.date.forEach((entry) => {
+      const clash = depthLabels.find(
+        (other) => Math.abs(other.y - entry.y) < 13 && Math.abs(other.x - entry.x) < 92
+      );
+      if (clash) entry.y = clash.y - 15;
+    });
+
     labels.forEach((entry) => {
       entry.node.style.left = `${entry.x}px`;
       entry.node.style.top = `${entry.y}px`;
       entry.node.style.display = entry.hidden ? "none" : "block";
     });
   }
-
   /* ---------------------------------------------------------------------
      The pointer
      --------------------------------------------------------------------- */
