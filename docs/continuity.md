@@ -134,6 +134,11 @@ The verdict itself is shown as the reading of the record, next to the
 freshness evidence, so a reader can tell in one look whether the numbers on
 the screen were collected by a hub that was running.
 
+The record also has a **voice**. When the economic bot's cycle finds session
+slots that came due and were never delivered, it posts a **catch-up digest**
+telling the reader which briefs were missed, the longest refresh gap over that
+window and the age of every source. See [`catch-up.md`](catch-up.md).
+
 ---
 
 ## 8. The evidence it is read from
@@ -147,4 +152,4 @@ the screen were collected by a hub that was running.
 | Which runs died on the way? | the `sync_runs` rows with no `finished_at` |
 
 Full reference: [`system-health.md`](system-health.md),
-[`data-freshness.md`](data-freshness.md).
+[`data-freshness.md`](data-freshness.md), [`catch-up.md`](catch-up.md).
