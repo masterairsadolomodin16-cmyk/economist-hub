@@ -271,7 +271,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install_session_alerts_task.ps1
 ```
 
 Two tasks are registered - `EconomistHub-SessionBrief-Tokyo` and
-`EconomistHub-SessionBrief-NewYork` - each running every five minutes
+`EconomistHub-SessionBrief-Newyork` - each running every five minutes
 through `scripts\run_session_brief.cmd`, which appends to
 `data\session_alerts.log`.
 
@@ -280,7 +280,7 @@ the normal state between briefs, not a failure.  The task result is visible
 from Task Scheduler, and the run's own output is in the log:
 
 ```powershell
-Get-ScheduledTaskInfo -TaskName 'EconomistHub-SessionBrief-NewYork' |
+Get-ScheduledTaskInfo -TaskName 'EconomistHub-SessionBrief-Newyork' |
     Select-Object LastRunTime, LastTaskResult
 Get-Content 'D:\Economists Hub\data\session_alerts.log' -Tail 20
 ```
