@@ -1,0 +1,59 @@
+{
+ "quotes": [
+  {
+   "symbol": "DX-Y.NYB",
+   "name": "ICE US Dollar Index - Index - C",
+   "proxy_for": "DXY",
+   "value": 106.28,
+   "prev_close": 106.16,
+   "change": 0.12000000000000455,
+   "change_pct": 0.11303692539563354,
+   "as_of": "2026-12-28T02:37:26Z",
+   "source": "yahoo"
+  },
+  {
+   "symbol": "UUP",
+   "name": "Invesco DB USD Index Bullish Fu",
+   "proxy_for": "UUP",
+   "value": 29.68,
+   "prev_close": 30.34,
+   "change": -0.6600000000000001,
+   "change_pct": -2.1753460777851026,
+   "as_of": "2026-12-24T18:00:00Z",
+   "source": "yahoo"
+  },
+  {
+   "symbol": "EURUSD=X",
+   "name": "EUR/USD",
+   "proxy_for": "EURUSD",
+   "value": 1.0691,
+   "prev_close": 1.0707,
+   "change": -0.0016000000000000458,
+   "change_pct": -0.14943494909872473,
+   "as_of": "2026-12-28T02:46:41Z",
+   "source": "yahoo"
+  },
+  {
+   "symbol": "2YY=F",
+   "name": "2-Year Yield Futures,Dec-2026",
+   "proxy_for": "UST2Y",
+   "value": 4.82,
+   "prev_close": 4.82,
+   "change": 0.0,
+   "change_pct": 0.0,
+   "as_of": "2026-12-21T14:17:45Z",
+   "source": "yahoo"
+  },
+  {
+   "symbol": "^TNX",
+   "name": "10-Year Bond",
+   "proxy_for": "UST10Y",
+   "value": 5.028,
+   "prev_close": 4.979,
+   "change": 0.04899999999999949,
+   "change_pct": 0.9841333601124621,
+   "as_of": "2026-12-24T19:59:54Z",
+   "source": "yahoo"
+  }
+ ]
+}
