@@ -113,7 +113,7 @@ def observations(db: Database, series_id: str) -> list[tuple[str, float]]:
     rows = db.conn.execute(
         "SELECT obs_date, value FROM macro_series "
         "WHERE series_id = ? AND value IS NOT NULL "
-        "ORDER BY obs_date ASC, vintage_date ASC",
+        "ORDER BY obs_date ASC, vintage_date ASC, revision_seq ASC",
         (series_id,),
     ).fetchall()
     latest: dict[str, float] = {}
