@@ -43,6 +43,32 @@ uvicorn app:app --host 127.0.0.1 --port 8000
 It is a separate server on a separate port: it does not share the hub's
 engine, its store or its database, and it never writes to them.
 
+## It is also a view in the terminal
+
+The hub's left rail carries **XM Top 10 Scanner**, between the annual regime
+and the release calendar, and the scanner is held live inside that view.
+
+The terminal does not proxy the scanner's readings and does not touch its
+store. It does three things:
+
+1. **Finds it.** On start-up the hub looks for `XM_SCANNER_URL`, then for the
+   default port, and only then starts a scanner of its own on a free port. A
+   scanner that is already running is used as it is — one engine, one cache,
+   one price feed.
+2. **Checks it.** `GET /api/scanner` answers with the address and with
+   whether that address is still answering. A scanner that has stopped is
+   reported as stopped, so the view explains itself rather than showing a
+   broken frame.
+3. **Holds it.** The scanner reports its own height to the host and the frame
+   is sized to fit it, so the reader scrolls one column instead of two.
+
+If the scanner cannot start — no FastAPI, no uvicorn, no network — the
+terminal carries on without it and the view says how to start it by hand.
+Nothing about the scanner is allowed to take the terminal down.
+
+The published static snapshot has no scanner in it: it is a live application,
+so it runs on your own machine.
+
 ## The tests
 
 The scanner's tests live in the repository's own suite, in

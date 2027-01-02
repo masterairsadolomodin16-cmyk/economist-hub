@@ -94,7 +94,7 @@ The scene is fed by `static/state.json`, which the server rewrites when it
 starts and which the instrument polls.  The dock therefore reacts to the
 assessment without a page reload.
 
-### 1.5 The eight views
+### 1.5 The nine views
 
 | # | View | What it carries |
 |---:|---|---|
@@ -102,10 +102,11 @@ assessment without a page reload.
 | 2 | **Economic Condition** | The eight dimensions with their evidence, their citations and the framework each was judged against, plus the health-score and dimension charts. |
 | 3 | **USD Regime & Cross-Asset** | The four pillars, the scarcity effect, the attribution and the stored regime timeline. |
 | 4 | **Annual Regime 2018–2026** | The year-by-year panel: the growth decomposition, the output gap, the regime of each year, what the fundamentals explained against what the market did, and the fitted transmission to the dollar and to gold with its sub-period divergence. |
-| 5 | **Release Calendar** | The releases that have landed against expectations, and the ones that are due. |
-| 6 | **Historical Research** | The stored series and their history: a chart picker and the six horizons. |
-| 7 | **Data Health** | The state of the stored evidence: how fresh each source is, the system status, the stale, missing and revised series, every stored series in one table, and the continuity record - what the hub delivered, what it missed and where the refreshes stopped. |
-| 8 | **Reference Library** | The textbooks, the observe-compare-conclude discipline and the frameworks with their citations. |
+| 5 | **XM Top 10 Scanner** | The broker's ten lowest-spread instruments, held live inside the terminal: the Manila clock, the session, the ranked setups, the filter tabs and the full scanner table. |
+| 6 | **Release Calendar** | The releases that have landed against expectations, and the ones that are due. |
+| 7 | **Historical Research** | The stored series and their history: a chart picker and the six horizons. |
+| 8 | **Data Health** | The state of the stored evidence: how fresh each source is, the system status, the stale, missing and revised series, every stored series in one table, and the continuity record - what the hub delivered, what it missed and where the refreshes stopped. |
+| 9 | **Reference Library** | The textbooks, the observe-compare-conclude discipline and the frameworks with their citations. |
 
 The Decision Terminal is the **first** view, and the application opens on it.
 
@@ -148,7 +149,44 @@ the eight dimension scores at that point.  It is plain three.js - the same
 renderer the instrument uses, from the already-vendored
 `static/vendor/three.module.js`.
 
-### 1.8 The API
+Four rules keep the landscape honest and legible, and each one was a defect
+before it:
+
+* The path through a dimension's readings is a **centripetal** spline.  A
+  uniform Catmull-Rom spline overshoots a sharp corner, so the scene used to
+  draw readings the engine never produced - the spikes it showed were the
+  renderer, not the economy.
+* The **surface is sampled from the same curves** the tubes follow, so the
+  skin and the paths can never disagree about where a dimension stood, and the
+  landscape is smooth rather than a creased sheet of triangles.
+* Each tube **rides just above** the skin it belongs to, and the skin does not
+  write to the depth buffer.  A tube that sat in the surface fought it for
+  depth and broke into a dashed line.
+* The camera **sways around its reading angle** rather than turning through a
+  full circle.  A camera that rotates carries the axis labels with it, and
+  they sweep across the middle of the plot and over the data.
+
+### 1.8 The XM scanner view
+
+The scanner is a **separate application** with its own engine, its own cache
+and its own price feed.  The terminal never reads its store and never proxies
+its readings.  What it does is tell the view where the scanner is listening,
+and hold it.
+
+* On start-up the terminal looks for a scanner: `XM_SCANNER_URL` first, then
+  the default port, and only then starts one of its own on a free port.  A
+  scanner that is already running is used as it is - one engine, one cache,
+  one price feed.
+* `GET /api/scanner` answers with that address, and it **checks** it.  A
+  scanner that has stopped is reported as stopped, so the view explains itself
+  rather than showing a broken frame.
+* The scanner reports its own height to the host, and the frame is sized to
+  fit it.  The reader scrolls one column instead of two.
+* If the scanner cannot start - no FastAPI, no uvicorn, no network - the
+  terminal carries on without it and the view says how to start it by hand.
+  Nothing about the scanner is allowed to take the terminal down.
+
+### 1.9 The API
 
 Every payload is assembled by the same analytics modules that build the printed
 decision terminal, so the screen and the document cannot disagree.  The API
@@ -161,6 +199,7 @@ computes no reading of its own.
 | `GET /static/*` | The instrument scene and the vendored three.js. |
 | `GET /vendor/plotly.min.js` | The Plotly bundle, taken from the installed `plotly` package. |
 | `GET /api/health` | Is the service alive. |
+| `GET /api/scanner` | Where the XM scanner is listening, and whether it is up.  The terminal does not proxy the scanner's readings; it points the view at the scanner's own address. |
 | `GET /api/summary` | The decision strip: the health reading, the USD regime and its four pillars, the scarcity read, the narrative, the ranked risks, the improving and deteriorating dimensions, the data counts and the alert target. |
 | `GET /api/dimensions` | The eight dimensions with their evidence, their signals, their citations and the framework each was judged against. |
 | `GET /api/history?horizon=` | The recomputed history: the health score and the eight dimension scores over the selected window, with the label that says how the series was built. |
@@ -206,7 +245,7 @@ The same record rides along in the `GET /api/data-health` payload, under
 
 Full reference: [`continuity.md`](continuity.md).
 
-### 1.9 The charts are the terminal's own
+### 1.10 The charts are the terminal's own
 
 The charts in the browser are **not** a second implementation.  The server
 hands over the terminal's own Plotly figure - the one built by
@@ -215,7 +254,7 @@ server serves from the installed package.  The screen and the printed document
 therefore carry the same series by construction, and the chart bands, the
 horizons and the formatting rules of §3 and §4 apply on both.
 
-### 1.10 The Streamlit dashboard is kept as a maintenance surface
+### 1.11 The Streamlit dashboard is kept as a maintenance surface
 
 `app.py` is unchanged and is still a complete dashboard over the same engine.
 It is no longer the primary surface, and it is reached on purpose:

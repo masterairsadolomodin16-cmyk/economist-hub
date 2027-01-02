@@ -81,6 +81,18 @@ def collect(db: Database, settings) -> tuple[list[tuple[str, Any]], list[dict[st
     """
     collected: list[tuple[str, Any]] = [
         ("/api/health", {"ok": True, "service": "economist-hub"}),
+        (
+            "/api/scanner",
+            {
+                "available": False,
+                "url": "",
+                "detail": (
+                    "The XM scanner is not part of this published snapshot. It is a "
+                    "live application, so it runs on your own machine: open the "
+                    "terminal there and the scanner will be found."
+                ),
+            },
+        ),
         ("/api/summary", api.summary(db, settings)),
         ("/api/dimensions", api.dimensions(db, settings)),
         ("/api/charts", {"charts": api.chart_catalogue()}),

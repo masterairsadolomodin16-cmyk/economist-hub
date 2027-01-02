@@ -20,6 +20,7 @@ const VIEWS = [
   { id: "condition", label: "Economic Condition", note: "the eight dimensions" },
   { id: "regime", label: "USD Regime & Cross-Asset", note: "what is carrying the dollar" },
   { id: "annual", label: "Annual Regime 2018–2026", note: "the year by year reading" },
+  { id: "scanner", label: "XM Top 10 Scanner", note: "the broker's ten lowest-spread instruments" },
   { id: "calendar", label: "Release Calendar", note: "what has landed, what is due" },
   { id: "research", label: "Historical Research", note: "the series and their history" },
   { id: "health", label: "Data Health", note: "the state of the stored evidence" },
@@ -32,6 +33,7 @@ const state = {
   researchChart: "health_score_history",
   landscape: null,
   view: "decision",
+  scannerListener: null,
 };
 
 /* --------------------------------------------------------------------------
@@ -1170,6 +1172,57 @@ async function renderLibrary() {
 }
 
 /* --------------------------------------------------------------------------
+   The XM scanner
+   --------------------------------------------------------------------------
+   The scanner is its own application with its own engine.  The terminal does
+   not read its store and does not proxy its readings: the server says where
+   the scanner is listening, and this view holds it.  A scanner that is not
+   running leaves an explanation rather than an empty pane.
+   -------------------------------------------------------------------------- */
+async function renderScanner() {
+  loading("asking the scanner where it is…");
+  const payload = await getJSON("/api/scanner");
+  if (!payload || !payload.available) {
+    const detail = (payload && payload.detail) || "The XM scanner is not running.";
+    view.innerHTML = `
+      <div class="eh-panel">
+        ${panelHead("XM Top 10 low-spread scanner", "not running")}
+        <div class="eh-empty">${escapeHTML(detail)}</div>
+      </div>
+    `;
+    return;
+  }
+  view.innerHTML = `
+    <div class="eh-panel eh-scanner-panel">
+      ${panelHead("XM Top 10 low-spread scanner", "live · the broker's ten instruments")}
+      <iframe class="eh-scanner-frame" src="${escapeHTML(payload.url)}"
+              title="XM Top 10 Low-Spread Live Scanner"></iframe>
+      <p class="eh-note">
+        The scanner is a separate application with its own engine and its own
+        cache. It reads the public price feed, and the live XM bid and ask
+        when a MetaTrader 5 terminal is attached. A technical signal measures
+        the momentum that is there now - it is not a forecast, and it is not
+        advice.
+      </p>
+    </div>
+  `;
+
+  /* The scanner reports its own height, so the frame grows to fit it and the
+     reader scrolls one column rather than two.  The listener is replaced on
+     every visit, so switching views does not leave one behind. */
+  if (state.scannerListener) window.removeEventListener("message", state.scannerListener);
+  const frame = view.querySelector(".eh-scanner-frame");
+  state.scannerListener = (event) => {
+    const data = event.data;
+    if (!data || data.type !== "xm-scanner:height" || !frame) return;
+    const height = Number(data.height);
+    if (!Number.isFinite(height) || height <= 0) return;
+    frame.style.height = `${Math.min(Math.max(height + 8, 480), 6000)}px`;
+  };
+  window.addEventListener("message", state.scannerListener);
+}
+
+/* --------------------------------------------------------------------------
    The router
    -------------------------------------------------------------------------- */
 const RENDERERS = {
@@ -1177,6 +1230,7 @@ const RENDERERS = {
   condition: renderCondition,
   regime: renderRegime,
   annual: renderAnnual,
+  scanner: renderScanner,
   calendar: renderCalendar,
   research: renderResearch,
   health: renderHealth,

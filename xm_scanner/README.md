@@ -75,6 +75,24 @@ python -m venv .venv && .venv/Scripts/activate && pip install -r requirements.tx
 
 On macOS/Linux the activate line is `source .venv/bin/activate`.
 
+### Or open it from the Economist Hub
+
+The scanner is also a **view in the hub's terminal** — *XM Top 10 Scanner* in
+the left rail. Start the terminal on your own machine and the hub finds the
+scanner: it checks `XM_SCANNER_URL`, then port 8812, and starts one of its
+own only if there is none. The view holds it live, with one scroll column
+rather than two.
+
+So the two ways to see it are the same page:
+
+```bash
+# the scanner on its own
+cd xm_scanner && uvicorn app:app --host 127.0.0.1 --port 8812
+
+# the hub, with the scanner inside it
+python -m server.app --host 127.0.0.1 --port 8000
+```
+
 ---
 
 ## Deploy it free from GitHub

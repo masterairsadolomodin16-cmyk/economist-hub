@@ -32,7 +32,7 @@ terminal's own Plotly figures, served from the installed `plotly` package.
 The frame is a header with the live statistics and the build button, a left
 rail, a scrolling evidence column and the instrument dock on the right.
 
-### The eight views
+### The nine views
 
 | View | What it carries |
 |---|---|
@@ -40,6 +40,7 @@ rail, a scrolling evidence column and the instrument dock on the right.
 | **Economic Condition** | The eight dimensions with their evidence, their citations and the framework each was judged against. |
 | **USD Regime & Cross-Asset** | The four pillars, the scarcity effect, the attribution and the stored regime timeline. |
 | **Annual Regime 2018–2026** | The year-by-year panel: the growth decomposition, the output gap, the regime of each year, what the fundamentals explained against what the market did, and the fitted transmission to the dollar and to gold with its sub-period divergence. |
+| **XM Top 10 Scanner** | The broker's ten lowest-spread instruments, held live inside the terminal: the Manila clock, the session, the ranked setups, the filter tabs and the full scanner table. |
 | **Release Calendar** | The releases that have landed against expectations, and the ones that are due. |
 | **Historical Research** | The stored series and their history, over six horizons. |
 | **Data Health** | The state of the stored evidence: per-series status, staleness and revisions, and the continuity record - what the hub delivered, what it missed and where the refreshes stopped. |
@@ -543,6 +544,14 @@ It carries its own Tailwind stylesheet and its own fonts, so the page asks
 nothing of a third party at run time, and it deploys free on Render or
 Railway with the root directory set to `xm_scanner`.
 
+**It is also a view in the terminal.**  The left rail carries *XM Top 10
+Scanner* between the annual regime and the release calendar, and the scanner
+is held live inside it: the Manila clock, the session, the ranked setups, the
+filter tabs and the full table, with one scroll column rather than two.  The
+terminal does not proxy the readings and does not touch the scanner's store -
+it finds the scanner, checks that it is still answering, and points the view at
+it.  Open the terminal on your own machine and the scanner is found there.
+
 Full reference: [`xm_scanner/README.md`](xm_scanner/README.md) and
 [`docs/xm-scanner.md`](docs/xm-scanner.md).
 
@@ -633,7 +642,7 @@ Economist Hub/
 │   ├── css/terminal.css        # The frame and the shared vocabulary
 │   └── js/
 │       ├── api.js              # The API client and the toast
-│       ├── app.js              # The eight views and the routing
+│       ├── app.js              # The nine views and the routing
 │       ├── charts.js           # The terminal's Plotly figures, rendered in the browser
 │       └── scene3d.js          # ★ The dimension landscape (three.js)
 ├── analytics/
@@ -739,7 +748,7 @@ Economist Hub/
 │   ├── verify_acceptance.py    # ★ Run the 32 acceptance criteria against the live store
 │   ├── normalise_line_endings.py # ★ Normalise a file to CRLF, UTF-8 without BOM
 │   └── ...                      # and further maintenance and textbook-index scripts
-└── tests/                      # 596 pytest tests, fully offline
+└── tests/                      # 605 pytest tests, fully offline
 ```
 
 ---
@@ -963,7 +972,7 @@ Full reference: [`docs/economic-bot.md`](docs/economic-bot.md).
 python -m pytest tests -q
 ```
 
-**596 tests, no network access required.** They cover value parsing, the
+**605 tests, no network access required.** They cover value parsing, the
 polarity registry, the surprise engine and its advanced layer, both calendar
 connectors, cross-source de-duplication, revision detection, the USD regime
 scoring, the cross-asset module, the data-quality tiers, the migration runner,

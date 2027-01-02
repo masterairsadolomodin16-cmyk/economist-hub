@@ -338,6 +338,20 @@
 
   function hideBanner() { $("banner").classList.add("hidden"); }
 
+  // ---- the height ---------------------------------------------------------
+  /* When this page is held inside another application - the Economist Hub's
+     terminal - the host sizes its frame to this page's own height, so the
+     reader scrolls one column instead of two.  A page opened on its own
+     tells nobody. */
+  function reportHeight() {
+    if (window.parent === window) return;
+    const height = Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight
+    );
+    window.parent.postMessage({ type: "xm-scanner:height", height: height }, "*");
+  }
+
   // ---- the fetch ---------------------------------------------------------
   async function load() {
     const button = $("refresh-btn");
@@ -361,6 +375,7 @@
       showBanner(`The scan could not be read: ${error.message}. The page will try again in ${REFRESH_SECONDS} seconds.`, "bad");
     } finally {
       button.disabled = false;
+      reportHeight();
     }
   }
 
@@ -369,6 +384,7 @@
   tickClock();
   setInterval(tickClock, 1000);
   setInterval(tickCountdown, 1000);
+  window.addEventListener("resize", reportHeight);
   $("refresh-btn").addEventListener("click", load);
   load();
 })();

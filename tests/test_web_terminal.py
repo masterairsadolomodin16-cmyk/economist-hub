@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import json
 import sys
+import threading
 import urllib.error
 import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -249,6 +251,7 @@ def test_the_front_end_carries_the_views(live_server) -> None:
         "Economic Condition",
         "USD Regime",
         "Annual Regime",
+        "XM Top 10 Scanner",
         "Release Calendar",
         "Historical Research",
         "Data Health",
@@ -321,3 +324,147 @@ def test_the_document_is_built_from_the_engine(live_server, monkeypatch) -> None
     assert payload["verdict"]["health_score"] is not None
     assert payload["dimensions"]
     assert payload["scarcity"]["verdict"]
+
+
+# ---------------------------------------------------------------------------
+# The XM scanner
+# ---------------------------------------------------------------------------
+class _StubScannerHandler(BaseHTTPRequestHandler):
+    """Answers the one endpoint the terminal asks a scanner about."""
+
+    def do_GET(self) -> None:  # noqa: N802
+        if self.path == "/api/health":
+            body = b'{"ok": true, "service": "xm-top10-scanner"}'
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        self.send_error(404)
+
+    def log_message(self, fmt: str, *args: object) -> None:  # noqa: A003
+        pass
+
+
+class _StubScanner:
+    """A stand-in for the scanner, so the terminal can be tested against one."""
+
+    def __init__(self) -> None:
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), _StubScannerHandler)
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+
+    @property
+    def url(self) -> str:
+        return f"http://127.0.0.1:{self.server.server_address[1]}/"
+
+    def stop(self) -> None:
+        self.server.shutdown()
+        self.server.server_close()
+
+
+@pytest.fixture()
+def stub_scanner():
+    stub = _StubScanner()
+    yield stub
+    stub.stop()
+
+
+def _terminal_with_scanner(settings, scanner_url: str | None) -> str:
+    """A terminal that knows about a scanner, and the URL it answers on."""
+    server = TerminalServer(("127.0.0.1", 0), settings, scanner_url=scanner_url)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return f"http://127.0.0.1:{server.server_address[1]}"
+
+
+def test_the_terminal_says_when_the_scanner_is_not_running(live_server) -> None:
+    """Without a scanner the view explains itself rather than showing a hole."""
+    status, body, _ = _get(f"{live_server}/api/scanner")
+    assert status == 200
+    payload = json.loads(body)
+    assert payload["available"] is False
+    assert payload["url"] == ""
+    assert "scanner" in payload["detail"].lower()
+
+
+def test_a_running_scanner_is_pointed_at(settings, stub_scanner) -> None:
+    """A scanner that is up is reported with the address it answers on."""
+    base = _terminal_with_scanner(settings, stub_scanner.url)
+    _, body, _ = _get(f"{base}/api/scanner")
+    payload = json.loads(body)
+    assert payload["available"] is True
+    assert payload["url"] == stub_scanner.url
+
+
+def test_a_scanner_that_has_stopped_is_not_offered(settings, stub_scanner) -> None:
+    """A scanner that has died leaves an explanation, not a broken frame."""
+    base = _terminal_with_scanner(settings, stub_scanner.url)
+    stub_scanner.stop()
+    _, body, _ = _get(f"{base}/api/scanner")
+    payload = json.loads(body)
+    assert payload["available"] is False
+    assert payload["url"] == ""
+
+
+def test_the_front_end_holds_the_scanner(settings, stub_scanner) -> None:
+    """The view is a frame, and the frame is sized to what the scanner says."""
+    base = _terminal_with_scanner(settings, stub_scanner.url)
+    _, body, _ = _get(f"{base}/assets/js/app.js")
+    text = body.decode("utf-8")
+    assert 'id: "scanner"' in text
+    assert "renderScanner" in text
+    assert "eh-scanner-frame" in text
+    assert "xm-scanner:height" in text
+
+
+def test_the_scanner_reports_its_own_height() -> None:
+    """The scanner tells its host how tall it is, so there is one scroll column."""
+    template = (ROOT / "xm_scanner" / "templates" / "index.html").read_text(encoding="utf-8")
+    assert "reportHeight" in template
+    assert "xm-scanner:height" in template
+
+
+# ---------------------------------------------------------------------------
+# The dimension landscape
+# ---------------------------------------------------------------------------
+def test_the_landscape_does_not_invent_readings(live_server) -> None:
+    """The paths are centripetal.
+
+    A uniform Catmull-Rom spline overshoots a sharp corner, so the landscape
+    used to draw readings the engine never produced - and the spikes it drew
+    were the renderer, not the economy.
+    """
+    _, body, _ = _get(f"{live_server}/assets/js/scene3d.js")
+    text = body.decode("utf-8")
+    assert '"centripetal"' in text
+    assert '"catmullrom"' not in text
+
+
+def test_the_paths_are_not_cut_by_the_surface(live_server) -> None:
+    """A tube that sat in the surface fought it for the depth buffer and broke
+    into a dashed line.  It rides above the skin now, and the skin does not
+    write depth."""
+    _, body, _ = _get(f"{live_server}/assets/js/scene3d.js")
+    text = body.decode("utf-8")
+    assert "TUBE_LIFT" in text
+    assert "depthWrite: false" in text
+
+
+def test_the_skin_and_the_paths_are_the_same_curve(live_server) -> None:
+    """The surface is sampled from the curves the tubes follow, so the two can
+    never disagree about where a dimension stood."""
+    _, body, _ = _get(f"{live_server}/assets/js/scene3d.js")
+    text = body.decode("utf-8")
+    assert "curves[d].getPoint(u)" in text
+    assert "new THREE.TubeGeometry(curves[d]" in text
+
+
+def test_the_camera_does_not_carry_the_labels_with_it(live_server) -> None:
+    """A camera that turns through a full circle sweeps the axis labels across
+    the middle of the plot.  The scene sways around its reading angle."""
+    _, body, _ = _get(f"{live_server}/assets/js/scene3d.js")
+    text = body.decode("utf-8")
+    assert "DEFAULT_AZIMUTH" in text
+    assert "view.azimuth +=" not in text

@@ -19,9 +19,12 @@ import argparse
 import json
 import logging
 import mimetypes
+import os
 import socket
 import sys
 import threading
+import time
+import urllib.request
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -41,7 +44,6 @@ WEB_DIR = ROOT / "web"
 STATIC_DIR = ROOT / "static"
 
 LOGGER = logging.getLogger("server")
-
 #: The media types the front end is served with.
 MEDIA_TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -66,8 +68,16 @@ class TerminalServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
 
-    def __init__(self, address: tuple[str, int], settings: Settings) -> None:
+    def __init__(
+        self,
+        address: tuple[str, int],
+        settings: Settings,
+        scanner_url: str | None = None,
+    ) -> None:
         self.settings = settings
+        #: Where the XM scanner is listening, when it is running.  ``None``
+        #: means the scanner is not part of this terminal.
+        self.scanner_url = scanner_url
         super().__init__(address, TerminalHandler)
 
 
@@ -137,6 +147,8 @@ class TerminalHandler(BaseHTTPRequestHandler):
             return self._serve_plotly()
         if path == "/api/health":
             return self._json({"ok": True, "service": "economist-hub"})
+        if path == "/api/scanner":
+            return self._json(self._scanner_payload())
         if path == "/api/summary":
             return self._with_db(lambda db: api.summary(db, self.settings))
         if path == "/api/dimensions":
@@ -167,6 +179,31 @@ class TerminalHandler(BaseHTTPRequestHandler):
     # ------------------------------------------------------------------
     # The payloads
     # ------------------------------------------------------------------
+    def _scanner_payload(self) -> dict[str, Any]:
+        """Where the XM scanner is, and whether it is up.
+
+        The scanner is a separate application, so the terminal does not
+        proxy its readings - it tells the front end where to find them.  The
+        address is checked on every call, so a scanner that has stopped is
+        reported as stopped rather than left as a broken frame.
+        """
+        url = getattr(self.server, "scanner_url", None)
+        if url and scanner_alive(url, timeout=1.5):
+            return {
+                "available": True,
+                "url": url,
+                "detail": "The scanner is running on this machine.",
+            }
+        return {
+            "available": False,
+            "url": "",
+            "detail": (
+                "The XM scanner is not running. Start it with "
+                "`python -m uvicorn xm_scanner.app:app --port 8812` from the "
+                "repository root, or open the terminal through the desktop app."
+            ),
+        }
+
     def _with_db(self, builder: Callable[[Database], Any]) -> None:
         db = Database(self.settings.db_path)
         try:
@@ -240,6 +277,81 @@ def free_port() -> int:
         return int(sock.getsockname()[1])
 
 
+def scanner_alive(base: str, timeout: float = 2.0) -> bool:
+    """Is a scanner answering at this address?"""
+    try:
+        with urllib.request.urlopen(f"{base.rstrip('/')}/api/health", timeout=timeout) as response:
+            return response.status == 200
+    except Exception:  # noqa: BLE001 - a scanner that is not there is not an error
+        return False
+
+
+def start_scanner() -> str | None:
+    """Find or run the XM scanner and return its URL.
+
+    The scanner is its own FastAPI application with its own engine, and the
+    terminal is a standard-library HTTP server.  So the scanner is started as
+    a small uvicorn server on the loopback interface and the front end is
+    pointed at it; the terminal never proxies the readings and never writes
+    to the scanner's state.
+
+    A scanner that is already running is used as it is - one engine, one
+    cache, one price feed - so ``XM_SCANNER_URL`` or the default port is
+    checked before a second one is started.
+
+    Everything stays on this machine.  A scanner that will not start - no
+    FastAPI, no uvicorn, no network - leaves the view empty instead of
+    taking the terminal down with it, so every failure here is a warning
+    rather than an error.
+    """
+    configured = os.environ.get("XM_SCANNER_URL", "").strip()
+    if configured:
+        if scanner_alive(configured):
+            LOGGER.info("the XM scanner is serving %s", configured)
+            return configured.rstrip("/") + "/"
+        LOGGER.warning("the XM scanner at %s did not answer", configured)
+
+    default = f"http://127.0.0.1:{os.environ.get('XM_SCANNER_PORT', '8812')}"
+    if scanner_alive(default):
+        LOGGER.info("the XM scanner is already serving %s", default)
+        return default + "/"
+
+    try:
+        import uvicorn
+    except Exception as exc:  # noqa: BLE001
+        LOGGER.warning("the XM scanner is not available: %s", exc)
+        return None
+
+    try:
+        from xm_scanner.app import app as scanner_app
+    except Exception as exc:  # noqa: BLE001
+        LOGGER.warning("the XM scanner is not available: %s", exc)
+        return None
+
+    port = free_port()
+    config = uvicorn.Config(
+        scanner_app,
+        host="127.0.0.1",
+        port=port,
+        log_level="warning",
+        access_log=False,
+    )
+    server = uvicorn.Server(config)
+    thread = threading.Thread(target=server.run, name="xm-scanner", daemon=True)
+    thread.start()
+
+    base = f"http://127.0.0.1:{port}"
+    for _ in range(100):
+        if scanner_alive(base, timeout=1.0):
+            LOGGER.info("the XM scanner is serving %s", base)
+            return base + "/"
+        time.sleep(0.1)
+
+    LOGGER.warning("the XM scanner did not come up on %s", base)
+    server.should_exit = True
+    return None
+
+
 def publish_instrument_state(settings: Settings) -> None:
     """Publish the assessment for the 3D instrument to react to.
 
@@ -276,10 +388,15 @@ def publish_instrument_state(settings: Settings) -> None:
         LOGGER.warning("Could not publish the instrument state: %s", exc)
 
 
-def serve(port: int = 0, settings: Settings | None = None) -> tuple[ThreadingHTTPServer, str]:
+def serve(
+    port: int = 0,
+    settings: Settings | None = None,
+    with_scanner: bool = True,
+) -> tuple[ThreadingHTTPServer, str]:
     """Start the server and return it with the URL it listens on."""
     settings = settings or get_settings()
-    server = TerminalServer(("127.0.0.1", int(port)), settings)
+    scanner_url = start_scanner() if with_scanner else None
+    server = TerminalServer(("127.0.0.1", int(port)), settings, scanner_url=scanner_url)
     url = f"http://127.0.0.1:{server.server_address[1]}/"
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -294,7 +411,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(message)s")
     settings = get_settings()
-    server = TerminalServer((args.host, int(args.port)), settings)
+    scanner_url = start_scanner()
+    server = TerminalServer((args.host, int(args.port)), settings, scanner_url=scanner_url)
     url = f"http://{args.host}:{server.server_address[1]}/"
     publish_instrument_state(settings)
     LOGGER.info("the terminal is serving %s", url)

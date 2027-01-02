@@ -72,27 +72,47 @@ export function createLandscape(container, points) {
     return typeof value === "number" ? value : null;
   };
 
-  /* The surface: the economy's own shape. */
+  /* The curves: one per dimension.
+     Each curve is an interpolating spline through that dimension's own
+     monthly readings.  It is *centripetal*, so it cannot overshoot a sharp
+     corner and invent a reading the engine did not produce - the uniform
+     Catmull-Rom it replaces did exactly that, and the spikes it drew were
+     the renderer, not the economy.
+
+     The surface and the tubes are both built from these curves, so the skin
+     and the paths can never disagree about where a dimension stood. */
+  const curves = DIMENSIONS.map((dimension, d) => {
+    const path = points.map((point, t) => {
+      const score = scoreOf(point, dimension.key);
+      return new THREE.Vector3(timeAt(t), heightAt(score === null ? 50 : score), depthAt(d));
+    });
+    return new THREE.CatmullRomCurve3(path, false, "centripetal");
+  });
+
+  /* The surface: the economy's own shape.  It is sampled several times
+     between the monthly readings so the skin is a smooth landscape rather
+     than a creased sheet of triangles. */
+  const SUBSAMPLES = 4;
+  const columns = (count - 1) * SUBSAMPLES + 1;
   const positions = [];
   const colours = [];
   const indices = [];
-  const surfacePoints = [];
-  for (let t = 0; t < count; t += 1) {
+  for (let c = 0; c < columns; c += 1) {
+    const u = c / (columns - 1);
+    const x = timeAt(u * (count - 1));
     for (let d = 0; d < depth; d += 1) {
-      const score = scoreOf(points[t], DIMENSIONS[d].key);
-      const y = heightAt(score === null ? 50 : score);
-      positions.push(timeAt(t), y, depthAt(d));
-      surfacePoints.push({ t, d, score, x: timeAt(t), y, z: depthAt(d) });
+      const y = curves[d].getPoint(u).y;
+      positions.push(x, y, depthAt(d));
 
       const base = new THREE.Color(DIMENSIONS[d].colour);
-      const lift = score === null ? 0.35 : 0.45 + (score / 100) * 0.65;
+      const lift = 0.35 + (y / Y_SPAN) * 0.65;
       base.multiplyScalar(lift * 0.72);
       colours.push(base.r, base.g, base.b);
     }
   }
-  for (let t = 0; t < count - 1; t += 1) {
+  for (let c = 0; c < columns - 1; c += 1) {
     for (let d = 0; d < depth - 1; d += 1) {
-      const a = t * depth + d;
+      const a = c * depth + d;
       const b = a + depth;
       indices.push(a, b, a + 1, b, b + 1, a + 1);
     }
@@ -108,10 +128,13 @@ export function createLandscape(container, points) {
     new THREE.MeshLambertMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.52,
+      opacity: 0.42,
       side: THREE.DoubleSide,
+      // The skin must never punch a hole in a path that rides across it.
+      depthWrite: false,
     })
   );
+  surface.renderOrder = 1;
   group.add(surface);
 
   /* The pick target: what the pointer reads. */
@@ -121,17 +144,18 @@ export function createLandscape(container, points) {
   );
   group.add(pick);
 
-  /* The tubes: one per dimension, so a single dimension can be followed. */
+  /* The tubes: one per dimension, so a single dimension can be followed.
+     Each tube rides just above the skin it belongs to.  A tube that sat in
+     the surface itself fought it for the depth buffer and broke into a
+     dashed line; lifting it and making it opaque ends that. */
+  const TUBE_LIFT = 0.13;
   DIMENSIONS.forEach((dimension, d) => {
-    const path = points.map((point, t) => {
-      const score = scoreOf(point, dimension.key);
-      return new THREE.Vector3(timeAt(t), heightAt(score === null ? 50 : score), depthAt(d));
-    });
-    const curve = new THREE.CatmullRomCurve3(path, false, "catmullrom", 0.4);
     const tube = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, Math.min(160, Math.max(32, count * 2)), 0.085, 6, false),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(dimension.colour), transparent: true, opacity: 0.92 })
+      new THREE.TubeGeometry(curves[d], Math.min(240, Math.max(48, count * 4)), 0.105, 8, false),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(dimension.colour) })
     );
+    tube.position.y = TUBE_LIFT;
+    tube.renderOrder = 2;
     group.add(tube);
   });
 
@@ -198,9 +222,15 @@ export function createLandscape(container, points) {
 
   /* ---------------------------------------------------------------------
      The camera
-     --------------------------------------------------------------------- */
-  const view = { azimuth: -0.62, elevation: 0.46, radius: 34 };
+     ---------------------------------------------------------------------
+     The scene sways rather than turns.  A camera that rotates through a
+     full circle carries the axis labels with it - they sweep across the
+     middle of the plot and over the data - so the drift is kept to a
+     narrow band around the reading angle. */
+  const DEFAULT_AZIMUTH = -0.62;
+  const view = { azimuth: DEFAULT_AZIMUTH, elevation: 0.46, radius: 34 };
   const target = new THREE.Vector3(0, Y_SPAN * 0.32, 0);
+  let swayStart = performance.now();
 
   function place() {
     const cos = Math.cos(view.elevation);
@@ -253,16 +283,32 @@ export function createLandscape(container, points) {
 
     // Labels on the same axis can crowd each other where the perspective
     // compresses the axis.  They are separated by a minimum gap instead of
-    // being allowed to overlap.
+    // being allowed to overlap - and a group that would run off the bottom
+    // is lifted back into the frame, so the last label is never cut in half.
     const groups = { date: [], dimension: [], score: [] };
     labels.forEach((entry) => {
       if (!entry.hidden && groups[entry.group]) groups[entry.group].push(entry);
     });
     Object.values(groups).forEach((entries) => {
+      if (!entries.length) return;
       entries.sort((a, b) => a.y - b.y);
       for (let i = 1; i < entries.length; i += 1) {
         const gap = entries[i].y - entries[i - 1].y;
         if (gap < 16) entries[i].y = entries[i - 1].y + 16;
+      }
+      const last = entries[entries.length - 1];
+      if (last.y > height - 4) {
+        const shift = last.y - (height - 4);
+        entries.forEach((entry) => {
+          entry.y -= shift;
+        });
+      }
+      const first = entries[0];
+      if (first.y < 2) {
+        const shift = 2 - first.y;
+        entries.forEach((entry) => {
+          entry.y += shift;
+        });
       }
     });
 
@@ -370,7 +416,8 @@ export function createLandscape(container, points) {
   function draw() {
     frame = window.requestAnimationFrame(draw);
     if (drifting && !dragging) {
-      view.azimuth += 0.0016;
+      const elapsed = (performance.now() - swayStart) / 1000;
+      view.azimuth = DEFAULT_AZIMUTH + Math.sin(elapsed * 0.22) * 0.2;
       place();
     }
     renderer.render(scene, camera);
@@ -380,9 +427,10 @@ export function createLandscape(container, points) {
 
   return {
     focus() {
-      view.azimuth = -0.62;
+      view.azimuth = DEFAULT_AZIMUTH;
       view.elevation = 0.46;
       view.radius = 34;
+      swayStart = performance.now();
       drifting = true;
       place();
     },
