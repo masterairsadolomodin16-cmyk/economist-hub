@@ -70,7 +70,12 @@ def _env_list(name: str, default: list[str] | None = None) -> list[str]:
 
 
 def _env_kv_int(name: str, default: dict[str, int]) -> dict[str, int]:
-    """Parse a ``key=value,key=value`` environment variable into an int map."""
+    """Parse a ``key=value,key=value`` environment variable into an int map.
+
+    The parsed keys are **merged** over the defaults, not substituted for
+    them: a setting that names one frequency must not silently drop the
+    threshold of every other frequency and turn the staleness engine off.
+    """
     raw = _env(name)
     if raw is None:
         return dict(default)
@@ -84,7 +89,9 @@ def _env_kv_int(name: str, default: dict[str, int]) -> dict[str, int]:
             parsed[key] = int(float(value.strip()))
         except (TypeError, ValueError):
             continue
-    return parsed or dict(default)
+    merged = dict(default)
+    merged.update(parsed)
+    return merged
 
 
 def _resolve_path(value: str | None, default: Path) -> Path:
@@ -166,11 +173,43 @@ ECONOMIC_SERIES: list[str] = [
 #:
 #: A series whose newest observation is older than its threshold is reported as
 #: ``DELAYED``; beyond twice the threshold it is ``STALE``.
+#:
+#: The thresholds follow the publication schedule of the frequency, not a
+#: round number:
+#:
+#: * ``daily`` - five days covers a weekend plus a holiday or two;
+#: * ``weekly`` - ten days covers one missed week;
+#: * ``monthly`` - a month is 28 to 31 days, so a healthy series is up to
+#:   three prints behind before it counts as delayed;
+#: * ``quarterly`` - two quarters are 183 days, and a quarterly series that
+#:   publishes with a lag sits at roughly 185 days, so the threshold has to
+#:   clear that before the engine calls it delayed;
+#: * ``annual`` - an annual print can be a year and a half old before the
+#:   next one is due.
+#:
+#: A frequency without a threshold is reported as *no threshold configured*
+#: rather than being judged - the engine never guesses.
 DEFAULT_DATA_STALENESS_DAYS: dict[str, int] = {
     "daily": 5,
     "weekly": 10,
-    "monthly": 75,
-    "quarterly": 130,
+    "monthly": 100,
+    "quarterly": 235,
+    "annual": 400,
+}
+
+#: Series whose publication cadence differs from the label FRED carries.
+#:
+#: FRED dates the observations of the H.10 exchange rates and of the prime
+#: loan rate daily but *publishes* them weekly.  Judged against a daily
+#: threshold, a series that is exactly on schedule reads as delayed - the
+#: engine cries wolf.  The override states the real release cadence.
+#:
+#: ``RBUSBIS`` is left alone: FRED labels it monthly and the release it
+#: belongs to is weekly, but the series as published is on a monthly cadence
+#: and stays inside the monthly threshold.
+PUBLICATION_CADENCE_OVERRIDES: dict[str, str] = {
+    "DTWEXBGS": "weekly",  # Nominal Broad Dollar Index - H.10, released weekly
+    "DPRIME": "weekly",  # Bank Prime Loan Rate - released weekly
 }
 
 #: FRED series the hub must never track.
