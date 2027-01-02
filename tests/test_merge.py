@@ -37,7 +37,8 @@ def test_forex_and_investing_events_are_deduplicated(settings):
         event for event in merged if canonical_name(event.event_name) == "nonfarm payrolls"
     ]
     assert len(payrolls) == 1
-    assert set(payrolls[0].sources) == {"forexfactory", "investing"}
+    # Both providers served their bundled fixture, so both say so.
+    assert set(payrolls[0].sources) == {"forexfactory-fixture", "investing-fixture"}
     assert payrolls[0].actual == pytest.approx(161.0)
     assert payrolls[0].surprise == pytest.approx(11.0)
 
