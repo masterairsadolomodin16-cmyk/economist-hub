@@ -460,7 +460,7 @@ never imputed, proxied or back-filled to make a chart look complete.
   chart says how it was built, and the history never claims to be the stored
   assessments.
 * `tests/test_web_terminal.py` — the guard on the web terminal: every route
-  answers, the front end and the analyst scene are served, a path that climbs
+  answers, the front end and the instrument scene are served, a path that climbs
   out of the asset roots is refused, and the printable document is downloaded
   as a PDF.
 

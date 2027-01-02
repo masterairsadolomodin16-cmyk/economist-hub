@@ -1,7 +1,7 @@
 # The Economist Hub interface
 
 This document describes how the terminal is put together: the web application
-itself, the eight views it carries, the analyst dock, the chart layout bands and
+itself, the eight views it carries, the instrument dock, the chart layout bands and
 the shared formatting vocabulary.  It is a reference for anyone changing the
 interface.
 
@@ -16,19 +16,20 @@ through a small JSON API (`server/api.py`), and its front end lives under
 dashboard is kept, but it is no longer the primary surface - see §1.10.
 
 The frame is a four-part grid: a header across the top, a left rail, a
-scrolling evidence column and the analyst dock on the right.
+scrolling evidence column and the instrument dock on the right.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
 │  header: brand · title · observations · series · alerts · last sync ·     │
 │          [ Build the printable terminal ]                                │
 ├────────────┬──────────────────────────────────────────┬──────────────────┤
-│  left rail │  the evidence column (scrolls)            │  the analyst     │
+│  left rail │  the evidence column (scrolls)            │  the instrument  │
 │            │                                           │  dock            │
 │  Decision  │  the decision strip                       │                  │
-│  Economic  │  the dimension landscape                  │  the 3D analyst │
-│  USD       │  the narrative, the risks, the charts     │  in its own      │
-│  Calendar  │                                           │  stage           │
+│  Economic  │  the dimension landscape                  │  the 3D         │
+│  USD       │  the narrative, the risks, the charts     │  instrument     │
+│  Calendar  │                                           │  in its own     │
+│  Research  │                                           │  stage           │
 │  Research  │                                           │                  │
 │  Health    │                                           │                  │
 │  Library   │                                           │                  │
@@ -79,17 +80,18 @@ A panel never invents a value.  A missing number renders as an em dash, never
 as a zero, and a view that fails to load says so in place of its content
 rather than showing an empty panel.
 
-### 1.4 The analyst dock
+### 1.4 The instrument dock
 
-The right-hand column is the analyst dock: the same rigged three.js character
-the terminal has always had, embedded from `/static/character.html` in an
-iframe, with a caption that reports the live condition and score.  The scene
-keeps its own motion state, its own play/pause control, its motion-intensity
-switch and its compact mode, all of them inside the stage - so the dock can
-never overlap a chart or a table.  See §2.
+The right-hand column is the instrument dock: a three.js **instrument** embedded
+from `/static/instrument.html` in an iframe, with a caption that reports the
+live condition and score.  The instrument is the terminal's own reading drawn
+as an object - a glass orb with an emissive core, a dial, a travelling bead and
+a wave - and it keeps its own motion state, its own play/pause control, its
+motion-intensity switch and its compact mode, all of them inside the stage - so
+the dock can never overlap a chart or a table.  See §2.
 
 The scene is fed by `static/state.json`, which the server rewrites when it
-starts and which the character polls.  The dock therefore reacts to the
+starts and which the instrument polls.  The dock therefore reacts to the
 assessment without a page reload.
 
 ### 1.5 The eight views
@@ -143,7 +145,7 @@ along its **width**, and the height is the score.
 The scene orbits with the pointer: **drag to orbit**, **scroll to zoom**, and
 moving the pointer over the surface reads out the date, the health score and
 the eight dimension scores at that point.  It is plain three.js - the same
-renderer the analyst uses, from the already-vendored
+renderer the instrument uses, from the already-vendored
 `static/vendor/three.module.js`.
 
 ### 1.8 The API
@@ -156,7 +158,7 @@ computes no reading of its own.
 |---|---|
 | `GET /` | The shell: the front-end page. |
 | `GET /assets/*` | The front end's own files - the stylesheet and the ES modules. |
-| `GET /static/*` | The analyst scene and the vendored three.js. |
+| `GET /static/*` | The instrument scene and the vendored three.js. |
 | `GET /vendor/plotly.min.js` | The Plotly bundle, taken from the installed `plotly` package. |
 | `GET /api/health` | Is the service alive. |
 | `GET /api/summary` | The decision strip: the health reading, the USD regime and its four pillars, the scarcity read, the narrative, the ranked risks, the improving and deteriorating dimensions, the data counts and the alert target. |
@@ -229,43 +231,40 @@ desktop shortcut opens.
 
 ---
 
-## 2. The analyst dock
+## 2. The instrument dock
 
-The terminal's right-hand column carries a real 3D character - an analyst who
-stands beside the numbers rather than a static picture of one.
+The terminal's right-hand column carries a real 3D **instrument** - the
+terminal's own reading drawn as an object rather than as a picture of one.
 
 ### How it is built
 
 | Piece | File | Purpose |
 |---|---|---|
-| Scene | `static/character.js` | A procedurally built, hand-rigged three.js character |
-| Styling | `static/character.css` | The studio backdrop, the status readout, the control bar |
-| Markup | `static/character.html` | The stage, the status row and the motion controls |
+| Scene | `static/instrument.js` | The three.js instrument: the orb, the core, the dial, the ring and the wave |
+| Styling | `static/instrument.css` | The stage, the status readout, the control bar |
+| Markup | `static/instrument.html` | The stage, the status row and the motion controls |
 | Runtime | `static/vendor/three.module.js`, `static/vendor/gsap.min.js` | Vendored so the app runs fully offline |
-| State | `static/state.json` | The assessment the character reacts to (rewritten on every pass) |
+| State | `static/state.json` | The assessment the instrument reacts to (rewritten on every pass) |
 
-The character is **built, not cut out of the reference artwork**.  Every
-element is a primitive in a fixed palette, so the identity is preserved by
-construction in every state:
+The instrument is built from four readings and nothing else:
 
-* a swept black anime quiff, dark aviator sunglasses, a compact moustache and a smile;
-* a white polo with a navy collar, sleeve trim and laurel crest;
-* dark navy cuffed trousers and white sneakers;
-* a wristwatch and a bracelet;
-* a takeaway coffee cup with a dark lid, held in the viewer-left hand;
-* an open camp chair standing on the ground beside him;
-* a striped shoulder bag worn across the body.
+* a **core** inside a dark glass orb - the condition of the economy, green when
+  it is strong, amber when it is merely stable, red when it is weak;
+* a **dial** of sixty ticks below the orb - the health score as a position, with
+  the marker on the tick that carries it;
+* a **ring** around the orb with a bead travelling it - the bead's speed is the
+  momentum of the reading, so an improving economy moves visibly faster than a
+  deteriorating one;
+* a **wave** that leaves the orb whenever the assessment changes.
 
-The figure is built to **human proportions** - about 1.80 units tall, roughly
-eight heads, with the feet on the floor, the hip joints at 0.90, the
-shoulders at 1.44 and the chin at 1.58.  A stylised silhouette reads as an
-animal rather than as an analyst, so the anatomy is deliberate: the torso
-widens upwards into a V, the shoulders are capped by a hemisphere rather than
-a flat disc, the jaw tapers without a separate chin piece, and every face
-feature sits flush with the surface of the face.
+Nothing in the instrument hides a number or invents one: every moving part is a
+number already on the screen.  The instrument is quiet when the reading is
+quiet, and it answers a change with a movement rather than a caption.
 
-The same colours appear in every state, so the character never changes
-identity when the assessment changes.
+The palette is the terminal's own - the ink of the page (`#070b14`), the
+cage (`#2b3d57`), the ring (`#334155`), the accent (`#38bdf8`) and the four
+condition colours (`#4ade80`, `#fbbf24`, `#f87171`).  There are no new assets
+and no external dependency: three.js and GSAP are the ones already vendored.
 
 ### How it moves
 
@@ -273,35 +272,24 @@ GSAP owns every transition.  Nothing is animated by hand in the render loop.
 
 | Timeline | What it does |
 |---|---|
-| `gaitTimeline` | The walk cycle: it advances the gait phase that drives the legs, the arm swing and the bag. |
-| `idleTimeline` | Breathing: the chest scales gently and the hips rise and fall. |
-| `swayTimeline` | The weight shift that stops the stance from freezing. |
-| `director` | The gesture sequence: a stride burst, then a sip, a point at the charts, a presentation of the camp chair, an adjustment of the bag and a toast. |
-| `entrance()` | The walk-in: the character crosses the stage from the right and settles into the idle cycle. |
-
-The character is **never seated and never frozen**.  The base gait is 0.30, so
-the feet keep stepping even while it stands; the director lifts the gait to
-0.92 for a stride burst every few seconds.
-
-> GSAP's `call()` signature is `call(callback, params, position)`.  The position
-> has to be the third argument; passing it as the second makes GSAP treat the
-> number as a params list, which throws on every tick and fires the gestures at
-> the wrong time.
+| The mood tween | The core's colour and the halo's intensity move to the new condition. |
+| The wave | A wireframe shell expands outward from the orb on every assessment change. |
+| The bead | The ring carries it round; its angular speed follows the direction of travel. |
+| The dial | The marker eases to the tick that carries the health score. |
 
 ### The controls
 
 The control bar lives inside the 3D container, so it can never overlap a chart
 or a table:
 
-* **Pause / Play** - pauses and resumes every timeline.  The label always
+* **Pause / Play** - pauses and resumes the whole scene.  The label always
   matches the state.
-* **Motion intensity** - `Calm`, `Normal`, `Energetic`.  The intensity changes
-  the cycle duration, the breathing period and the amplitude of the sway.
-* **Pose** - steps through the gesture list by hand.
-* **Compact / Expand** - gives the portrait less height, turning it into a
-  short waist-up portrait.  The dock column has a fixed width, so compacting
-  it means shortening it, not squeezing it into a strip; the camera
-  re-frames itself so the character stays fully visible in the shorter frame.
+* **Motion intensity** - `Calm`, `Normal`, `Energetic`.  The intensity scales
+  the drift of the motes, the speed of the bead and the amplitude of the wave.
+* **Compact / Expand** - gives the instrument less height, turning the dock into
+  a short stage.  The dock column has a fixed width, so compacting it means
+  shortening it, not squeezing it into a strip; the camera re-frames itself so
+  the instrument stays fully visible in the shorter frame.
 
 ### Reacting to the assessment
 
@@ -320,30 +308,32 @@ on every rerun, and the web terminal's server writes it when it starts.
 }
 ```
 
-The page polls that file every two seconds.  A change of condition, direction
-or score changes the character's mood and triggers a reaction - a toast for a
-strong reading, a quiet sip for a weak one, a point at the charts otherwise.
+The scene polls that file every twenty seconds.  A change of condition,
+direction or score changes the mood, moves the bead and sends out a wave.
 
 Because the state travels through a file rather than through the browser
-session, the character reacts **without a page rerun** and the animation is
+session, the instrument reacts **without a page rerun** and the animation is
 never interrupted by a refresh.
+
+The scene also exposes `window.economistHub` (`anim`, `playing`, `intensity`,
+`docked`, `mood`, `score`, `setCamera`) so that the page can read and steer it.
 
 ### Serving the scene
 
 In the web terminal the scene is served by the hub's own server, which maps
 `/static/*` onto the `static/` folder, and the dock embeds it with an iframe
-pointing at `/static/character.html`.  The scene therefore keeps its own
+pointing at `./static/instrument.html`.  The scene therefore keeps its own
 motion state and the dock column can be given a fixed width.
 
 In the Streamlit dashboard the same scene is served by Streamlit's own static
 file serving (`server.enableStaticServing = true` in `.streamlit/config.toml`,
 which serves `static/` at `/app/static`) and the terminal embeds it with
-`st.iframe("/app/static/character.html?v=<stamp>")`.
+`st.iframe("/app/static/instrument.html?v=<stamp>")`.
 
-The stamp is a hash of `character.html`, `character.css` and `character.js`
-(`app.character_asset_version()`), and the page forwards it to the stylesheet
+The stamp is a hash of `instrument.html`, `instrument.css` and `instrument.js`
+(`app.instrument_asset_version()`), and the page forwards it to the stylesheet
 and the module.  Without it the browser can serve a cached copy of an earlier
-build and the terminal would show an out-of-date character.
+build and the terminal would show an out-of-date instrument.
 
 `static/state.json` is runtime state and is git-ignored.
 
@@ -527,7 +517,7 @@ on one screen, and it is the place the decision leaves the building.
 | Element | Rule |
 |---|---|
 | Verdict cells | The health score, the overall condition, the economic direction, the cycle position, the recession risk, the USD regime, the USD fundamental bias and the USD scarcity, each with its secondary line. Missing values render as an em dash, never as a zero. |
-| The analyst dock | The 3D analyst stands beside the decision, in the same column and the same width as on the economic condition view. The first screen is never without him. |
+| The instrument dock | The 3D instrument stands beside the decision, in the same column and the same width as on the economic condition view. The first screen is never without it. |
 | The USD scarcity cell | Shows the verdict (*Scarcity-led*, *Fundamentals-led*, *Two-way*) and the two legs it compares. It never shows a verdict the scarcity read did not make. |
 | The build button | `Build the printable terminal` renders the PDF on demand. It is a **primary** button, because the document is the point of the view. It appears in the header and again in the panel that explains what the document contains. |
 | The download | In the web terminal the document is built on demand by `/api/decision/pdf` and handed to the browser as a download named `decision_terminal.pdf`. The Streamlit dashboard offers the same document by two paths - save it to the Downloads folder and open it, or download it in the browser. |

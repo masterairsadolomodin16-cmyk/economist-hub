@@ -240,10 +240,10 @@ def free_port() -> int:
         return int(sock.getsockname()[1])
 
 
-def publish_character_state(settings: Settings) -> None:
-    """Publish the assessment for the 3D analyst to react to.
+def publish_instrument_state(settings: Settings) -> None:
+    """Publish the assessment for the 3D instrument to react to.
 
-    The analyst polls ``static/state.json``, so a change in the economic
+    The instrument polls ``static/state.json``, so a change in the economic
     condition is answered with a movement rather than with a page reload.  A
     failure here must never take the terminal down.
     """
@@ -273,7 +273,7 @@ def publish_character_state(settings: Settings) -> None:
         temporary.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         temporary.replace(target)
     except Exception as exc:  # noqa: BLE001
-        LOGGER.warning("Could not publish the analyst state: %s", exc)
+        LOGGER.warning("Could not publish the instrument state: %s", exc)
 
 
 def serve(port: int = 0, settings: Settings | None = None) -> tuple[ThreadingHTTPServer, str]:
@@ -283,7 +283,7 @@ def serve(port: int = 0, settings: Settings | None = None) -> tuple[ThreadingHTT
     url = f"http://127.0.0.1:{server.server_address[1]}/"
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    publish_character_state(settings)
+    publish_instrument_state(settings)
     return server, url
 
 
@@ -296,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
     settings = get_settings()
     server = TerminalServer((args.host, int(args.port)), settings)
     url = f"http://{args.host}:{server.server_address[1]}/"
-    publish_character_state(settings)
+    publish_instrument_state(settings)
     LOGGER.info("the terminal is serving %s", url)
     try:
         server.serve_forever()

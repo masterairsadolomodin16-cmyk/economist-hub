@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Economist Hub · US Economic &amp; USD Intelligence Terminal</title>
-  <link rel="icon" href="/static/icon.png">
-  <link rel="stylesheet" href="/assets/css/terminal.css">
-  <script src="/vendor/plotly.min.js"></script>
+  <link rel="icon" href="./static/icon.png">
+  <link rel="stylesheet" href="./assets/css/terminal.css">
+  <script src="./vendor/plotly.min.js"></script>
 </head>
 <body>
   <div class="eh-app">
     <header class="eh-header">
       <div class="eh-brand">
-        <img src="/static/icon.png" alt="">
+        <img src="./static/icon.png" alt="">
         <div class="eh-brand-text">
           <span class="eh-brand-name">Economist Hub</span>
           <span class="eh-brand-sub">Intelligence Terminal</span>
@@ -45,6 +45,8 @@
       <button class="eh-btn is-primary" id="buildPdf" type="button">Build the printable terminal</button>
     </header>
 
+    <div class="eh-snapshot" id="snapshotBar" role="status" aria-live="polite" hidden></div>
+
     <nav class="eh-rail" id="rail" aria-label="Views"></nav>
 
     <main class="eh-main" id="view" tabindex="-1">
@@ -53,12 +55,12 @@
 
     <aside class="eh-dock">
       <div class="eh-dock-cap">
-        <span>Analyst dock</span>
+        <span>Instrument dock</span>
         <span class="eh-dock-state" id="dockState">connecting…</span>
       </div>
-      <iframe id="analyst" title="The 3D analyst" src="/static/character.html"></iframe>
+      <iframe id="instrument" title="The 3D instrument" src="./static/instrument.html"></iframe>
       <p class="eh-dock-note">
-        The analyst reads the live assessment. Play/pause, motion intensity and the
+        The instrument reads the live assessment. Play/pause, motion intensity and the
         compact dock live inside the stage.
       </p>
     </aside>
@@ -66,6 +68,6 @@
 
   <div class="eh-toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/app.js"></script>
+  <script type="module" src="./assets/js/app.js"></script>
 </body>
 </html>

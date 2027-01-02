@@ -8,10 +8,10 @@
  *
  * The application is deliberately dependency-light: the charts are the
  * terminal's own Plotly figures rendered by the browser, and the 3D landscape
- * is plain three.js - the same renderer the analyst uses.
+ * is plain three.js - the same renderer the instrument uses.
  */
 
-import { getJSON, getBlob, invalidate, toast } from "./api.js";
+import { getJSON, getBlob, invalidate, toast, assetURL, snapshot, onSnapshot } from "./api.js";
 import { renderChart, escapeHTML, num, signed, scoreColour, biasColour, PALETTE, DIMENSIONS } from "./charts.js";
 import { createLandscape } from "./scene3d.js";
 
@@ -170,12 +170,34 @@ function updateFreshness(fresh) {
       .join("\n");
   }
   if (live) {
-    live.textContent = lastCheckOk === null ? "starting" : lastCheckOk ? "live" : "offline";
-    live.classList.toggle("is-live", lastCheckOk === true);
-    live.title = lastCheckAt
-      ? `checked every ${Math.round(REFRESH_MS / 1000)}s · last check ${lastCheckAt.toLocaleTimeString()}`
-      : `checked every ${Math.round(REFRESH_MS / 1000)}s`;
+    live.textContent = lastCheckOk === null ? "starting" : snapshot.active ? "snapshot" : lastCheckOk ? "live" : "offline";
+    live.classList.toggle("is-live", lastCheckOk === true && !snapshot.active);
+    live.title = snapshot.active
+      ? `the live terminal was not reachable - these readings are the ones the snapshot holds`
+      : lastCheckAt
+        ? `checked every ${Math.round(REFRESH_MS / 1000)}s · last check ${lastCheckAt.toLocaleTimeString()}`
+        : `checked every ${Math.round(REFRESH_MS / 1000)}s`;
   }
+}
+
+/**
+ * Say that the page is reading a snapshot.
+ *
+ * A snapshot that looks like a live terminal is a lie the reader cannot see,
+ * so the page says what it is and when it was taken - the moment the first
+ * payload has to come from the baked copy.
+ */
+function showSnapshot(info) {
+  const bar = document.getElementById("snapshotBar");
+  if (!bar) return;
+  const when = info.exportedAt ? new Date(info.exportedAt).toLocaleString() : "an unrecorded hour";
+  bar.innerHTML =
+    `<span class="eh-snapshot-tag">Snapshot</span>` +
+    `<span>This is the terminal as it stood on ${escapeHTML(when)}. ` +
+    `The live terminal was not reachable, so every reading here is the one it held then.</span>`;
+  bar.hidden = false;
+  const frame = document.querySelector(".eh-app");
+  if (frame) frame.classList.add("is-snapshot");
 }
 
 /**
@@ -1182,6 +1204,10 @@ async function boot() {
   const headerButton = document.getElementById("buildPdf");
   headerButton.addEventListener("click", (event) => buildTerminal(event.currentTarget));
 
+  /* Told the moment the page discovers that the live terminal is not there
+     and it is reading the baked snapshot instead. */
+  onSnapshot(showSnapshot);
+
   const hash = (window.location.hash || "").replace("#/", "");
   if (VIEWS.some((item) => item.id === hash)) state.view = hash;
 
@@ -1209,12 +1235,12 @@ async function boot() {
 
   await render();
 
-  /* The analyst answers the assessment; it polls the same state file.  The
+  /* The instrument answers the assessment; it polls the same state file.  The
      first poll runs at once, so the dock header never sits on "connecting…"
      while the first render is still on screen. */
   const dockState = document.getElementById("dockState");
   const pollDockState = () => {
-    fetch("/static/state.json", { cache: "no-store" })
+    fetch(assetURL("static/state.json"), { cache: "no-store" })
       .then((response) => (response.ok ? response.json() : null))
       .then((state) => {
         if (state && dockState) dockState.textContent = `${state.condition || ""} · ${Math.round(Number(state.score || 0))}`;

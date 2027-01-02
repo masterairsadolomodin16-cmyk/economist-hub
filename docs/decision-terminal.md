@@ -339,7 +339,7 @@ byte-for-byte unchanged by the attribution.
   rather than timestamps, the chart says how it was built, and the history never
   claims to be the stored assessments.
 * `tests/test_web_terminal.py` - 17 tests: the web terminal answers on every
-  route, the front end and its assets are served, the analyst scene is served,
+  route, the front end and its assets are served, the instrument scene is served,
   a path that climbs out of the asset roots is refused, and the printable
   document is downloaded as a PDF.
 * `scripts/probe_pdf_pipeline.py` - proves the print pipeline: A4 geometry,

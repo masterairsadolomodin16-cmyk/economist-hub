@@ -1,0 +1,19 @@
+[server]
+headless = true
+# The desktop shell starts its own server; no browser is opened by Streamlit.
+enableCORS = true
+# Serves the ./static folder at /app/static, which is how the instrument dock
+# (the animated 3D instrument) and the application icon are delivered.
+enableStaticServing = true
+
+[browser]
+# Suppresses the first-run "Welcome to Streamlit" email prompt.
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#38bdf8"
+backgroundColor = "#0b1120"
+secondaryBackgroundColor = "#0f172a"
+textColor = "#e2e8f0"
+font = "sans serif"

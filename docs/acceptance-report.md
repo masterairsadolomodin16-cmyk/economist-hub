@@ -22,7 +22,7 @@ and a saved transcript would go stale.
 
 | | |
 |---|---|
-| Automated test suite | 524 tests, exit 0 |
+| Automated test suite | 539 tests, exit 0 |
 | Live macro observations | 133 360 across 48 series |
 | Revised observations | 19, each kept as an earlier vintage beside the new one |
 | Daily market closes | 6 035 (DXY 3 018 · gold 3 017), 2015-01-02 → 2026-12-31 |
@@ -49,7 +49,7 @@ that phase rather than rewritten. What is true now:
 
 | | Phase 2 (this report) | Now |
 |---|---|---|
-| Automated test suite | 206 tests | 524 tests, exit 0 |
+| Automated test suite | 206 tests | 539 tests, exit 0 |
 | Acceptance criteria | 28 | 32 (`scripts/verify_acceptance.py`) — all pass |
 | Live macro observations | 131 794 across 43 series | 133 360 across 48 series |
 | Revised observations | 11 | 19, each kept as an earlier vintage |
@@ -92,7 +92,7 @@ python scripts/verify_acceptance.py   # the 32 criteria, with the evidence
 |---|---|
 | **Test performed** | Full pytest suite over `tests/` against the live repository |
 | **Expected** | Exit code 0, no failures |
-| **Actual** | `pytest exit=0`, 524 tests passed |
+| **Actual** | `pytest exit=0`, 539 tests passed |
 | **Status** | ✅ PASS |
 | **Evidence** | `scripts/verify_acceptance.py`; test inventory below |
 | **Outstanding issue** | None |
@@ -504,7 +504,7 @@ Two defects were found and fixed during this verification:
 ## Reproducing this report
 
 ```bash
-python -m pytest tests -q          # 524 tests
+python -m pytest tests -q          # 539 tests
 python scripts/verify_acceptance.py # the 32 criteria, with the evidence
 ```
 

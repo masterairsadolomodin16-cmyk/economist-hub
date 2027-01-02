@@ -264,10 +264,17 @@ def test_the_front_end_assets_are_served(live_server) -> None:
         assert body
 
 
-def test_the_analyst_scene_is_served(live_server) -> None:
-    status, body, _ = _get(f"{live_server}/static/character.html")
+def test_the_instrument_scene_is_served(live_server) -> None:
+    status, body, _ = _get(f"{live_server}/static/instrument.html")
     assert status == 200
     assert b"scene" in body
+
+
+def test_the_retired_analyst_scene_is_gone(live_server) -> None:
+    """The character was replaced by the instrument; it must not be served."""
+    with pytest.raises(urllib.error.HTTPError) as failure:
+        _get(f"{live_server}/static/character.html")
+    assert failure.value.code == 404
 
 
 def test_an_unknown_route_is_refused(live_server) -> None:

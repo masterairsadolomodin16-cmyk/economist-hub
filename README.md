@@ -30,7 +30,7 @@ under `web/` is plain ES modules, and the charts in the browser are the
 terminal's own Plotly figures, served from the installed `plotly` package.
 
 The frame is a header with the live statistics and the build button, a left
-rail, a scrolling evidence column and the analyst dock on the right.
+rail, a scrolling evidence column and the instrument dock on the right.
 
 ### The eight views
 
@@ -131,8 +131,8 @@ Full description: [`docs/decision-terminal.md`](docs/decision-terminal.md).
 ┌──────────────────────────────────────────────────────────────────────┐
 │  UNITED STATES · MACROECONOMIC INTELLIGENCE TERMINAL                │
 │  ┌────────────────────┐  ┌─────────────────────┐  ┌──────────────┐  │
-│  │ ECONOMIC HEALTH    │  │ Overall condition    │  │  ANALYST     │  │
-│  │      67 /100       │  │ Economic direction  │  │  DOCK        │  │
+│  │ ECONOMIC HEALTH    │  │ Overall condition    │  │ INSTRUMENT   │  │
+│  │      67 /100       │  │ Economic direction  │  │    DOCK      │  │
 │  │ ████████░░ Healthy │  │ Economic cycle      │  │              │  │
 │  │ confidence 90 %    │  │ Inflation           │  │   (3D)       │  │
 │  └────────────────────┘  │ Labor market        │  │              │  │
@@ -145,11 +145,13 @@ Full description: [`docs/decision-terminal.md`](docs/decision-terminal.md).
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-Beside the numbers stands the **analyst**: a fully rigged 3D character who
-walks in on load, keeps stepping, and gestures with his coffee cup, his folded
-camp chair and his shoulder bag.  He reacts to the assessment - a toast when
-the economy reads strong, a quiet sip when it does not - and his stage carries
-its own play/pause, motion-intensity and compact-dock controls.  See
+Beside the numbers stands the **instrument**: the terminal's own reading drawn
+as an object rather than a portrait.  A dark glass orb with an emissive core
+carries the condition, a sixty-tick dial below it carries the health score, a
+bead travelling a ring carries the momentum, and a wave leaves the orb whenever
+the assessment changes.  Nothing in it invents a number - every moving part is
+a reading already on the screen - and its stage carries its own play/pause,
+motion-intensity and compact-dock controls.  See
 [docs/interface.md](docs/interface.md).
 
 Below it: the ten-section executive assessment, eight scorecards, *what is
@@ -191,6 +193,25 @@ Open <http://127.0.0.1:8610>.
 
 The older Streamlit dashboard is still there and is opened with
 `python desktop_app.py --streamlit`.
+
+### Opening it from anywhere
+
+The terminal is a live application: it reads its store on every request and
+refreshes itself through the day.  A **snapshot** is the same terminal frozen
+at one hour and served by nothing but a folder of files, so it can be opened
+from any machine, any browser, any time:
+
+```bash
+python scripts/export_static.py      # bakes site/ from the store
+```
+
+The exporter assembles every payload with `server/api.py` — the same modules
+the live server calls — so the snapshot cannot tell a different story.  The
+front end reads the live API when it is there and falls back to the baked
+copy when it is not, and the moment it does it **says so**: the `LIVE`
+indicator reads `snapshot` and a notice along the foot of the frame names the
+hour the snapshot was taken.  See
+[docs/static-snapshot.md](docs/static-snapshot.md).
 
 **No API key is needed to start** the platform: every layer ships with JSON
 fixtures. The bundled fixtures cover **43 of the 48 tracked FRED series** - the
@@ -471,11 +492,11 @@ The terminal is designed as an instrument, not as a page of widgets.
   front end, with no build step.  Every payload is assembled by the same
   modules that build the printed document, so the screen and the paper cannot
   tell different stories.
-* **The analyst dock** - a rigged 3D character stands beside the numbers.
-  He walks in on load, keeps stepping, gestures with his coffee cup, his
-  folded camp chair and his shoulder bag, and reacts to the assessment.  The
-  stage carries its own play/pause, motion-intensity and compact-dock
-  controls, so it never covers a chart or a table.
+* **The instrument dock** - the terminal's reading drawn as an object: a dark
+  glass orb with an emissive core for the condition, a sixty-tick dial for the
+  health score, a bead travelling a ring for the momentum, and a wave on every
+  assessment change.  The stage carries its own play/pause, motion-intensity and
+  compact-dock controls, so it never covers a chart or a table.
 * **The dimension landscape** - the eight dimensions across the depth of a
   three.js scene, time along its width, the score as its height.  The surface
   is the economy's own shape, and the scene orbits with the pointer.
@@ -607,9 +628,9 @@ Economist Hub/
 │   ├── curated/                # Parquet snapshots (git-ignored)
 │   └── fixtures/               # Sample JSON for offline runs (committed)
 ├── static/
-│   ├── character.html/.css/.js # ★ The analyst dock: a rigged 3D character
+│   ├── instrument.html/.css/.js # ★ The instrument dock: the 3D instrument
 │   ├── icon.png / icon.ico     # The application mark and the window icon
-│   ├── state.json              # The assessment the character reacts to (git-ignored)
+│   ├── state.json              # The assessment the instrument reacts to (git-ignored)
 │   └── vendor/                 # three.js + GSAP, vendored for offline use
 ├── ui/
 │   └── formatting.py           # ★ One vocabulary for numbers, dates and badges
@@ -635,7 +656,8 @@ Economist Hub/
 │   ├── system-health.md        # Statuses, logging, health checks, recovery
 │   ├── continuity.md           # ★ The continuity record: delivered, missed, and the refresh gaps
 │   ├── catch-up.md             # ★ The catch-up digest: what the hub missed while it was away
-│   ├── interface.md            # ★ The web terminal, the analyst dock, the chart bands
+│   ├── interface.md            # ★ The web terminal, the instrument dock, the chart bands
+│   ├── static-snapshot.md      # ★ The snapshot: the terminal baked so it opens anywhere
 │   ├── github-actions-24x7.md  # ★ The always-on cloud runner
 │   ├── acceptance-report.md    # ★ The acceptance verification and its evidence
 │   └── deployment.md           # Windows / Linux / VPS deployment
@@ -656,6 +678,7 @@ Economist Hub/
 │   ├── build_reference_index.py # ★ Rebuild the textbook index from the PDFs
 │   ├── verify_index_pages.py    # ★ Check the index against the real pages
 │   ├── build_decision_report.py # ★ Build the printable decision terminal
+│   ├── export_static.py        # ★ Bake the terminal into a snapshot (site/)
 │   ├── backfill_series.py       # Pull a newly tracked series' full history
 │   ├── probe_pdf_pipeline.py    # Prove the A4 / anchors / images print pipeline
 │   ├── install_session_alerts_task.ps1 # ★ Register the session-brief tasks (Windows)
@@ -671,7 +694,7 @@ Economist Hub/
 │   ├── verify_acceptance.py    # ★ Run the 32 acceptance criteria against the live store
 │   ├── normalise_line_endings.py # ★ Normalise a file to CRLF, UTF-8 without BOM
 │   └── ...                      # and further maintenance and textbook-index scripts
-└── tests/                      # 524 pytest tests, fully offline
+└── tests/                      # 539 pytest tests, fully offline
 ```
 
 ---
@@ -895,7 +918,7 @@ Full reference: [`docs/economic-bot.md`](docs/economic-bot.md).
 python -m pytest tests -q
 ```
 
-**524 tests, no network access required.** They cover value parsing, the
+**539 tests, no network access required.** They cover value parsing, the
 polarity registry, the surprise engine and its advanced layer, both calendar
 connectors, cross-source de-duplication, revision detection, the USD regime
 scoring, the cross-asset module, the data-quality tiers, the migration runner,
@@ -936,7 +959,10 @@ data), the **Decision Terminal and the scarcity read** (observe before
 concluding, loose conditions must not read as scarcity, the printed document
 must carry the evidence, the citations and the same score as the screen) and
 the **thirteen-step end-to-end scenario** that walks a release from the
-calendar all the way to the stored history.
+calendar all the way to the stored history, and the **static snapshot** (every
+route the front end can ask for is baked, the baked payloads are the payloads
+the live API serves, the snapshot carries the whole terminal, and it can never
+pass itself off as the live one).
 
 The count above is the current one; the suite grows as the platform does.
 

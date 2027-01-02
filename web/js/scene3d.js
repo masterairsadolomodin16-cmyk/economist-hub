@@ -12,10 +12,12 @@
  * the stored observations as they stood on each date - so the landscape is the
  * same evidence the charts and the printed document carry.
  *
- * Rendering is plain three.js, the same renderer the analyst uses.
+ * Rendering is plain three.js, the same renderer the instrument uses.
  */
 
-import * as THREE from "/static/vendor/three.module.js";
+/* The vendored bundle is addressed relative to this module, so the landscape
+   loads the same way at the root of a host and inside a directory. */
+import * as THREE from "../../static/vendor/three.module.js";
 import { DIMENSIONS } from "./charts.js";
 
 //: The world size of the scene.

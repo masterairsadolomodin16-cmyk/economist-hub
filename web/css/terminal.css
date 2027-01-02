@@ -1,7 +1,7 @@
 /* ==========================================================================
    Economist Hub - the terminal's design system.
 
-   A dense, institutional dark surface: a fixed left rail, a fixed analyst
+   A dense, institutional dark surface: a fixed left rail, a fixed instrument
    dock, and one scrolling column of evidence in between.  Every number is
    shown in a tabular figure so a column of readings lines up, and every
    reading carries the note that says what it rests on.
@@ -86,6 +86,35 @@ body::before {
   grid-template-columns: var(--rail) minmax(0, 1fr) var(--dock);
   grid-template-rows: 58px minmax(0, 1fr);
   height: 100vh;
+}
+/* The snapshot notice takes a row of its own at the foot of the frame.  The
+   three columns are placed by hand so that showing the notice grows the frame
+   by one row instead of pushing the evidence out of the view. */
+.eh-rail { grid-column: 1; grid-row: 2; }
+.eh-main { grid-column: 2; grid-row: 2; }
+.eh-dock { grid-column: 3; grid-row: 2; }
+.eh-app.is-snapshot { grid-template-rows: 58px minmax(0, 1fr) 30px; }
+.eh-snapshot {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  font-size: 11.5px;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.09);
+  border-top: 1px solid rgba(251, 191, 36, 0.30);
+}
+.eh-snapshot:not([hidden]) { display: flex; }
+.eh-snapshot-tag {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 999px;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fcd34d;
 }
 
 /* The header */
@@ -239,7 +268,7 @@ body::before {
   scroll-behavior: smooth;
 }
 
-/* The analyst dock */
+/* The instrument dock */
 .eh-dock {
   border-left: 1px solid var(--line);
   display: flex;

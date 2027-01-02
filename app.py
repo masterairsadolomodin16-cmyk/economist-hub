@@ -200,7 +200,7 @@ THEME_CSS = """
   .eh-section li { font-size:.87rem; line-height:1.62; color:#cbd5e1; margin-bottom:3px; }
   .eh-section strong { color:#f8fafc; font-weight:700; }
 
-  /* The analyst dock: no frame, no border, the stage blends into the page. */
+  /* The instrument dock: no frame, no border, the stage blends into the page. */
   .eh-dock-wrap { position:relative; border-radius:14px; overflow:hidden;
     background:radial-gradient(120% 90% at 50% 120%, rgba(56,189,248,.07), transparent 60%); }
   iframe { border:0 !important; border-radius:0 !important; background:transparent !important;
@@ -208,7 +208,7 @@ THEME_CSS = """
   /* The dock column keeps a fixed width so the 3D stage never collapses to a
      sliver and the motion controls always fit.  The width shrinks with the
      window: on a narrow display a fixed 300px column would wrap under the
-     condition panel and push the analyst below the fold. */
+     condition panel and push the instrument below the fold. */
   [data-testid="stColumn"]:has([data-testid="stIFrame"]) {
     flex: 0 0 clamp(232px, 22vw, 300px) !important;
     width: clamp(232px, 22vw, 300px) !important;
@@ -217,7 +217,7 @@ THEME_CSS = """
   /* The panel beside the dock fills whatever the row has left.  Streamlit
      gives it a flex-basis of about 61% of the row, which together with the
      64px gap and the dock is wider than the row on a narrow display - the
-     dock then wraps underneath and the analyst drops below the fold. */
+     dock then wraps underneath and the instrument drops below the fold. */
   [data-testid="stHorizontalBlock"]:has([data-testid="stIFrame"])
     > [data-testid="stColumn"]:first-child {
     flex: 1 1 0 !important;
@@ -389,23 +389,23 @@ def load_quality(db_path: str) -> dict[str, Any] | None:
 
 
 # ---------------------------------------------------------------------------
-# The analyst dock - the animated 3D character
+# The instrument dock - the animated 3D instrument
 # ---------------------------------------------------------------------------
 #: Where the terminal publishes the assessment for the 3D dock to read.
-CHARACTER_STATE_PATH = ROOT / "static" / "state.json"
+INSTRUMENT_STATE_PATH = ROOT / "static" / "state.json"
 STATIC_DIR = ROOT / "static"
 
 #: The height of the 3D stage in pixels.  The stage is responsive inside the
 #: page - the camera re-frames itself to whatever aspect ratio it is given -
 #: and the dock can be collapsed to a compact strip from its own controls.
-CHARACTER_DOCK_HEIGHT = 520
+INSTRUMENT_DOCK_HEIGHT = 520
 
 #: The width of the dock in pixels.  It is fixed so the stage never collapses
 #: to a sliver on a narrow screen and the motion controls always fit.
-CHARACTER_DOCK_WIDTH = 300
+INSTRUMENT_DOCK_WIDTH = 300
 
 
-def publish_character_state(economy: dict[str, Any] | None) -> None:
+def publish_instrument_state(economy: dict[str, Any] | None) -> None:
     """Publish the current assessment for the 3D dock to react to.
 
     The dock polls this file, so a change in the economic condition is
@@ -427,24 +427,24 @@ def publish_character_state(economy: dict[str, Any] | None) -> None:
         .replace("+00:00", "Z"),
     }
     try:
-        CHARACTER_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        temporary = CHARACTER_STATE_PATH.with_name("state.json.tmp")
+        INSTRUMENT_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        temporary = INSTRUMENT_STATE_PATH.with_name("state.json.tmp")
         temporary.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        temporary.replace(CHARACTER_STATE_PATH)
+        temporary.replace(INSTRUMENT_STATE_PATH)
     except OSError:
         pass
 
 
-def character_asset_version() -> str:
-    """A short build stamp for the analyst assets.
+def instrument_asset_version() -> str:
+    """A short build stamp for the instrument assets.
 
-    The stamp changes whenever ``character.html``, ``character.css`` or
-    ``character.js`` changes, and it is forwarded to the stylesheet and the
+    The stamp changes whenever ``instrument.html``, ``instrument.css`` or
+    ``instrument.js`` changes, and it is forwarded to the stylesheet and the
     module inside the page.  Without it the browser can serve a cached copy of
-    an earlier build and the terminal would show an out-of-date character.
+    an earlier build and the terminal would show an out-of-date instrument.
     """
     digest = hashlib.sha256()
-    for name in ("character.html", "character.css", "character.js"):
+    for name in ("instrument.html", "instrument.css", "instrument.js"):
         path = STATIC_DIR / name
         try:
             digest.update(path.read_bytes())
@@ -453,30 +453,30 @@ def character_asset_version() -> str:
     return digest.hexdigest()[:10]
 
 
-def render_character_dock(economy: dict[str, Any] | None) -> None:
-    """The animated analyst, docked beside the condition panel.
+def render_instrument_dock(economy: dict[str, Any] | None) -> None:
+    """The animated instrument, docked beside the condition panel.
 
-    The character is a real 3D scene served from ``static/`` and embedded in
+    The instrument is a real 3D scene served from ``static/`` and embedded in
     an iframe, so it survives reruns, keeps its own motion controls and never
     overlaps a chart or a table.
     """
     st.markdown(
-        "<div class='eh-dock-cap'><span>Analyst dock</span></div>",
+        "<div class='eh-dock-cap'><span>Instrument dock</span></div>",
         unsafe_allow_html=True,
     )
     try:
         st.iframe(
-            f"/app/static/character.html?v={character_asset_version()}",
-            width=CHARACTER_DOCK_WIDTH,
-            height=CHARACTER_DOCK_HEIGHT,
+            f"/app/static/instrument.html?v={instrument_asset_version()}",
+            width=INSTRUMENT_DOCK_WIDTH,
+            height=INSTRUMENT_DOCK_HEIGHT,
             tab_index=0,
-            alt="Animated analyst reacting to the current economic assessment",
+            alt="Animated instrument reacting to the current economic assessment",
         )
     except Exception as exc:  # noqa: BLE001 - the dock must never break the page
-        st.caption(f"The 3D analyst dock is unavailable: {exc}")
+        st.caption(f"The 3D instrument dock is unavailable: {exc}")
     st.caption(
         "Play/pause, motion intensity and the compact-dock toggle live inside "
-        "the stage. The character answers the assessment above."
+        "the stage. The instrument answers the assessment above."
     )
 
 
@@ -580,7 +580,7 @@ def render_condition_hero(economy: dict[str, Any], regime: dict[str, Any] | None
                     st.markdown(f"<div class='eh-note'>• {note}</div>", unsafe_allow_html=True)
 
     with dock_column:
-        render_character_dock(economy)
+        render_instrument_dock(economy)
 
 
 def _dimension_condition(economy: dict[str, Any], key: str) -> str:
@@ -939,9 +939,9 @@ def render_decision_terminal(
         ),
     ]
 
-    # The analyst stands beside the decision, as it does beside the scorecard
+    # The instrument stands beside the decision, as it does beside the scorecard
     # on the economic condition view: the decision terminal is the first
-    # screen, and the analyst is part of it.
+    # screen, and the instrument is part of it.
     read_column, dock_column = st.columns([1.7, 1.0], gap="large")
     with read_column:
         st.markdown(
@@ -984,7 +984,7 @@ def render_decision_terminal(
             )
 
     with dock_column:
-        render_character_dock(economy)
+        render_instrument_dock(economy)
 
     risks = economy.get("risks") or []
     if risks:
@@ -1966,9 +1966,9 @@ def main() -> None:
     snapshot = load_all(str(SETTINGS.db_path))
     render_header(snapshot)
 
-    # The 3D analyst dock reacts to the assessment, so publish it on every
-    # pass - not only on the page that shows the character.
-    publish_character_state(load_economy(str(SETTINGS.db_path)))
+    # The 3D instrument dock reacts to the assessment, so publish it on every
+    # pass - not only on the page that shows the instrument.
+    publish_instrument_state(load_economy(str(SETTINGS.db_path)))
 
     if IMPORT_ERRORS:
         # A missing analytics module must be visible: an empty page that looks
