@@ -22,7 +22,7 @@ and a saved transcript would go stale.
 
 | | |
 |---|---|
-| Automated test suite | 523 tests, exit 0 |
+| Automated test suite | 524 tests, exit 0 |
 | Live macro observations | 133 360 across 48 series |
 | Revised observations | 19, each kept as an earlier vintage beside the new one |
 | Daily market closes | 6 035 (DXY 3 018 · gold 3 017), 2015-01-02 → 2026-12-31 |
@@ -49,7 +49,7 @@ that phase rather than rewritten. What is true now:
 
 | | Phase 2 (this report) | Now |
 |---|---|---|
-| Automated test suite | 206 tests | 523 tests, exit 0 |
+| Automated test suite | 206 tests | 524 tests, exit 0 |
 | Acceptance criteria | 28 | 32 (`scripts/verify_acceptance.py`) — all pass |
 | Live macro observations | 131 794 across 43 series | 133 360 across 48 series |
 | Revised observations | 11 | 19, each kept as an earlier vintage |
@@ -92,13 +92,13 @@ python scripts/verify_acceptance.py   # the 32 criteria, with the evidence
 |---|---|
 | **Test performed** | Full pytest suite over `tests/` against the live repository |
 | **Expected** | Exit code 0, no failures |
-| **Actual** | `pytest exit=0`, 523 tests passed |
+| **Actual** | `pytest exit=0`, 524 tests passed |
 | **Status** | ✅ PASS |
 | **Evidence** | `scripts/verify_acceptance.py`; test inventory below |
 | **Outstanding issue** | None |
 
 Test inventory: `test_annual_regime` 28 · `test_calendar_clients` 10 ·
-`test_catchup` 23 · `test_charts_horizon` 14 · `test_config` 5 ·
+`test_catchup` 24 · `test_charts_horizon` 14 · `test_config` 5 ·
 `test_continuity` 11 · `test_cross_asset` 7 · `test_data_quality` 38 ·
 `test_database` 7 · `test_decision_terminal` 20 · `test_econ_bot` 18 ·
 `test_economic_condition` 26 · `test_end_to_end` 4 · `test_frameworks` 23 ·
@@ -504,7 +504,7 @@ Two defects were found and fixed during this verification:
 ## Reproducing this report
 
 ```bash
-python -m pytest tests -q          # 523 tests
+python -m pytest tests -q          # 524 tests
 python scripts/verify_acceptance.py # the 32 criteria, with the evidence
 ```
 
