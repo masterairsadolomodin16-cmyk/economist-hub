@@ -18,6 +18,33 @@ LOGGER = logging.getLogger(__name__)
 
 SOURCE = "fred"
 
+#: The label of a pull that was served from the bundled offline fixture.
+#: It carries the ``fixture`` token, so ``classify_tier`` reads it as the
+#: simulated tier and never as an official pull.
+FIXTURE_SOURCE = "fred-fixture"
+
+
+def series_source(
+    observations: Sequence[dict[str, Any]],
+    *,
+    offline: bool = False,
+    configured: bool = True,
+    default: str = SOURCE,
+) -> str:
+    """The label that tells where a batch of observations came from.
+
+    The client marks every observation it served from the bundled fixture, so
+    a per-series fallback (no API key, an offline run) is disclosed even when
+    the client as a whole is live.  A batch without that mark came from the
+    live feed.
+    """
+    for obs in observations:
+        if obs.get("from_fixture"):
+            return FIXTURE_SOURCE
+    if offline or not configured:
+        return FIXTURE_SOURCE
+    return default
+
 
 @dataclass
 class FetchedSeries:
@@ -131,7 +158,12 @@ class FredClient:
         payload = load_json_file(self._fixture_path(series_id))
         if not isinstance(payload, dict):
             return []
-        return self._parse_observations(payload, series_id, None)
+        observations = self._parse_observations(payload, series_id, None)
+        # The mark tells the caller that these numbers are a recorded
+        # fixture, not a pull from the live feed.
+        for obs in observations:
+            obs["from_fixture"] = True
+        return observations
 
     @staticmethod
     def _parse_observations(
@@ -180,11 +212,13 @@ class FredClient:
             observation_start=observation_start,
         )
         meta = self.series_info(series_id) if with_meta else {}
+        from_fixture = self.offline or not self.configured
         return FetchedSeries(
             series_id=series_id,
             observations=observations,
             meta=meta or {},
-            from_fixture=self.offline or not self.configured,
+            source=FIXTURE_SOURCE if from_fixture else SOURCE,
+            from_fixture=from_fixture,
         )
 
     def fetch_many(
