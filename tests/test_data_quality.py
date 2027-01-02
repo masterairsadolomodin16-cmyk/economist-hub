@@ -108,15 +108,72 @@ def test_fresh_series_is_healthy(db, settings):
 
 def test_old_series_is_stale(db, settings):
     db.upsert_series_meta("OLD", {"title": "Old", "units": "%", "frequency": "Monthly"})
-    db.upsert_macro_observations("OLD", [_obs(200, 1.5)])
+    db.upsert_macro_observations("OLD", [_obs(260, 1.5)])
 
     report = assess_data_quality(db, _scope(settings, "OLD"))
     health = report.series[0]
 
     assert health.status == STATUS_STALE
-    assert health.staleness_days == pytest.approx(200.0)
+    assert health.staleness_days == pytest.approx(260.0)
     assert "OLD" in report.stale_series
     assert report.system_status == SYSTEM_DEGRADED
+
+
+def test_a_monthly_series_on_its_schedule_is_healthy(db, settings):
+    """Three monthly prints behind is still on schedule.
+
+    A month is 28 to 31 days, so a healthy monthly series is up to three
+    prints behind before the engine calls it delayed.
+    """
+    db.upsert_series_meta("ONTIME", {"title": "On time", "units": "%", "frequency": "Monthly"})
+    db.upsert_macro_observations("ONTIME", [_obs(93, 1.5)])
+
+    report = assess_data_quality(db, _scope(settings, "ONTIME"))
+
+    assert report.series[0].status == STATUS_HEALTHY
+
+
+def test_a_quarterly_series_on_its_schedule_is_healthy(db, settings):
+    """A quarterly series that publishes with a lag sits at about 185 days."""
+    db.upsert_series_meta(
+        "QTR", {"title": "Quarterly", "units": "%", "frequency": "Quarterly"}
+    )
+    db.upsert_macro_observations("QTR", [_obs(185, 1.5)])
+
+    report = assess_data_quality(db, _scope(settings, "QTR"))
+
+    assert report.series[0].status == STATUS_HEALTHY
+
+
+def test_an_annual_series_is_judged_against_the_annual_threshold(db, settings):
+    """An annual series used to have no threshold at all and read healthy.
+
+    A series four years stale must read as stale, not as healthy.
+    """
+    db.upsert_series_meta("YEARLY", {"title": "Yearly", "units": "%", "frequency": "Annual"})
+    db.upsert_macro_observations("YEARLY", [_obs(1460, 1.5)])
+
+    report = assess_data_quality(db, _scope(settings, "YEARLY"))
+
+    assert report.series[0].status == STATUS_STALE
+    assert report.series[0].staleness_days == pytest.approx(1460.0)
+
+
+def test_a_series_that_is_published_weekly_is_judged_as_weekly(db, settings):
+    """FRED dates the H.10 series daily but releases them weekly.
+
+    Judged against the daily threshold, a series that is exactly on schedule
+    would read as delayed - the engine crying wolf.
+    """
+    db.upsert_series_meta(
+        "DTWEXBGS", {"title": "Broad dollar", "units": "index", "frequency": "Daily"}
+    )
+    db.upsert_macro_observations("DTWEXBGS", [_obs(9, 108.2)])
+
+    report = assess_data_quality(db, _scope(settings, "DTWEXBGS"))
+
+    assert report.series[0].frequency == "weekly"
+    assert report.series[0].status == STATUS_HEALTHY
 
 
 def test_daily_series_uses_the_daily_threshold(db, settings):
@@ -126,6 +183,57 @@ def test_daily_series_uses_the_daily_threshold(db, settings):
     report = assess_data_quality(db, _scope(settings, "DAILY"))
     # 9 days > the daily threshold of 5, but <= twice the threshold.
     assert report.series[0].status == "DELAYED"
+
+
+# ---------------------------------------------------------------------------
+# The gaps in a daily history
+# ---------------------------------------------------------------------------
+def _last_friday() -> date:
+    """The most recent Friday that is at least a week old."""
+    today = date.today()
+    back = (today.weekday() - 4) % 7 or 7
+    return today - timedelta(days=back)
+
+
+def test_a_weekend_gap_is_not_a_missing_observation(db, settings):
+    """A daily series publishes on business days.
+
+    The gap between a Friday and the following Monday is the weekend, not a
+    hole in the data - otherwise every weekend in the history would read as
+    a missing observation.
+    """
+    friday = _last_friday()
+    monday = friday + timedelta(days=3)
+    db.upsert_series_meta("WKND", {"title": "Weekend", "units": "%", "frequency": "Daily"})
+    db.upsert_macro_observations(
+        "WKND",
+        [
+            {"obs_date": friday.isoformat(), "value": 1.0},
+            {"obs_date": monday.isoformat(), "value": 2.0},
+        ],
+    )
+
+    report = assess_data_quality(db, _scope(settings, "WKND"))
+
+    assert report.series[0].missing_count == 0
+
+
+def test_a_hole_in_a_daily_history_is_still_reported(db, settings):
+    """Two sessions skipped is a hole, and the engine still says so."""
+    friday = _last_friday()
+    wednesday = friday + timedelta(days=5)
+    db.upsert_series_meta("HOLE", {"title": "Hole", "units": "%", "frequency": "Daily"})
+    db.upsert_macro_observations(
+        "HOLE",
+        [
+            {"obs_date": friday.isoformat(), "value": 1.0},
+            {"obs_date": wednesday.isoformat(), "value": 2.0},
+        ],
+    )
+
+    report = assess_data_quality(db, _scope(settings, "HOLE"))
+
+    assert report.series[0].missing_count == 1
 
 
 # ---------------------------------------------------------------------------
