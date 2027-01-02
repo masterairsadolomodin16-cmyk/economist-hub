@@ -109,6 +109,16 @@ The delivery key is `session-<session>-<local date>`, and it is checked
 against the webhook log before sending, so **a brief is never sent twice** for
 the same session.
 
+### 3.1 When a brief is missed
+
+If the host is off when a slot comes due, the brief is missed — and the
+delivery log holds no attempt for it. The **continuity record** shows that
+inside the terminal, and the **catch-up digest** tells the reader about it in
+the channel: which briefs were missed, the longest refresh gap over that
+window, and the age of every source.
+
+See [`continuity.md`](continuity.md) and [`catch-up.md`](catch-up.md).
+
 ---
 
 ## 4. Running it
