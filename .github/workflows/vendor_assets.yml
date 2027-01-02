@@ -1,0 +1,56 @@
+name: Economist Hub - vendor the public assets
+
+# ---------------------------------------------------------------------------
+# A one-off publisher for the assets the connector cannot carry.
+#
+# The public copy of the hub is published through the GitHub connector, which
+# refuses a request larger than roughly half a megabyte.  The vendored
+# three.js build (static/vendor/three.module.js) is 1.3 MB, so it is the one
+# file that has to be fetched by the runner itself rather than pushed.
+#
+# On the laptop the file is already vendored, so this workflow has nothing to
+# do there; on the public repository it writes the file once and then stops
+# finding anything to commit.  The build is pinned to the exact revision the
+# local copy carries (r170) and the revision is checked before the commit, so
+# a changed upstream build cannot slip in silently.
+#
+# Run it by hand:  Actions -> "Economist Hub - vendor the public assets" ->
+# Run workflow.
+# ---------------------------------------------------------------------------
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch the pinned three.js build
+        run: |
+          mkdir -p static/vendor
+          curl -fsSL --retry 3 \
+            https://unpkg.com/three@0.170.0/build/three.module.js \
+            -o static/vendor/three.module.js
+          echo "bytes: $(wc -c < static/vendor/three.module.js)"
+          grep -q "const REVISION = '170';" static/vendor/three.module.js \
+            || { echo "unexpected three.js revision"; exit 1; }
+          echo "three.js r170 confirmed"
+
+      - name: Commit the asset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/vendor/three.module.js
+          if git diff --staged --quiet; then
+            echo "The asset is already in place"
+          else
+            git commit -m "chore(assets): vendor the pinned three.js r170 build"
+            git push
+          fi
