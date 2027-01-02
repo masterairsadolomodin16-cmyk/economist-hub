@@ -1,0 +1,140 @@
+name: Economist Hub - Discord channels
+
+# ---------------------------------------------------------------------------
+# The always-on runner.
+#
+# This workflow is the 24/7 half of the hub: it polls the markets, reads the
+# economy with the platform's own engine and posts the scenario updates and
+# the session briefs to Discord - whether or not anybody's laptop is awake.
+#
+# Two channels live here, and only one runner posts each of them:
+#
+#   * the scenario updates   -> pipelines.econ_bot
+#   * the session briefs     -> pipelines.session_alerts
+#
+# The **release alerts** - a new High-impact print -> Discord - are fired by
+# the calendar sync in macro_sync.yml.  They are deliberately not repeated
+# here: two runners polling the same calendar would post the same print twice.
+#
+# Secrets the workflow needs (repository settings -> Secrets and variables ->
+# Actions -> New repository secret):
+#
+#   FRED_API_KEY            the official macro series
+#   WEBHOOK_URL             the release alerts
+#   DISCORD_WEBHOOK_URL     the scenario updates and the briefs
+#
+# The minutes: a run costs about a minute of the runner's time, so a five
+# minute cadence is roughly 8 600 minutes a month.  A **public** repository has
+# unlimited free minutes on GitHub's own runners; a private one has 2 000 a
+# month, and the cadence below would have to be slowed to about an hour.
+# ---------------------------------------------------------------------------
+on:
+  schedule:
+    # Every five minutes.  The bot decides whether the reading changed; each
+    # brief decides whether its session is due.
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "What to run"
+        required: false
+        default: "bot"
+        type: choice
+        options: [bot, tokyo, newyork, macro]
+
+permissions:
+  contents: write
+
+concurrency:
+  # The same group as the macro sync: both write the same store, so they
+  # must not run over each other.  One runner, one store.
+  group: economist-hub-store
+  cancel-in-progress: false
+
+jobs:
+  discord:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      DB_PATH: data/economist_hub.db
+      TARGET_CURRENCY: USD
+      EXPORT_PARQUET: "false"
+      OFFLINE_MODE: "false"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore the store
+        uses: actions/cache@v4
+        with:
+          path: data/economist_hub.db
+          key: economist-hub-db-${{ github.run_id }}
+          restore-keys: economist-hub-db-
+
+      - name: Seed the store when it is empty
+        # The first run has no history: without it the panel cannot be built
+        # and the models cannot be fitted.  This seeds the macro series and
+        # the daily market history once; every later run reuses the cache.
+        run: |
+          COUNT=$(python -c "import os,sqlite3;c=sqlite3.connect(os.environ['DB_PATH']);print(c.execute('SELECT COUNT(*) FROM macro_series').fetchone()[0])" 2>/dev/null || echo 0)
+          if [ "$COUNT" -lt 1000 ]; then
+            echo "The store holds $COUNT observations - seeding it."
+            FRED_HISTORY_LOOKBACK_DAYS=8000 python pipelines/sync_hub.py --mode macro --full-history
+            python pipelines/sync_hub.py --mode history --history-years 12
+          else
+            echo "The store holds $COUNT observations - reusing them."
+          fi
+
+      - name: Run the channels
+        run: |
+          CHANNEL="${{ github.event.inputs.channel || 'scheduled' }}"
+          if [ "$CHANNEL" = "bot" ]; then
+            python -m pipelines.econ_bot --once
+          elif [ "$CHANNEL" = "tokyo" ]; then
+            python -m pipelines.session_alerts --session tokyo
+          elif [ "$CHANNEL" = "newyork" ]; then
+            python -m pipelines.session_alerts --session newyork
+          elif [ "$CHANNEL" = "macro" ]; then
+            python pipelines/sync_hub.py --mode macro
+          else
+            # A scheduled run: the scenario update, then both briefs.  Each one
+            # decides for itself whether it has something to say.
+            python -m pipelines.econ_bot --once
+            python -m pipelines.session_alerts --session tokyo
+            python -m pipelines.session_alerts --session newyork
+          fi
+
+      - name: Commit the store
+        # The delivery log lives in the store, so the next run knows what has
+        # already been posted.  The file is git-ignored, so it is forced.
+        # Only a manual run commits it: a commit every five minutes would
+        # fill the repository with a copy of the database, and the daily
+        # macro sync already commits the snapshot.
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/economist_hub.db || true
+          if git diff --staged --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "chore(data): refresh the hub store [skip ci]"
+            git push
+          fi
