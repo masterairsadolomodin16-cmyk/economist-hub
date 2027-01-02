@@ -132,6 +132,22 @@ function ageLabel(iso) {
 }
 
 /**
+ * How a source's rows are labelled: observed evidence, or a fallback bundle.
+ *
+ * A source label that names a fixture is a number the hub did not observe -
+ * it is a stored example of one.  The reader is told which it is.
+ */
+function provenanceLabel(provenance) {
+  if (!provenance) return "—";
+  const observed = Number(provenance.observed || 0);
+  const fallback = Number(provenance.fallback || 0);
+  if (!observed && !fallback) return "—";
+  if (!fallback) return `${observed.toLocaleString()} observed`;
+  if (!observed) return `${fallback.toLocaleString()} from a fallback`;
+  return `${observed.toLocaleString()} observed · ${fallback.toLocaleString()} fallback`;
+}
+
+/**
  * The freshness line: how old each source is, and whether the page is still
  * checking.  The reader can see that the data is being refreshed - and how
  * far behind it is - without leaving the screen.
@@ -969,6 +985,22 @@ async function renderHealth() {
     age: ageLabel(source.refreshed_at),
     asOf: source.as_of || "—",
     detail: source.detail || "",
+    provenance: provenanceLabel(source.provenance),
+  }));
+
+  const cont = payload.continuity || {};
+  const continuityRows = (cont.sessions || []).map((session) => ({
+    label: session.label,
+    delivered: session.delivered,
+    missed: session.missed,
+    pending: session.pending,
+    coverage: `${Math.round((session.coverage || 0) * 100)}%`,
+  }));
+  const gapRows = (cont.gaps || []).map((gap) => ({
+    mode: gap.mode,
+    hours: `${(gap.minutes / 60).toFixed(1)} h`,
+    from: gap.from,
+    to: gap.to,
   }));
 
   view.innerHTML = `
@@ -982,7 +1014,12 @@ async function renderHealth() {
       ${panelHead("How fresh the evidence is", "the stamp of every source the readings rest on")}
       ${table(
         [
-          { label: "Source", value: (row) => row.label, strong: true },
+          {
+            label: "Source",
+            value: (row) => `${escapeHTML(row.label)}<span class="eh-cell-note">${escapeHTML(row.provenance)}</span>`,
+            html: true,
+            strong: true,
+          },
           { label: "Last refreshed", value: (row) => row.refreshed, nowrap: true },
           { label: "Age", value: (row) => row.age, nowrap: true },
           { label: "Data as of", value: (row) => row.asOf, nowrap: true },
@@ -996,6 +1033,51 @@ async function renderHealth() {
         <code>${escapeHTML(fresh.fingerprint || "—")}</code>. The fingerprint moves when the stored
         evidence changes - a new print, a revision, a new close, a new calendar event - and the
         terminal repaints itself when it does.
+      </p>
+    </div>
+    <div class="eh-panel" style="margin-top:14px">
+      ${panelHead("Continuity record", "what the hub delivered, and what it could not")}
+      <div class="eh-strip">
+        ${tile("Verdict", cont.verdict || "—", `the last ${cont.window_days ?? 14} days`, cont.verdict === "continuous" ? PALETTE.up : PALETTE.amber)}
+        ${tile("Delivered", String(cont.delivered ?? 0), "session briefs sent", PALETTE.up)}
+        ${tile("Missed", String(cont.missed ?? 0), "slots that came and went", cont.missed ? PALETTE.amber : PALETTE.up)}
+        ${tile("Coverage", `${Math.round((cont.coverage || 0) * 100)}%`, "of the slots that came due", PALETTE.blue)}
+      </div>
+      ${table(
+        [
+          { label: "Session", value: (row) => row.label, strong: true },
+          { label: "Delivered", value: (row) => row.delivered, nowrap: true },
+          { label: "Missed", value: (row) => row.missed, nowrap: true },
+          { label: "Pending", value: (row) => row.pending, nowrap: true },
+          { label: "Coverage", value: (row) => row.coverage, nowrap: true },
+        ],
+        continuityRows,
+        "No session has come due yet."
+      )}
+      ${
+        gapRows.length
+          ? `<div class="eh-section-title" style="margin-top:16px">Where the refreshes stopped</div>
+             ${table(
+               [
+                 { label: "Mode", value: (row) => row.mode, strong: true },
+                 { label: "Gap", value: (row) => row.hours, nowrap: true },
+                 { label: "From", value: (row) => row.from, nowrap: true },
+                 { label: "To", value: (row) => row.to, nowrap: true },
+               ],
+               gapRows,
+               ""
+             )}`
+          : ""
+      }
+      ${
+        (cont.notes || []).length
+          ? `<ul class="eh-dim-signals" style="margin-top:12px">${cont.notes.map((note) => `<li><span>${escapeHTML(note)}</span></li>`).join("")}</ul>`
+          : ""
+      }
+      <p class="eh-note" style="margin-top:12px">
+        Read from the delivery log and the refresh record, not estimated. A slot counts as
+        delivered when the log holds it and as missed when the log does not and the window has
+        closed. Checked at <code>${escapeHTML(cont.checked_at || "—")}</code>.
       </p>
     </div>
     <div class="eh-panel" style="margin-top:14px">
