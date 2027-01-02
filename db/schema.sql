@@ -14,7 +14,9 @@ CREATE TABLE IF NOT EXISTS schema_meta (
 -- Official macro series (FRED). One row per (series, observation, vintage).
 -- Keeping the vintage in the primary key is what makes revision tracking
 -- possible: a revised print is stored as a new vintage rather than an
--- overwrite of history.
+-- overwrite of history.  ``revision_seq`` numbers the prints that share one
+-- vintage - FRED can republish an observation on the day it first published
+-- it, and that revision must not overwrite the original print.
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS macro_series (
     series_id    TEXT NOT NULL,
@@ -23,9 +25,13 @@ CREATE TABLE IF NOT EXISTS macro_series (
     vintage_date TEXT NOT NULL,
     fetched_at   TEXT NOT NULL,
     source       TEXT NOT NULL DEFAULT 'fred',
-    PRIMARY KEY (series_id, obs_date, vintage_date)
+    revision_seq INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (series_id, obs_date, vintage_date, revision_seq)
 );
 
+-- The lookup index is created without the revision sequence so that this
+-- file applies cleanly to a database that predates it; the migration that
+-- adds the sequence rebuilds the index with it.
 CREATE INDEX IF NOT EXISTS idx_macro_series_lookup
     ON macro_series (series_id, obs_date DESC, vintage_date DESC);
 
