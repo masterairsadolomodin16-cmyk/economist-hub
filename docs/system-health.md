@@ -11,32 +11,88 @@ Source of truth: [`analytics/data_quality.py`](../analytics/data_quality.py),
 
 ## 1. Operational statuses
 
+**The hub as a whole** (`analytics/data_quality.py`):
+
 | Status | Meaning |
 |---|---|
-| `HEALTHY` | The component is synchronising normally and its data is current. |
-| `DELAYED` | The component is working, but the data is older than its expected cadence — the last release has not landed yet. |
-| `DEGRADED` | The component is partially working: a provider failed, a fallback was used, or some series are missing while the rest are current. |
-| `DISCONNECTED` | The component has not been able to reach its source at all. |
-| `FAILED` | The last run failed outright. |
-| `DATA LIMITED` | Used by the recession-risk model when fewer than three risk indicators are stored. The level below is **not** a low-risk reading. |
+| `HEALTHY` | Every tracked series has observations, none is behind schedule, and no calendar release is duplicated. |
+| `DEGRADED` | A series is missing, a series is behind schedule, or the calendar holds a duplicated release. |
+| `DISCONNECTED` | Nothing is stored at all - no series, no calendar event, no market quote. |
+
+**A single series** (§2): `HEALTHY`, `DELAYED`, `STALE`, `MISSING`.
+
+**A model reading**: `DATA LIMITED` is used by the recession-risk model when
+fewer than three risk indicators are stored. The level below is **not** a
+low-risk reading.
+
+**A delivery** (`pipelines/notify.py`): a webhook delivery is `sent` or
+`failed`, and a `failed` delivery is written to `webhook_log` with its HTTP
+code and error. `FAILED` is a badge the formatting vocabulary knows
+(`ui/formatting.py`); it is not a status the data-quality engine produces.
 
 ---
 
 ## 2. Series-level data health
 
-Each tracked series is assessed individually and reported with a status:
+Each tracked series is assessed individually and reported with a status. The
+status comes from the **age of the newest observation** against the threshold
+for the series' frequency:
 
 | Status | Rule |
 |---|---|
-| `HEALTHY` | The latest observation is inside the staleness window for its frequency and the metadata validates. |
-| `DELAYED` | The latest observation is older than its expected cadence but still inside the staleness window. |
-| `STALE` | The latest observation is older than `data_staleness_days` for that series. |
+| `HEALTHY` | The staleness is **at or below** the threshold for the frequency. |
+| `DELAYED` | The staleness is **above** the threshold but **at or below twice** it. |
+| `STALE` | The staleness is **beyond twice** the threshold. |
 | `MISSING` | No observation is stored at all. |
 
-`DATA_STALENESS_DAYS` sets the per-series window (a monthly series is given a
-longer window than a daily one). A gap in the middle of a series is detected
-against the expected cadence: a gap larger than 1.5× the median interval is
-flagged as a missing observation.
+A frequency with no threshold configured is reported as *no threshold
+configured* rather than judged - the engine never guesses.
+
+`DATA_STALENESS_DAYS` sets that window, and it is keyed by **observation
+frequency**, not by series:
+
+| Frequency | Threshold (days) | Why |
+|---|---|---|
+| `daily` | 5 | covers a weekend plus a holiday or two |
+| `weekly` | 10 | covers one missed week |
+| `monthly` | 100 | a monthly series is 28 to 31 days apart, so it may sit three prints behind before it counts as delayed |
+| `quarterly` | 235 | two quarters are 183 days, and a quarterly series that publishes with a lag sits at roughly 185 days |
+| `annual` | 400 | an annual print can be a year and a half old before the next one is due |
+
+The environment value is a `frequency=days` map that is **merged over** the
+defaults: naming one frequency never drops the threshold of the others.
+
+### 2.1 Publication-cadence overrides
+
+FRED dates some series daily that it *releases* weekly. Judged against the
+daily threshold, a series that is exactly on schedule reads as delayed - the
+engine cries wolf. `config.py::PUBLICATION_CADENCE_OVERRIDES` states the real
+release cadence for those series, and the data-quality engine uses it in place
+of the FRED label:
+
+| Series | FRED label | Real cadence |
+|---|---|---|
+| `DTWEXBGS` | Daily | Weekly (H.10 exchange rates) |
+| `DPRIME` | Daily | Weekly (bank prime loan rate) |
+
+`RBUSBIS` is deliberately left alone: FRED labels it monthly, the release it
+belongs to is weekly, but the series as published is on a monthly cadence and
+stays inside the monthly threshold.
+
+### 2.2 Gaps inside a series
+
+A hole in the middle of a series is detected against the **expected step** for
+its frequency, not against a median: a gap wider than
+**1.5 × the expected step** (`MISSING_GAP_FACTOR`) is flagged as a missing
+observation. The expected step is one day for a daily series, seven days for a
+weekly one, and so on.
+
+A daily series publishes on **business** days, so the gap between a Friday
+and the following Monday is the weekend and **not** a missing observation: the
+engine measures a daily gap in weekdays, not in calendar days. A single
+skipped session (a market holiday) stays inside the tolerance, the way a
+single missed monthly print does for a monthly series; a hole of two or more
+skipped sessions is reported.
 
 Every series report carries its tier, category, polarity, source URL, latest
 observation, previous observation, absolute change, percentage change where
@@ -86,6 +142,12 @@ mode, start and finish time, status, and the counts of new observations,
 revised observations, inserted and updated events, newly released events and
 alerts sent.
 
+A run with no `finished_at` is a run that **started and never finished** — the
+host was switched off in the middle of it. It is evidence about the host, not
+about the data, and it is counted in the **continuity record** rather than in
+the freshness stamp. Full reference:
+[`continuity.md`](continuity.md).
+
 ---
 
 ## 5. Failure handling
@@ -96,6 +158,9 @@ alerts sent.
 * **Fallbacks are labelled.** When Investing.com cannot be reached the
   bundled fixture is used and the run records that a fallback was used. The
   same applies to the market provider and to the FRED client in offline mode.
+  The labels are `fred-fixture`, `yahoo-fixture`, `forexfactory-fixture` and
+  `investing-fixture`; because each carries the `fixture` token, a fallback
+  row is tiered `simulated` and never `official`.
 * **Outages never corrupt stored data.** A failed fetch writes nothing; the
   previously stored observations stay exactly as they were. Verified by the
   offline runs, which each recorded `new_observations: 0, revised_observations: 0`.
@@ -282,6 +347,11 @@ PRAGMA foreign_key_check;
 * `003_market_history.sql` adds the `market_history` table — the daily
   closes for the dollar index and for gold — that the annual regime panel
   and the transmission model are estimated on.
+* `004_macro_revision_seq.sql` adds the `revision_seq` column to the macro
+  series' primary key, so a same-day revision is kept as a second row under
+  the same vintage instead of overwriting the original print. The table is
+  rebuilt rather than altered, because SQLite cannot add a column to a
+  primary key.
 * `PRAGMA integrity_check` and `PRAGMA foreign_key_check` are the acceptance
   checks after any restore or migration.
 * The dashboard reads and the background synchronisation writes to the same
