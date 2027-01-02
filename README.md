@@ -42,7 +42,7 @@ rail, a scrolling evidence column and the analyst dock on the right.
 | **Annual Regime 2018–2026** | The year-by-year panel: the growth decomposition, the output gap, the regime of each year, what the fundamentals explained against what the market did, and the fitted transmission to the dollar and to gold with its sub-period divergence. |
 | **Release Calendar** | The releases that have landed against expectations, and the ones that are due. |
 | **Historical Research** | The stored series and their history, over six horizons. |
-| **Data Health** | The state of the stored evidence: per-series status, staleness and revisions. |
+| **Data Health** | The state of the stored evidence: per-series status, staleness and revisions, and the continuity record - what the hub delivered, what it missed and where the refreshes stopped. |
 | **Reference Library** | The textbooks, the observe-compare-conclude discipline and every framework with its citations. |
 
 The Decision Terminal is the first view, and the application opens on it.
@@ -79,6 +79,7 @@ printed decision terminal, so the screen and the document cannot disagree.
 | `/api/charts`, `/api/chart/<key>` | The research charts, as the terminal's own Plotly figures. |
 | `/api/calendar` | The released and the upcoming releases. |
 | `/api/data-health` | The state of the stored evidence. |
+| `/api/continuity` | The continuity record: what the hub delivered, what it missed, and where the refreshes stopped. |
 | `/api/annual-regime` | The 2018-2026 annual panel: every year classified, and the fitted transmission to the dollar and to gold. |
 | `/api/reference` | The textbooks, the frameworks and the discipline. |
 | `/api/decision/pdf` | The printable decision terminal, as a PDF download. |
@@ -191,8 +192,16 @@ Open <http://127.0.0.1:8610>.
 The older Streamlit dashboard is still there and is opened with
 `python desktop_app.py --streamlit`.
 
-**No API key is needed** to run the whole platform: every layer ships with
-JSON fixtures.
+**No API key is needed to start** the platform: every layer ships with JSON
+fixtures. The bundled fixtures cover **43 of the 48 tracked FRED series** - the
+five without one (`GDP`, `FYFSGDA188S`, `GPDIC1`, `PAYEMS`,
+`RKNANPUSA666NRUG`) need a key. Without a key the hub runs on the fixture
+subset and says so: every fixture-sourced row carries the `fred-fixture`
+label and is tiered `simulated`, never `official`, and the freshness panel
+reports how many rows of each source are observed and how many are fallback.
+The market layer (`yahoo-fixture`) and the calendar layer
+(`forexfactory-fixture`, `investing-fixture`) label their fallbacks the same
+way.
 
 ---
 
@@ -330,7 +339,7 @@ Full reference: [`docs/session-alerts.md`](docs/session-alerts.md).
 `analytics/annual_regime.py` reads the stored history year by year and answers
 the question the live screen cannot: **when and why did US economic momentum
 or the dollar's support weaken?** It builds a nine-year panel from the stored
-FRED history and the stored daily market history (6,031 closes from 2015):
+FRED history and the stored daily market history (6,035 daily closes from 2015):
 
 * a **growth decomposition** in the Solow / BGP form — output, capital,
   labour and the TFP residual, with the published Penn World Table capital
@@ -392,10 +401,37 @@ Full reference: [`docs/economic-bot.md`](docs/economic-bot.md).
 `analytics/data_quality.py` reports each series with its provenance tier
 (`official`, `preliminary`, `revised`, `market`, `forecast`, `calculated`,
 `simulated`), its staleness, its latest and previous observation and its
-revision count. Operational status is `HEALTHY`, `DELAYED`, `DEGRADED`,
-`DISCONNECTED` or `FAILED`.
+revision count. A **series** is `HEALTHY` when its staleness is at or below the
+threshold for its frequency, `DELAYED` when it is above the threshold but at
+or below twice it, and `STALE` beyond that; `MISSING` when it has no
+observation at all. The **hub** is `HEALTHY`, `DEGRADED` (a missing, a
+behind-schedule series or a duplicate calendar release) or `DISCONNECTED`
+(nothing stored at all).
 
 Full reference: [`docs/system-health.md`](docs/system-health.md).
+
+### 6a. The continuity record
+
+A hub that only knows what it knows because it was awake to learn it has to
+say so. The **continuity record** says what the platform delivered and what it
+could not, and it is **read from the delivery log and the refresh record
+rather than estimated**:
+
+* a session slot is **delivered** when the delivery log holds its key, and
+  **missed** when the log does not and the slot's window has closed;
+* a **refresh gap** is a period between two finished runs of the same mode that
+  is longer than the cadence can explain - in practice, a host that was
+  switched off;
+* a run that **started and never finished** says the host died mid-pull, not
+  that the data is stale;
+* the **verdict** is `continuous` when nothing was missed and no gap opened,
+  and `interrupted` otherwise.
+
+It is served by `/api/continuity` and rides along in `/api/data-health`, and
+it appears in the **Data Health** view - the coverage tile, the per-session
+table and the *where the refreshes stopped* table.
+
+Full reference: [`docs/continuity.md`](docs/continuity.md).
 
 ### 7. The interface
 
@@ -487,11 +523,13 @@ Economist Hub/
 ├── launch_dashboard.cmd        # What the desktop shortcut runs
 ├── config.py                   # Central settings, loaded from .env
 ├── requirements.txt
+├── pytest.ini                  # Test configuration
 ├── .env.example                # Documented configuration template (placeholders only)
 ├── crontab.example             # VPS scheduling examples
 ├── .github/workflows/
 │   ├── macro_sync.yml          # Scheduled FRED + calendar sync + tests
-│   └── discord_bot.yml         # ★ The always-on runner: the bot and the briefs, every 5 minutes
+│   ├── discord_bot.yml         # ★ The always-on runner: the bot and the briefs, every 5 minutes
+│   └── vendor_assets.yml       # Keeps the vendored three.js / GSAP assets current
 ├── server/
 │   ├── api.py                  # ★ The terminal's JSON API, assembled by the analytics engine
 │   └── app.py                  # ★ The HTTP server: the front end and the API, on 127.0.0.1
@@ -500,7 +538,7 @@ Economist Hub/
 │   ├── css/terminal.css        # The frame and the shared vocabulary
 │   └── js/
 │       ├── api.js              # The API client and the toast
-│       ├── app.js              # The seven views and the routing
+│       ├── app.js              # The eight views and the routing
 │       ├── charts.js           # The terminal's Plotly figures, rendered in the browser
 │       └── scene3d.js          # ★ The dimension landscape (three.js)
 ├── analytics/
@@ -514,6 +552,7 @@ Economist Hub/
 │   ├── decision_report.py      # ★ The Decision Terminal: payload → HTML → PDF
 │   ├── cross_asset.py          # ★ Cross-asset intelligence & divergence detection
 │   ├── data_quality.py         # ★ Provenance tiers, staleness, series health
+│   ├── continuity.py           # ★ The continuity record: delivered, missed, and the refresh gaps
 │   └── charts.py               # Interactive Plotly research charts
 ├── connectors/
 │   ├── base.py                 # Retrying HTTP client + fixture loading
@@ -531,7 +570,7 @@ Economist Hub/
 │   ├── schema.sql              # Tables + indexes
 │   ├── database.py             # Upserts, revision detection, queries
 │   ├── migrations.py           # Idempotent migration runner
-│   └── migrations/             # 001_baseline.sql, 002_economic_intelligence.sql, 003_market_history.sql
+│   └── migrations/             # 001_baseline.sql, 002_economic_intelligence.sql, 003_market_history.sql, 004_macro_revision_seq.sql
 ├── data/
 │   ├── economist_hub.db        # SQLite database (git-ignored)
 │   ├── curated/                # Parquet snapshots (git-ignored)
@@ -561,8 +600,12 @@ Economist Hub/
 │   ├── reference-library.md    # ★ The textbooks, the index and the framework catalogue
 │   ├── regime-scoring.md       # USD regime + surprise + cross-asset methodology
 │   ├── data-sources.md         # Every series, its cadence, its tier
+│   ├── data-freshness.md       # ★ What is refreshed, how often, and how you check it
 │   ├── system-health.md        # Statuses, logging, health checks, recovery
+│   ├── continuity.md           # ★ The continuity record: delivered, missed, and the refresh gaps
 │   ├── interface.md            # ★ The web terminal, the analyst dock, the chart bands
+│   ├── github-actions-24x7.md  # ★ The always-on cloud runner
+│   ├── acceptance-report.md    # ★ The acceptance verification and its evidence
 │   └── deployment.md           # Windows / Linux / VPS deployment
 ├── pipelines/
 │   ├── sync_hub.py             # CLI: --mode macro | calendar | market | history | all
@@ -592,8 +635,11 @@ Economist Hub/
 │   ├── install_macro_sync_task.ps1 # ★ Register the FRED refresher (Windows)
 │   ├── run_macro_sync.cmd      # ★ What one scheduled FRED refresh runs
 │   ├── prepare_github_publish.ps1 # ★ Prepare a public copy without the textbooks
-│   └── annual_regime_report.py # ★ Print the annual regime panel
-└── tests/                      # 445 pytest tests, fully offline
+│   ├── annual_regime_report.py # ★ Print the annual regime panel
+│   ├── verify_acceptance.py    # ★ Run the 32 acceptance criteria against the live store
+│   ├── normalise_line_endings.py # ★ Normalise a file to CRLF, UTF-8 without BOM
+│   └── ...                      # and further maintenance and textbook-index scripts
+└── tests/                      # 500 pytest tests, fully offline
 ```
 
 ---
@@ -606,15 +652,37 @@ Economist Hub/
 indicators covering growth, labour, inflation, consumer, business, monetary
 policy, fiscal and financial-stability evidence.
 
-`macro_series` is keyed by `(series_id, obs_date, vintage_date)`:
+`macro_series` is keyed by `(series_id, obs_date, vintage_date, revision_seq)`:
 
 * a **new print** creates a row with the vintage of the day it was first seen;
-* a **revision** creates a *second* row for the same observation date with the
-  new vintage;
+* a **revision on a later day** creates a *second* row for the same observation
+  date with the new vintage;
+* a **same-day revision** - FRED republishes an observation on the day it first
+  published it - creates a *second* row under the **same** vintage, numbered by
+  the next `revision_seq`;
+* the original print is **never overwritten** in any of the three cases, so the
+  revision trail is a trail and not a rewrite;
 * an **unchanged** value is not re-written, so history is never duplicated.
 
 Every series id is validated against the official FRED catalog before use
 (`scripts/verify_series.py`).
+
+### Fallbacks and fixtures are labelled
+
+A number the hub could not observe is never presented as an observation. Every
+connector labels the source of a row, and a label that carries the `fixture`
+token is tiered `simulated` - **never** `official`:
+
+| Label | Carried by |
+|---|---|
+| `fred-fixture` | a FRED series served from the bundled fixture (no key, or `--offline`) |
+| `yahoo-fixture` | a market quote served from the bundled fixture |
+| `forexfactory-fixture` | a calendar event served from the Forex Factory fixture |
+| `investing-fixture` | a calendar event served from the Investing.com fixture |
+
+`classify_tier` reads the label, so a fallback row is `simulated` by
+construction. The freshness panel counts the observed and the fallback rows of
+each source separately, so the reader can see how much of a screen is real.
 
 > **ISM PMI is not taken from FRED.** No valid FRED id exists for the ISM
 > Manufacturing or Services PMI — `NAPMN`, `NAPM`, `NAPMNO` and `ISRATIO` were
@@ -736,6 +804,11 @@ runbook, including migration, backup, health-check and recovery procedures.
 the session briefs - the USD condition note an hour before the Tokyo and the
 New York session opens:
 
+| Task | Session |
+|---|---|
+| `EconomistHub-SessionBrief-Tokyo` | `scripts\run_session_brief.cmd tokyo` |
+| `EconomistHub-SessionBrief-Newyork` | `scripts\run_session_brief.cmd newyork` |
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\install_session_alerts_task.ps1
 ```
@@ -745,7 +818,8 @@ hour away, so the brief goes out exactly once per session. The run log is
 `data\session_alerts.log`. Remove the tasks again with `-Remove`.
 
 `scripts\install_macro_sync_task.ps1` registers the **macro refresher** -
-the FRED pull that keeps the readings on current data, every fifteen minutes:
+the FRED pull that keeps the readings on current data, every fifteen minutes,
+as the task `EconomistHub-MacroSync`:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\install_macro_sync_task.ps1
@@ -754,9 +828,9 @@ powershell -ExecutionPolicy Bypass -File scripts\install_macro_sync_task.ps1
 The run log is `data\macro_sync.log`. Remove it again with `-Remove` once
 the cloud host refreshes the same store.
 
-The **economic bot** is scheduled the same way, and it is safe on a timer
-because the deduplication decides whether an alert is warranted, not the
-schedule:
+The **economic bot** is scheduled the same way, as the task
+`EconomistHub-EconBot`, and it is safe on a timer because the deduplication
+decides whether an alert is warranted, not the schedule:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\install_econ_bot_task.ps1
@@ -768,7 +842,8 @@ python -m pipelines.econ_bot --watch     # one long-lived process, polling every
 ```
 
 The **release-alert poller** - the calendar sync that fires the webhook when
-a High-impact release publishes a new actual - is a third task:
+a High-impact release publishes a new actual - is a third task,
+`EconomistHub-CalendarPoll`:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\install_calendar_poll_task.ps1
@@ -788,7 +863,7 @@ Full reference: [`docs/economic-bot.md`](docs/economic-bot.md).
 python -m pytest tests -q
 ```
 
-**445 tests, no network access required.** They cover value parsing, the
+**500 tests, no network access required.** They cover value parsing, the
 polarity registry, the surprise engine and its advanced layer, both calendar
 connectors, cross-source de-duplication, revision detection, the USD regime
 scoring, the cross-asset module, the data-quality tiers, the migration runner,
@@ -835,7 +910,9 @@ The count above is the current one; the suite grows as the platform does.
 | Variable | Default | Meaning |
 |---|---|---|
 | `FRED_API_KEY` | – | FRED API key (required for live macro data) |
+| `FRED_BASE_URL` | `https://api.stlouisfed.org/fred` | the FRED endpoint the client reads |
 | `FRED_SERIES` | the 14 core series | comma separated series list |
+| `FRED_MACRO_SERIES` | the 14 core series | the macro layer, pulled first by `--mode macro` |
 | `FRED_ECONOMIC_SERIES` | 34 economic series | comma separated series list |
 | `FRED_FULL_HISTORY` | `false` | pull the complete history instead of the trailing window |
 | `FRED_HISTORY_LOOKBACK_DAYS` | `120` | incremental window in days |
@@ -851,13 +928,18 @@ The count above is the current one; the suite grows as the platform does.
 | `DXY_SYMBOL` … `UST10Y_SYMBOL` | see `.env.example` | market quote symbols |
 | `WEBHOOK_URL` | – | alert endpoint: n8n, Telegram, Pushover, Discord or any custom JSON endpoint (empty disables alerts) |
 | `DISCORD_WEBHOOK_URL` | – | the economic bot's own endpoint; falls back to `WEBHOOK_URL` when empty |
+| `WEBHOOK_TIMEOUT` | `10` | seconds a webhook delivery may take |
 | `WEBHOOK_ALLOWED_SCHEMES` | `https,http` | permitted webhook URL schemes |
 | `TELEGRAM_CHAT_ID` / `PUSHOVER_TOKEN` / `PUSHOVER_USER` | – | channel credentials |
 | `TARGET_CURRENCY` | `USD` | currency tracked by the hub |
 | `DEDUPE_TOLERANCE_MINUTES` | `90` | cross-source match window |
 | `HIGH_IMPACT_KEYWORDS` | CPI, NFP, FOMC, … | always-alert keywords |
-| `DATA_STALENESS_DAYS` | per series | staleness window per series |
+| `DATA_STALENESS_DAYS` | per **frequency** | staleness window per observation frequency - `daily=5, weekly=10, monthly=100, quarterly=235, annual=400`; the environment value is **merged over** the defaults, so naming one frequency never drops the others |
+| `HTTP_TIMEOUT` | `30` | seconds an HTTP request may take |
+| `HTTP_RETRIES` | `3` | retries per request, with exponential backoff |
 | `CALENDAR_POLL_SECONDS` | `60` | polling cadence |
+| `SYNC_LOOKBACK_DAYS` | `14` | how far back the calendar sync looks for events |
+| `EXPORT_PARQUET` | `true` | write the curated parquet snapshot to `CURATED_DIR` |
 | `REGIME_LOOKBACK` | `60` | observations used for z-scores |
 | `HAWKISH_THRESHOLD` / `DOVISH_THRESHOLD` | `60` / `40` | regime bias thresholds |
 | `OFFLINE_MODE` | `false` | force fixture-only operation |
