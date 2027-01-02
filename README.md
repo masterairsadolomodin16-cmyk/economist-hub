@@ -671,7 +671,7 @@ Economist Hub/
 │   ├── verify_acceptance.py    # ★ Run the 32 acceptance criteria against the live store
 │   ├── normalise_line_endings.py # ★ Normalise a file to CRLF, UTF-8 without BOM
 │   └── ...                      # and further maintenance and textbook-index scripts
-└── tests/                      # 523 pytest tests, fully offline
+└── tests/                      # 524 pytest tests, fully offline
 ```
 
 ---
@@ -895,7 +895,7 @@ Full reference: [`docs/economic-bot.md`](docs/economic-bot.md).
 python -m pytest tests -q
 ```
 
-**523 tests, no network access required.** They cover value parsing, the
+**524 tests, no network access required.** They cover value parsing, the
 polarity registry, the surprise engine and its advanced layer, both calendar
 connectors, cross-source de-duplication, revision detection, the USD regime
 scoring, the cross-asset module, the data-quality tiers, the migration runner,
