@@ -62,6 +62,15 @@ class BaseCalendarClient:
 
     # ------------------------------------------------------------------
     @property
+    def fixture_source(self) -> str:
+        """The source label of an event that came from the bundled fixture.
+
+        The live feed and the bundled fixture are different kinds of
+        evidence, so the label says which one an event carries.
+        """
+        return f"{self.name}-fixture"
+
+    @property
     def fixture_path(self) -> Path:
         return self.settings.fixtures_dir / "calendar" / f"{self.fixture_name}"
 
@@ -73,6 +82,11 @@ class BaseCalendarClient:
             LOGGER.warning("[%s] no fixture available at %s", self.name, self.fixture_path)
             return []
         events = self.parse_payload(payload)
+        # The fixture is a recorded week, not the live feed: the events say
+        # so in their own source label.
+        for event in events:
+            event.source = self.fixture_source
+            event.from_fixture = True
         LOGGER.warning(
             "[%s] live source unavailable - using the bundled fixture (%s events)",
             self.name,
