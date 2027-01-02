@@ -3,11 +3,28 @@
 from __future__ import annotations
 
 import logging
+from dataclasses import replace
 
 import pytest
 
 from connectors.base import RedactCredentials, install_credential_filter
 from connectors.market_client import MarketClient
+
+#: A Yahoo chart payload with one live quote.
+YAHOO_PAYLOAD = {
+    "chart": {
+        "result": [
+            {
+                "meta": {
+                    "regularMarketPrice": 106.248,
+                    "chartPreviousClose": 106.064,
+                    "regularMarketTime": 1798424554,
+                    "shortName": "US Dollar Index",
+                }
+            }
+        ]
+    }
+}
 
 
 class FakeHttp:
@@ -31,27 +48,47 @@ def test_market_fixture_is_used_offline(settings):
     assert {"DXY", "UST2Y", "UST10Y"} <= proxies
 
 
+def test_bundled_fixture_quotes_are_labelled_as_a_fixture(settings):
+    """The bundled rows are a recorded snapshot, not a live price."""
+    client = MarketClient(settings=settings)
+    quotes = client.fetch_quotes()
+
+    assert quotes
+    assert {quote.source for quote in quotes} == {"yahoo-fixture"}
+    assert all(quote.from_fixture for quote in quotes)
+
+
+def test_live_quotes_are_not_labelled_as_a_fixture(settings):
+    live = replace(settings, offline=False)
+    client = MarketClient(settings=live, http=FakeHttp(YAHOO_PAYLOAD))
+    quotes = client.fetch_quotes()
+
+    assert quotes
+    assert {quote.source for quote in quotes} == {"yahoo"}
+    assert not any(quote.from_fixture for quote in quotes)
+
+
+def test_proxies_without_a_fallback_value_are_reported(settings):
+    """A proxy the fixture does not cover has no value - it is named, not invented."""
+    client = MarketClient(settings=settings)
+    result = client.fetch_result()
+
+    covered = {quote.proxy_for for quote in result.quotes}
+    assert result.missing_proxies == ["USDJPY", "GBPUSD", "XAUUSD"]
+    assert result.missing_count == 3
+    assert not covered & set(result.missing_proxies)
+    assert result.from_fixture is True
+
+
 def test_yahoo_payload_is_parsed(settings):
-    payload = {
-        "chart": {
-            "result": [
-                {
-                    "meta": {
-                        "regularMarketPrice": 106.248,
-                        "chartPreviousClose": 106.064,
-                        "regularMarketTime": 1798424554,
-                        "shortName": "US Dollar Index",
-                    }
-                }
-            ]
-        }
-    }
+    payload = YAHOO_PAYLOAD
     client = MarketClient(settings=settings, http=FakeHttp(payload))
     quote = client._from_yahoo("DX-Y.NYB", "US Dollar Index (DXY)", "DXY")
     assert quote is not None
     assert quote.value == pytest.approx(106.248)
     assert quote.prev_close == pytest.approx(106.064)
     assert quote.source == "yahoo"
+    assert quote.from_fixture is False
     assert quote.as_of.endswith("Z")
 
     MarketClient.with_change(quote)
