@@ -12,7 +12,7 @@ skipped, and the bundled fixture is used when no provider answered at all.
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
@@ -23,6 +23,11 @@ LOGGER = logging.getLogger(__name__)
 
 YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
 STOOQ_CSV = "https://stooq.com/q/l/?s={symbol}&f=sd2t2ohlcv&h&e=csv"
+
+#: The label of a quote that came from the bundled offline fixture.  It says
+#: so out loud, because the fixture rows are a recorded snapshot and not a
+#: live price.
+FIXTURE_SOURCE = "yahoo-fixture"
 
 #: Stooq symbol per proxy (used only as a secondary provider).
 STOOQ_SYMBOLS = {
@@ -50,6 +55,8 @@ class MarketQuote:
     change_pct: float | None = None
     as_of: str | None = None
     source: str = "yahoo"
+    #: True when the quote was served from the bundled fixture.
+    from_fixture: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -62,7 +69,27 @@ class MarketQuote:
             "change_pct": self.change_pct,
             "as_of": self.as_of,
             "source": self.source,
+            "from_fixture": self.from_fixture,
         }
+
+
+@dataclass
+class MarketFetchResult:
+    """The outcome of one market refresh.
+
+    ``quotes`` are the quotes that were found.  ``missing_proxies`` names the
+    proxies that neither the live feed nor the bundled fixture answered: they
+    have no value, and the gap is reported rather than filled with an
+    invented number.
+    """
+
+    quotes: list[MarketQuote] = field(default_factory=list)
+    missing_proxies: list[str] = field(default_factory=list)
+    from_fixture: bool = False
+
+    @property
+    def missing_count(self) -> int:
+        return len(self.missing_proxies)
 
 
 class MarketClient:
@@ -86,9 +113,24 @@ class MarketClient:
     # ------------------------------------------------------------------
     def fetch_quotes(self) -> list[MarketQuote]:
         """Fetch every proxy, falling back provider by provider."""
+        return self.fetch_result().quotes
+
+    def fetch_result(self) -> MarketFetchResult:
+        """Fetch every proxy and report what is missing.
+
+        The bundled fixture is only used when no provider answered at all;
+        the quotes it serves are labelled as a fixture, and a proxy the
+        fixture does not cover is reported as missing instead of being
+        filled with an invented value.
+        """
         if self.offline:
             LOGGER.info("[market] offline mode - using the bundled fixtures")
-            return self._load_fixture()
+            quotes = self._load_fixture()
+            return MarketFetchResult(
+                quotes=quotes,
+                missing_proxies=self._missing_proxies(quotes),
+                from_fixture=True,
+            )
 
         quotes: list[MarketQuote] = []
         wanted = self._targets()
@@ -100,9 +142,24 @@ class MarketClient:
                 continue
             quotes.append(quote)
 
+        from_fixture = False
         if not quotes:
             quotes = self._load_fixture()
-        return quotes
+            from_fixture = True
+        return MarketFetchResult(
+            quotes=quotes,
+            missing_proxies=self._missing_proxies(quotes),
+            from_fixture=from_fixture,
+        )
+
+    def _missing_proxies(self, quotes: list[MarketQuote]) -> list[str]:
+        """The proxies that have no quote at all.
+
+        A proxy that neither the live feed nor the bundled fixture answers
+        has no value.  It is named here so the caller can report the gap.
+        """
+        covered = {quote.proxy_for for quote in quotes if quote.proxy_for}
+        return [proxy for proxy, _symbol, _name, _invert in self._targets() if proxy not in covered]
 
     # ------------------------------------------------------------------
     def _targets(self) -> list[tuple[str, str, str, bool]]:
@@ -226,7 +283,10 @@ class MarketClient:
                     change=item.get("change"),
                     change_pct=item.get("change_pct"),
                     as_of=item.get("as_of"),
-                    source=item.get("source", "fixture"),
+                    # The bundled rows are a recorded snapshot, not a live
+                    # quote: they say so in their own source label.
+                    source=FIXTURE_SOURCE,
+                    from_fixture=True,
                 )
             )
         return quotes
