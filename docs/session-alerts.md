@@ -153,7 +153,7 @@ Two tasks are registered, one per session, each running every five minutes:
 | Task | Runs |
 |---|---|
 | `EconomistHub-SessionBrief-Tokyo` | `scripts\run_session_brief.cmd tokyo` |
-| `EconomistHub-SessionBrief-NewYork` | `scripts\run_session_brief.cmd newyork` |
+| `EconomistHub-SessionBrief-Newyork` | `scripts\run_session_brief.cmd newyork` |
 
 The runner writes to `data\session_alerts.log`:
 
@@ -235,7 +235,7 @@ switch is needed.
 The last run of every scheduled task is recorded by Task Scheduler itself:
 
 ```powershell
-Get-ScheduledTaskInfo -TaskName 'EconomistHub-SessionBrief-NewYork' |
+Get-ScheduledTaskInfo -TaskName 'EconomistHub-SessionBrief-Newyork' |
     Select-Object LastRunTime, LastTaskResult
 ```
 
