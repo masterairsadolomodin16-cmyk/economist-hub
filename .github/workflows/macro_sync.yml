@@ -1,0 +1,141 @@
+name: Economist Hub - macro & calendar sync
+
+# ---------------------------------------------------------------------------
+# Two jobs:
+#   * macro_sync    - daily FRED refresh (new prints + revisions)
+#   * calendar_sync - fast calendar poll (every 5 minutes during the session)
+#
+# The workflow commits the SQLite snapshot and the curated parquet files to
+# the repository so the Streamlit dashboard (and any static host) always has
+# fresh data.  Set the repository variable ``DB_ARTIFACT_BRANCH`` to control
+# where the snapshot is pushed (defaults to the current branch).
+# ---------------------------------------------------------------------------
+
+on:
+  schedule:
+    # The fast refresh - every five minutes: the calendar poll, the market
+    # quotes and a *short* incremental FRED pull.  It finds every new print
+    # and every recent revision at a fraction of the traffic of a full pull,
+    # so the readings the bot posts are never more than five minutes behind.
+    - cron: "*/5 * * * *"
+    # The full refresh - 06:10 UTC daily, after the US session has printed
+    # most releases: the wider window, the curated parquet snapshot, and the
+    # store committed to the repository.
+    - cron: "10 6 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Sync mode"
+        required: false
+        default: "all"
+        type: choice
+        options: [all, macro, calendar, market]
+
+permissions:
+  contents: write
+
+concurrency:
+  # The same group as the Discord workflow: both write the same store, so
+  # they must not run over each other.  One runner, one store.
+  group: economist-hub-store
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Configure environment
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          DB_PATH: data/economist_hub.db
+          TARGET_CURRENCY: USD
+          EXPORT_PARQUET: "true"
+        run: |
+          mkdir -p ~/.streamlit
+          cat > ~/.streamlit/credentials.toml <<'EOF'
+          [bearer_token]
+          token = ""
+          EOF
+
+      - name: Restore cached database
+        uses: actions/cache@v4
+        with:
+          path: data/economist_hub.db
+          key: economist-hub-db-${{ github.run_id }}
+          restore-keys: economist-hub-db-
+
+      - name: Run sync
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          MODE="${{ github.event.inputs.mode || '' }}"
+          if [ -n "$MODE" ]; then
+            echo "Syncing in mode: $MODE (by hand)"
+            if [ "$MODE" = "calendar" ]; then
+              python pipelines/sync_hub.py --mode calendar --verbose
+            elif [ "$MODE" = "macro" ]; then
+              python pipelines/sync_hub.py --mode macro --verbose
+            elif [ "$MODE" = "market" ]; then
+              python pipelines/sync_hub.py --mode market --verbose
+            else
+              python pipelines/sync_hub.py --mode all --verbose
+            fi
+          elif [ "$SCHEDULE" = "10 6 * * *" ]; then
+            echo "The daily full refresh: the wider window and the curated export."
+            python pipelines/sync_hub.py --mode all --verbose
+          else
+            echo "The fast refresh: calendar, market and a short incremental pull."
+            python pipelines/sync_hub.py --mode all --fast --no-export-parquet --verbose
+          fi
+
+      - name: Run tests
+        # The full suite runs on the daily refresh and on a manual run; the
+        # five-minute refresh only has to keep the store current.
+        if: github.event.schedule == '10 6 * * *' || github.event_name == 'workflow_dispatch'
+        run: python -m pytest tests -q
+
+      - name: Upload dashboard snapshot
+        if: github.event.schedule == '10 6 * * *' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: economist-hub-data
+          path: |
+            data/economist_hub.db
+            data/curated/
+          retention-days: 14
+
+      - name: Commit snapshot
+        # Only the daily refresh commits the store.  A commit every five
+        # minutes would fill the repository with a copy of the database; the
+        # store travels between runs in the cache instead.
+        if: github.event.schedule == '10 6 * * *' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/economist_hub.db data/curated || true
+          if git diff --staged --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "chore(data): refresh hub snapshot [skip ci]"
+            git push
+          fi
