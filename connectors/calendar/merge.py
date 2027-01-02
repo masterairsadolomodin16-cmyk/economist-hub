@@ -47,8 +47,16 @@ SYNONYMS: dict[str, str] = {
     "fomc rate decision": "fed interest rate",
 }
 
-#: Source preference when two sources describe the same event.
-SOURCE_PRIORITY: dict[str, int] = {"forexfactory": 3, "investing": 2, "unknown": 1}
+#: Source preference when two sources describe the same event.  A live feed
+#: outranks the bundled fixture of the same provider, and the relative order
+#: of the providers is unchanged.
+SOURCE_PRIORITY: dict[str, int] = {
+    "forexfactory": 4,
+    "forexfactory-fixture": 3,
+    "investing": 2,
+    "investing-fixture": 1,
+    "unknown": 0,
+}
 
 
 @dataclass
