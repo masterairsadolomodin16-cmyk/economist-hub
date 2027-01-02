@@ -920,6 +920,22 @@ class Database:
         ).fetchone()
         return int(row["c"]) if row else 0
 
+    def last_event_id_with_prefix(self, prefix: str) -> str | None:
+        """The newest delivered key that starts with ``prefix``.
+
+        The catch-up report uses it to find out what it has already told the
+        reader about, so the same outage is never reported twice.
+        """
+        rows = self.conn.execute(
+            "SELECT event_id FROM webhook_log "
+            "WHERE status IN ('sent', 'ok', 'success', 'delivered') "
+            "AND event_id LIKE ? ORDER BY created_at DESC, rowid DESC LIMIT 1",
+            (f"{prefix}%",),
+        ).fetchall()
+        if rows and rows[0]["event_id"]:
+            return str(rows[0]["event_id"])
+        return None
+
     def service_start(self) -> str | None:
         """When the platform first recorded anything.
 
