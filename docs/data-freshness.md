@@ -83,6 +83,54 @@ fingerprint the screen compares against.
 **Every payload** carries `freshness` as well, so the Discord briefs and the
 printed document can be checked the same way.
 
+### 3.1 The stamp comes from a run that *finished*
+
+The stamp of a source is the `finished_at` of the newest run of that mode
+that **finished**.  A run that started and never finished says nothing about
+the freshness of the data - it only says the **host** died in the middle of
+the pull - so it is deliberately not the stamp.  A combined run (`--mode all`)
+covers every source and is the stamp for a source that has no run of its own;
+the market stamp is the later of the market run and the last quote refresh,
+because the economic bot refreshes the market inside its own cycle.
+
+The freshness payload carries three things per source, and they are not the
+same thing:
+
+| Field | What it is |
+|---|---|
+| `refreshed_at` | when the source was last refreshed - the newest run that **finished** |
+| `last_run_status` | the status of that finished run (`ok`, `error`, …) |
+| `run_state` | the status of the **newest** run of that mode, finished or not - `running` when a run is in flight or was cut short |
+
+### 3.2 The unfinished runs
+
+`unfinished_runs` counts the runs that started and never finished.  These are
+evidence about the **host**, not about the data: each one is a pull the host
+was switched off in the middle of.  The count is reported in the freshness
+payload, and it is the continuity record - not the freshness stamp - that
+says what the interruption means.
+
+Full reference: [`continuity.md`](continuity.md).
+
+### 3.3 The provenance disclosure
+
+Every source carries a **provenance** block that counts its rows by label and
+splits them into **observed** and **fallback**:
+
+```json
+"provenance": {
+  "observed": 133360,
+  "fallback": 0,
+  "labels": { "fred": 133360 }
+}
+```
+
+A label that carries the `fixture`, `offline`, `simulat`, `sample` or `demo`
+token counts as **fallback**; every other label counts as **observed**.  This
+is how a reader tells, in one line, how much of a screen is a stored example
+rather than an observation - and a fallback row is tiered `simulated`, never
+`official` (see [`data-sources.md`](data-sources.md) §7.1).
+
 ---
 
 ## 4. The fingerprint
@@ -101,9 +149,9 @@ events on the screen.
 
 The macro part counts the prints and the revisions the syncs have recorded,
 rather than digesting the observation table: a revision published on the same
-day as the print it corrects replaces the row in place, so the stored dates
-and the count of observations would not show that a number moved. The digest
-is cheap enough to run on every request.
+day as the print it corrects is kept as a second row under the same vintage,
+so the stored dates and the count of observations would not show that a number
+moved. The digest is cheap enough to run on every request.
 
 ---
 
@@ -136,7 +184,9 @@ one concurrency group, because they write the same store.
   models** are *model estimates* over the stored observations, recomputed
   when they are asked for. They are not official history, and the screen
   says so where it matters.
-- A **revision** is stored as a new vintage beside the old one, so the
-  store keeps the trail; the newest vintage is the one the readings use.
+- A **revision** is stored as an additional row beside the old one - a new
+  vintage when it arrived on a later day, the next `revision_seq` under the
+  same vintage when it arrived on the same day - so the store keeps the
+  trail; the newest vintage is the one the readings use.
 - The **parquet snapshot** in `data/curated` is written by the full refresh,
   not by the fast one.
