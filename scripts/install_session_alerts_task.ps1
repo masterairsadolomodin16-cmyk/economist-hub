@@ -6,7 +6,7 @@
 # Two tasks are registered, one per session:
 #
 #   EconomistHub-SessionBrief-Tokyo     -> run_session_brief.cmd tokyo
-#   EconomistHub-SessionBrief-NewYork  -> run_session_brief.cmd newyork
+#   EconomistHub-SessionBrief-Newyork   -> run_session_brief.cmd newyork
 #
 # Each task runs every five minutes.  The brief itself decides whether it is
 # due: it only goes out an hour before the session opens (and for half an hour
@@ -28,10 +28,14 @@ $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
 $runner = Join-Path $PSScriptRoot "run_session_brief.cmd"
+$shim = Join-Path $PSScriptRoot "hidden_run_session_brief.vbs"
 $python = Join-Path $root ".venv\Scripts\python.exe"
 
 if (-not (Test-Path -LiteralPath $runner)) {
     throw "The runner script is missing: $runner"
+}
+if (-not (Test-Path -LiteralPath $shim)) {
+    throw "The hidden launcher is missing: $shim"
 }
 if (-not (Test-Path -LiteralPath $python)) {
     throw "The virtual environment is missing: $python"
@@ -56,7 +60,13 @@ if ($Remove) {
 
 foreach ($session in $sessions) {
     $name = "$TaskPrefix-$($session.Substring(0,1).ToUpper() + $session.Substring(1))"
-    $action = New-ScheduledTaskAction -Execute $runner -Argument $session
+    # The task runs the hidden launcher, which starts the batch file with no
+    # window: a scheduled cmd.exe would flash a black console on the desktop
+    # every five minutes.  The session name travels with the task.
+    $action = New-ScheduledTaskAction `
+        -Execute "wscript.exe" `
+        -Argument "//nologo `"$shim`" $session" `
+        -WorkingDirectory $root
     $trigger = New-ScheduledTaskTrigger `
         -Once `
         -At (Get-Date).AddMinutes(1) `
