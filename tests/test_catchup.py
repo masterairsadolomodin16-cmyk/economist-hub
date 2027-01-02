@@ -359,3 +359,17 @@ def test_a_dry_run_shows_the_digest_without_sending_it(seeded_db, settings, noti
 def test_the_preview_holds_the_digest_without_a_channel(seeded_db, settings):
     """With nothing missed there is nothing to preview."""
     assert _catch_up_preview(seeded_db, settings, now=NOW) is None
+
+
+def test_the_dry_run_cli_prints_the_digest_first(monkeypatch, capsys, seeded_db, settings):
+    """The dry run must read exactly as the cycle would send it."""
+    from pipelines import econ_bot
+
+    _channel(seeded_db)
+    monkeypatch.setattr(econ_bot, "get_settings", lambda: settings)
+
+    assert econ_bot.main(["--dry-run"]) == 0
+
+    printed = capsys.readouterr().out
+    assert "Catch-up:" in printed
+    assert printed.index("Catch-up:") < printed.index("USD scenario update")
