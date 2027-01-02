@@ -216,6 +216,104 @@ def test_the_summary_route_carries_the_freshness(db: Database, settings):
 
 
 # ---------------------------------------------------------------------------
+# The stamp comes from a run that finished
+# ---------------------------------------------------------------------------
+def test_the_stamp_comes_from_the_newest_finished_run(db: Database):
+    """A run that never finished says nothing about how fresh the data is.
+
+    The host died in the middle of that pull: the newest *finished* run is
+    the one that tells the reader when the evidence last moved.
+    """
+    _finish_run(db, "macro")
+    finished_stamp = db.freshness()["macro"]["last_run"]
+    assert finished_stamp
+
+    db.start_sync_run("macro")  # a run that never finishes
+
+    fresh = db.freshness()
+
+    assert fresh["macro"]["last_run"] == finished_stamp
+    assert fresh["macro"]["last_run_status"] == "ok"
+    assert fresh["macro"]["run_state"] == "running"
+
+
+def test_a_run_that_never_finished_is_counted(db: Database):
+    _finish_run(db, "macro")
+    db.start_sync_run("macro")
+    db.start_sync_run("macro")
+
+    fresh = db.freshness()
+
+    assert fresh["unfinished_runs"] == 2
+    assert db.unfinished_run_count() == 2
+
+
+def test_a_run_that_never_finished_is_stuck_not_running(db: Database):
+    """A refresh that has been going for half an hour is not working.
+
+    It is a refresh whose host died in the middle of it, and the reader is
+    told the difference.
+    """
+    db.conn.execute(
+        "INSERT INTO sync_runs (mode, started_at, status) VALUES ('macro', ?, 'running')",
+        ("2020-01-01T00:00:00Z",),
+    )
+    db.conn.commit()
+
+    fresh = db.freshness()
+
+    assert fresh["macro"]["run_state"] == "stuck"
+
+
+def test_a_run_that_is_working_is_running(db: Database):
+    db.start_sync_run("macro")
+
+    fresh = db.freshness()
+
+    assert fresh["macro"]["run_state"] == "running"
+
+
+def test_the_api_reports_the_unfinished_runs(db: Database, settings):
+    db.start_sync_run("macro")
+
+    payload = api.freshness(db, settings)
+
+    assert payload["unfinished_runs"] == 1
+
+
+# ---------------------------------------------------------------------------
+# The provenance
+# ---------------------------------------------------------------------------
+def test_the_provenance_counts_the_rows_of_every_source(db: Database):
+    db.upsert_macro_observations(
+        "UNRATE", [{"obs_date": "2026-12-01", "value": 4.2}], source="fred"
+    )
+    db.upsert_macro_observations(
+        "GDP", [{"obs_date": "2026-12-01", "value": 100.0}], source="fred-fixture"
+    )
+
+    fresh = db.freshness()
+
+    assert fresh["provenance"]["macro"]["fred"] == 1
+    assert fresh["provenance"]["macro"]["fred-fixture"] == 1
+
+
+def test_the_api_tells_an_observed_row_from_a_fallback(db: Database, settings):
+    db.upsert_macro_observations(
+        "UNRATE", [{"obs_date": "2026-12-01", "value": 4.2}], source="fred"
+    )
+    db.upsert_macro_observations(
+        "GDP", [{"obs_date": "2026-12-01", "value": 100.0}], source="fred-fixture"
+    )
+
+    payload = api.freshness(db, settings)
+
+    macro = next(source for source in payload["sources"] if source["key"] == "macro")
+    assert macro["provenance"]["observed"] == 1
+    assert macro["provenance"]["fallback"] == 1
+
+
+# ---------------------------------------------------------------------------
 # The fast refresh
 # ---------------------------------------------------------------------------
 def test_the_fast_run_uses_the_short_window(settings):
