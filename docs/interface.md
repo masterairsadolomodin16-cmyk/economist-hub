@@ -102,7 +102,7 @@ assessment without a page reload.
 | 4 | **Annual Regime 2018–2026** | The year-by-year panel: the growth decomposition, the output gap, the regime of each year, what the fundamentals explained against what the market did, and the fitted transmission to the dollar and to gold with its sub-period divergence. |
 | 5 | **Release Calendar** | The releases that have landed against expectations, and the ones that are due. |
 | 6 | **Historical Research** | The stored series and their history: a chart picker and the six horizons. |
-| 7 | **Data Health** | The state of the stored evidence: how fresh each source is, the system status, the stale, missing and revised series, and every stored series in one table. |
+| 7 | **Data Health** | The state of the stored evidence: how fresh each source is, the system status, the stale, missing and revised series, every stored series in one table, and the continuity record - what the hub delivered, what it missed and where the refreshes stopped. |
 | 8 | **Reference Library** | The textbooks, the observe-compare-conclude discipline and the frameworks with their citations. |
 
 The Decision Terminal is the **first** view, and the application opens on it.
@@ -165,7 +165,8 @@ computes no reading of its own.
 | `GET /api/charts` | The catalogue of research charts. |
 | `GET /api/chart/<key>?horizon=` | One chart, as the terminal's own Plotly figure - the same figure the printed document carries. |
 | `GET /api/calendar` | The releases that have landed and the ones that are due. |
-| `GET /api/data-health` | The state of the stored evidence: the system status, the series, the stale, missing and revised counts and the notes. |
+| `GET /api/data-health` | The state of the stored evidence: the system status, the series, the stale, missing and revised counts, the freshness evidence, the continuity record and the notes. |
+| `GET /api/continuity` | The continuity record: what the hub delivered, what it missed, and where the refreshes stopped. |
 | `GET /api/annual-regime` | The 2018-2026 annual panel: every year classified, the metrics it was classified on, what the fitted transmission explains against what the market did, and the models with their sub-periods. |
 | `GET /api/reference` | The reference library: the textbooks, the discipline and every framework with its citations. |
 | `GET /api/decision/pdf` | The printable decision terminal, as a PDF attachment. |
@@ -177,6 +178,31 @@ request that climbs out of the asset roots is refused with a 404.
 The front end memoises a payload for the life of the session
 (`web/js/api.js`), and the research chart asks for a fresh one so that
 changing the window really redraws the figure.
+
+#### The continuity payload
+
+`GET /api/continuity` answers with what the hub delivered and what it could
+not.  It is read from the delivery log and the refresh record, never
+estimated:
+
+| Field | Meaning |
+|---|---|
+| `checked_at` | when the record was taken (UTC) |
+| `window_days` | how many days of session slots the record covers (14 by default) |
+| `service_start` | when the platform first recorded anything |
+| `channel_start` | when the platform first tried to reach the reader |
+| `verdict` | `continuous` when nothing was missed and no gap opened, `interrupted` otherwise |
+| `delivered` / `missed` / `pending` | the session slots, in total |
+| `coverage` | delivered ÷ (delivered + missed), as a fraction |
+| `unfinished_runs` | refresh runs that started and never finished |
+| `sessions` | one entry per session: `session`, `label`, `timezone`, the `slots` (`due_at`, `status`, `event_id`) and the per-session `delivered` / `missed` / `pending` / `coverage` |
+| `gaps` | up to ten refresh gaps: `mode`, `minutes`, `from`, `to` |
+| `notes` | the plain-language reading of the record |
+
+The same record rides along in the `GET /api/data-health` payload, under
+`continuity`, and it is rendered in the **Data Health** view.
+
+Full reference: [`continuity.md`](continuity.md).
 
 ### 1.9 The charts are the terminal's own
 
