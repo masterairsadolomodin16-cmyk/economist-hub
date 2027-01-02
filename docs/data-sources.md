@@ -84,6 +84,15 @@ replaced by a similar series**.
 | `DPRIME` | Bank Prime Loan Rate | % | Daily | Credit conditions |
 | `A191RL1Q225SBEA` | Real GDP % change | % | Quarterly | Growth momentum |
 
+### The frequency column is the observation frequency
+
+The frequency column is what **FRED dates the observations with**, which is
+not always what the series is *released* at.  Two series are dated daily but
+released weekly - `DTWEXBGS` (the H.10 exchange rates) and `DPRIME` (the bank
+prime loan rate) - and the hub judges them against the **weekly** staleness
+window, because `config.py::PUBLICATION_CADENCE_OVERRIDES` states the real
+release cadence.  See [`system-health.md`](system-health.md) §2.1.
+
 ### ISM PMI - a deliberate exclusion
 
 `ISM Manufacturing PMI` and `ISM Services PMI` are **not** available on FRED
@@ -127,8 +136,9 @@ stale market feeds" with their last observation date.
 
 The quotes are the *now*; the annual regime panel needs the *path*.  The
 `market_history` table holds the daily closes for the dollar index and for
-gold, keyed by `(symbol, proxy_for, obs_date)` with the close and its source.
-It is backfilled with `--mode history --history-years N` and refreshed in a
+gold, keyed by **(symbol, obs_date)** - the proxy name and the close travel
+with the row, and the source column records where the close came from.  It is
+backfilled with `--mode history --history-years N` and refreshed in a
 trailing window afterwards; it is deliberately **not** part of `--mode all`,
 so a routine run never pulls years of history.
 
@@ -155,12 +165,22 @@ reading carries the stamp of the source it came from - see
 
 ## 6. Revision handling
 
-`macro_series` is keyed by `(series_id, obs_date, vintage_date)`.
+`macro_series` is keyed by `(series_id, obs_date, vintage_date, revision_seq)`.
 
 * A first observation is stored with the vintage of the day it was seen.
-* A changed value is stored as an **additional** row with a new vintage - the
-  original estimate is never overwritten.
+* A value that changes on a **later day** is stored as an **additional** row
+  with a new vintage - the original estimate is never overwritten.
+* A value that changes on the **same day** it was first published - FRED does
+  republish an observation on the day it first published it - is stored as an
+  **additional** row under the **same** vintage, numbered by the next
+  `revision_seq`. The original print survives.
 * An unchanged value is not rewritten, so daily runs do not duplicate history.
+
+The original print is never overwritten in any of the three cases: the
+revision trail is a trail, not a rewrite. `db/migrations/004_macro_revision_seq.sql`
+is the migration that made the same-day case possible, and
+`db/database.py::upsert_macro_observations` is the code that decides which of
+the two paths a print takes.
 
 Routine syncs pull a trailing window (`FRED_HISTORY_LOOKBACK_DAYS`, default
 120) to stay fast.  A complete revision audit requires
@@ -173,3 +193,25 @@ observation against the stored vintages.
 in `data/fixtures/`.  Fixture-sourced values are tiered `simulated` and the
 terminal labels them accordingly, so a demo run can never be mistaken for a
 live reading.
+
+### 7.1 The fallback labels
+
+A fallback row carries the name of the bundle it came from, so a reader can
+tell an observed value from a stored example of one:
+
+| Label | Carried by |
+|---|---|
+| `fred-fixture` | a FRED series served from the bundled fixture (no key, or `--offline`) |
+| `yahoo-fixture` | a market quote served from the bundled fixture |
+| `forexfactory-fixture` | a calendar event served from the Forex Factory fixture |
+| `investing-fixture` | a calendar event served from the Investing.com fixture |
+
+Every label carries the `fixture` token, and `classify_tier` reads that
+token: **a fallback row is tiered `simulated` and is never tiered
+`official`**.  The freshness panel counts the observed rows and the fallback
+rows of each source separately, so the reader can see how much of a screen is
+real.
+
+The bundled fixtures cover **43 of the 48 tracked FRED series**; the five
+without one (`GDP`, `FYFSGDA188S`, `GPDIC1`, `PAYEMS`, `RKNANPUSA666NRUG`)
+need an API key.  Without one the hub runs on the fixture subset and says so.
