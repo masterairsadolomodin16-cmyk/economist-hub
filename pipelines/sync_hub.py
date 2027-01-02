@@ -63,7 +63,12 @@ from connectors.calendar import (  # noqa: E402
     merge_events,
 )
 from connectors.base import install_credential_filter  # noqa: E402
+from connectors.fred_client import (  # noqa: E402
+    FIXTURE_SOURCE as FRED_FIXTURE_SOURCE,
+)
+from connectors.fred_client import SOURCE as FRED_SOURCE  # noqa: E402
 from connectors.fred_client import FetchedSeries, FredClient  # noqa: E402
+from connectors.fred_client import series_source as fred_series_source  # noqa: E402
 from connectors.market_client import MarketClient  # noqa: E402
 from connectors.market_history import MarketHistoryClient  # noqa: E402
 from db.database import Database  # noqa: E402
@@ -138,6 +143,54 @@ def _now() -> str:
 # ---------------------------------------------------------------------------
 # Macro layer
 # ---------------------------------------------------------------------------
+def _series_source(
+    client: Any,
+    observations: Sequence[dict[str, Any]],
+    *,
+    declared: str = FRED_SOURCE,
+    declared_fixture: bool = False,
+) -> str:
+    """The source label stored for a fetched series.
+
+    The label has to tell the truth about where the numbers came from: a
+    series served from the bundled fixture is stored as ``fred-fixture``, a
+    live pull as ``fred``.  The client marks the observations it took from
+    the fixture, so a per-series fallback (no API key, an offline run) is
+    disclosed even when the client as a whole is live.
+    """
+    if declared_fixture:
+        return FRED_FIXTURE_SOURCE
+    return fred_series_source(
+        observations,
+        offline=bool(getattr(client, "offline", False)),
+        configured=bool(getattr(client, "configured", True)),
+        default=declared or FRED_SOURCE,
+    )
+
+
+def _normalise_fetched(client: Any, fetched: Sequence[Any]) -> list[FetchedSeries]:
+    """Rebuild the fetched series with a source label that tells the truth."""
+    results: list[FetchedSeries] = []
+    for series in fetched:
+        observations = list(getattr(series, "observations", []) or [])
+        source = _series_source(
+            client,
+            observations,
+            declared=str(getattr(series, "source", "") or FRED_SOURCE),
+            declared_fixture=bool(getattr(series, "from_fixture", False)),
+        )
+        results.append(
+            FetchedSeries(
+                series_id=series.series_id,
+                observations=observations,
+                meta=getattr(series, "meta", {}) or {},
+                source=source,
+                from_fixture=source == FRED_FIXTURE_SOURCE,
+            )
+        )
+    return results
+
+
 def _fetch_series(
     client: Any,
     series_ids: Sequence[str],
@@ -155,14 +208,14 @@ def _fetch_series(
     observations_api = getattr(client, "observations", None)
     meta_api = getattr(client, "series_info", None)
     if not callable(observations_api) or not callable(meta_api):
-        return list(client.fetch_many(series_ids))
+        return _normalise_fetched(client, list(client.fetch_many(series_ids)))
 
     try:
         parameters = inspect.signature(observations_api).parameters
     except (TypeError, ValueError):  # pragma: no cover - builtins only
         parameters = {}
     if "observation_start" not in parameters:
-        return list(client.fetch_many(series_ids))
+        return _normalise_fetched(client, list(client.fetch_many(series_ids)))
 
     results: list[Any] = []
     for series_id in series_ids:
@@ -181,13 +234,14 @@ def _fetch_series(
                 series_id,
             )
             continue
+        source = _series_source(client, observations)
         results.append(
             FetchedSeries(
                 series_id=series_id,
                 observations=list(observations),
                 meta=meta,
-                source="fred",
-                from_fixture=bool(getattr(client, "offline", False)),
+                source=source,
+                from_fixture=source == FRED_FIXTURE_SOURCE,
             )
         )
     return results
@@ -327,6 +381,19 @@ def sync_macro(
 # ---------------------------------------------------------------------------
 # Market proxy layer
 # ---------------------------------------------------------------------------
+def _fetch_market_quotes(client: Any) -> tuple[list[Any], list[str]]:
+    """Fetch the market quotes and the proxies that have no value at all.
+
+    A proxy that neither the live feed nor the bundled fixture answers is
+    reported, never invented.
+    """
+    fetch_result = getattr(client, "fetch_result", None)
+    if callable(fetch_result):
+        result = fetch_result()
+        return list(result.quotes), list(result.missing_proxies)
+    return list(client.fetch_quotes()), []
+
+
 def sync_market(
     db: Database,
     settings: Settings,
@@ -339,13 +406,14 @@ def sync_market(
 
     started = time.perf_counter()
     try:
-        quotes = client.fetch_quotes()
+        quotes, missing_proxies = _fetch_market_quotes(client)
         status = "ok"
         message = f"{len(quotes)} quotes"
         retries = 0
     except Exception as exc:  # noqa: BLE001 - a failing feed must not stop the run
         LOGGER.exception("Market sync failed")
-        quotes, status, message = [], "error", str(exc)
+        quotes, missing_proxies = [], []
+        status, message = "error", str(exc)
         retries = int(settings.http_retries)
     duration_ms = (time.perf_counter() - started) * 1000.0
 
@@ -353,6 +421,17 @@ def sync_market(
         MarketClient.with_change(quote)
     db.upsert_market_quotes([q.to_dict() for q in quotes])
     report.notes.append(f"Market quotes refreshed: {len(quotes)}")
+
+    fixture_quotes = [q for q in quotes if bool(getattr(q, "from_fixture", False))]
+    if fixture_quotes:
+        report.notes.append(
+            f"{len(fixture_quotes)} quote(s) came from the bundled fixture, not from a live feed"
+        )
+    if missing_proxies:
+        report.notes.append(
+            f"{len(missing_proxies)} market proxies have no value "
+            f"(no live quote, no bundled fixture): {', '.join(missing_proxies)}"
+        )
 
     db.log_system_event(
         "market",
