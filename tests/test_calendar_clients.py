@@ -10,6 +10,32 @@ from connectors.calendar.forexfactory_client import ForexFactoryClient
 from connectors.calendar.investing_client import InvestingClient
 
 
+class FakeFeedHttp:
+    """Serves one live calendar feed payload."""
+
+    def __init__(self, payload):
+        self.payload = payload
+
+    def get_json(self, url, params=None, headers=None):
+        return self.payload
+
+    def get_text(self, url, params=None, headers=None):
+        return None
+
+
+LIVE_FEED = [
+    {
+        "title": "Core CPI m/m",
+        "country": "USD",
+        "date": "2026-12-10T08:30:00-05:00",
+        "impact": "high",
+        "actual": "0.4",
+        "forecast": "0.3",
+        "previous": "0.2",
+    }
+]
+
+
 def test_forexfactory_fixture_is_parsed(settings):
     client = ForexFactoryClient(settings=settings)
     events = client.fetch_events()
@@ -104,3 +130,35 @@ def test_investing_html_scraping():
 def test_investing_html_failure_is_not_fatal():
     client = InvestingClient.__new__(InvestingClient)
     assert client.parse_html("<html><body>blocked</body></html>") == []
+
+
+# ---------------------------------------------------------------------------
+# Provenance: the fixture must not look like the live feed
+# ---------------------------------------------------------------------------
+def test_forexfactory_fixture_events_are_labelled_as_a_fixture(settings):
+    client = ForexFactoryClient(settings=settings)
+    events = client.fetch_events()
+
+    assert events, "the bundled Forex Factory fixture must produce events"
+    assert {event.source for event in events} == {"forexfactory-fixture"}
+    assert all(event.from_fixture for event in events)
+
+
+def test_investing_fixture_events_are_labelled_as_a_fixture(settings):
+    client = InvestingClient(settings=settings)
+    events = client.fetch_events()
+
+    assert events
+    assert {event.source for event in events} == {"investing-fixture"}
+    assert all(event.from_fixture for event in events)
+
+
+def test_live_calendar_events_are_not_labelled_as_a_fixture(settings):
+    live = replace(settings, offline=False)
+    client = ForexFactoryClient(settings=live, http=FakeFeedHttp(LIVE_FEED))
+    events = client.fetch_events()
+
+    assert len(events) == 1
+    assert events[0].source == "forexfactory"
+    assert events[0].from_fixture is False
+    assert events[0].actual == pytest.approx(0.4)
