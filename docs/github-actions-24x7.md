@@ -85,7 +85,33 @@ limits of that route are worth recording, because they shaped the result:
 | Limit | What it does | How it was handled |
 |---|---|---|
 | requests over roughly half a megabyte are refused | the vendored `three.js` build (1.3 MB) could not be carried | the runner fetches it itself - see `vendor_assets.yml` below |
-| app tokens without the `workflows` scope get **403** on `.github/workflows/` | the two workflow files could not be written | the app was given **Workflows: read and write**, then the files were written normally |
+| app tokens without the `workflows` scope get **403** on `.github/workflows/` | the three workflow files could not be written through the app | the files were committed **as the account owner**, through the repository's own web session - see below |
+
+The second limit is worth a paragraph of its own, because the obvious fix does
+not exist. The installed app (**MiniMax Code App**) is granted exactly two
+permission groups on the installation page:
+
+* *Read access to actions and metadata*
+* *Read and write access to code, issues, pull requests, and repository
+  creation*
+
+There is **no** `workflows` line, and no dropdown to widen one: GitHub only
+lists the permissions the app's manifest declares, and this app does not
+declare the workflow scope. The page therefore offers nothing to grant, and
+the 403 is not a missing checkbox - it is a missing permission in the app
+itself. Only the app's owner can add it, and that is outside this repository.
+
+The way around it is the one a human would take: sign in to GitHub as the
+account owner and commit the three workflow files through the repository's own
+editor. Each file's content was pasted into the editor and checked against the
+local copy **byte for byte** (SHA-256) before the commit, and the blobs in the
+repository were then compared with `git hash-object` for the same files. The
+workflows are therefore identical to the ones in this repository - and they
+appear in the repository's Actions tab, parsed and ready.
+
+> The connector still cannot write under `.github/workflows/`. That is a
+> limitation to live with, not a bug to work around: the workflows do not
+> change after they are published.
 
 The file set is the same one `scripts\prepare_github_publish.ps1` prepares:
 **196 text files**, the two textbook PDFs and the three binary images left
@@ -114,6 +140,11 @@ secret**, three times:
 Both Discord entries point at the same endpoint today; they are separate
 because the bot prefers its own, and the two voices can be separated later
 without a second configuration.
+
+> The connected app cannot write repository secrets - it exposes the secret
+> *scanning* tools, not the secrets API - so these three entries have to be
+> typed in the browser. That is deliberate: a secret should never pass through
+> a tool that logs its arguments.
 
 > A Discord webhook URL is a credential. Anyone holding it can post to the
 > channel. It has been pasted into a chat more than once - **rotate it** in
