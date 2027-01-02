@@ -27,10 +27,14 @@ $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
 $runner = Join-Path $PSScriptRoot "run_calendar_poll.cmd"
+$shim = Join-Path $PSScriptRoot "hidden_run_calendar_poll.vbs"
 $python = Join-Path $root ".venv\Scripts\python.exe"
 
 if (-not (Test-Path -LiteralPath $runner)) {
     throw "The runner script is missing: $runner"
+}
+if (-not (Test-Path -LiteralPath $shim)) {
+    throw "The hidden launcher is missing: $shim"
 }
 if (-not (Test-Path -LiteralPath $python)) {
     throw "The virtual environment is missing: $python"
@@ -48,7 +52,13 @@ if ($Remove) {
     exit 0
 }
 
-$action = New-ScheduledTaskAction -Execute $runner
+# The task runs the hidden launcher, which starts the batch file with no
+# window: a scheduled cmd.exe would flash a black console on the desktop
+# every five minutes.
+$action = New-ScheduledTaskAction `
+    -Execute "wscript.exe" `
+    -Argument "//nologo `"$shim`"" `
+    -WorkingDirectory $root
 $trigger = New-ScheduledTaskTrigger `
     -Once `
     -At (Get-Date).AddMinutes(1) `
