@@ -17,6 +17,8 @@ The shapes are deliberately small and flat:
   browser by the same engine that prints it.
 * ``/api/calendar`` - the release calendar.
 * ``/api/data-health`` - the state of the stored evidence.
+* ``/api/continuity`` - the continuity record: what the hub delivered, what
+  it missed, and where the refreshes stopped.
 * ``/api/annual-regime`` - the 2018-2026 annual panel: the growth
   decomposition, the regime of each year and the fitted transmission to the
   dollar and to gold.
@@ -32,6 +34,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 from analytics import charts
+from analytics.continuity import continuity as continuity_record
 from analytics.data_quality import assess_data_quality
 from analytics.decision_report import build_decision_terminal, render_decision_pdf
 from analytics.economic_condition import analyze_economy, report_score
@@ -46,6 +49,54 @@ LOGGER = logging.getLogger(__name__)
 
 #: The horizons the terminal offers, as the charts offer them.
 HORIZONS = ("3M", "6M", "1Y", "3Y", "5Y", "MAX")
+
+
+#: The source labels that mean "this number is simulated, not observed".
+#:
+#: A fallback row carries the name of the bundle it came from, so the reader
+#: can tell an observed value from a stored example of one.
+FALLBACK_MARKERS = ("fixture", "offline", "simulat", "sample", "demo")
+
+
+def _is_fallback(label: str) -> bool:
+    """Whether a source label marks simulated rather than observed data."""
+    text = str(label or "").lower()
+    return any(marker in text for marker in FALLBACK_MARKERS)
+
+
+def _provenance(provenance: dict[str, Any], key: str) -> dict[str, Any]:
+    """How many rows of one source are observed and how many are fallback."""
+    counts = provenance.get(key) or {}
+    observed = 0
+    fallback = 0
+    for label, number in counts.items():
+        if _is_fallback(label):
+            fallback += int(number)
+        else:
+            observed += int(number)
+    return {
+        "observed": observed,
+        "fallback": fallback,
+        "labels": {str(label): int(number) for label, number in counts.items()},
+    }
+
+
+def _market_detail(market: dict[str, Any]) -> str:
+    """What the market line says about the market.
+
+    The data the readings use is as of the latest daily close.  The quotes
+    carry their own trade stamps, and one of them can be older than the close
+    - Yahoo reports the last *trade* of a futures contract, which is not
+    always the last bar it draws.  That is stated rather than hidden.
+    """
+    quotes = market.get("quotes") or []
+    detail = (
+        f"latest close {market.get('newest_close') or '—'}; {len(quotes)} quotes"
+    )
+    oldest = market.get("oldest_quote_as_of") or ""
+    if oldest and oldest[:10] < str(market.get("newest_close") or "")[:10]:
+        detail += f"; oldest quote stamp {oldest}"
+    return detail
 
 
 # ---------------------------------------------------------------------------
@@ -68,9 +119,14 @@ def freshness(db: Database, settings: Settings) -> dict[str, Any]:
     macro = data.get("macro") or {}
     market = data.get("market") or {}
     calendar = data.get("calendar") or {}
+    provenance = data.get("provenance") or {}
+    macro_provenance = _provenance(provenance, "macro")
+    market_provenance = _provenance(provenance, "market")
+    calendar_provenance = _provenance(provenance, "calendar")
     return {
         "checked_at": data.get("checked_at") or "",
         "fingerprint": data.get("fingerprint") or "",
+        "unfinished_runs": int(data.get("unfinished_runs") or 0),
         "sources": [
             {
                 "key": "macro",
@@ -83,6 +139,7 @@ def freshness(db: Database, settings: Settings) -> dict[str, Any]:
                     f"{macro.get('observations') or 0} observations "
                     f"across {macro.get('series') or 0} series"
                 ),
+                "provenance": macro_provenance,
             },
             {
                 "key": "market",
@@ -90,11 +147,9 @@ def freshness(db: Database, settings: Settings) -> dict[str, Any]:
                 "short": "Market",
                 "refreshed_at": market.get("last_run") or "",
                 "status": market.get("last_run_status") or "",
-                "as_of": market.get("oldest_quote_as_of") or "",
-                "detail": (
-                    f"latest close {market.get('newest_close') or '—'}; "
-                    f"{len(market.get('quotes') or [])} quotes"
-                ),
+                "as_of": market.get("newest_close") or "",
+                "detail": _market_detail(market),
+                "provenance": market_provenance,
             },
             {
                 "key": "calendar",
@@ -107,12 +162,27 @@ def freshness(db: Database, settings: Settings) -> dict[str, Any]:
                     f"{calendar.get('upcoming') or 0} of "
                     f"{calendar.get('events') or 0} events still to come"
                 ),
+                "provenance": calendar_provenance,
             },
         ],
         "macro": macro,
         "market": market,
         "calendar": calendar,
     }
+
+
+# ---------------------------------------------------------------------------
+# The continuity record
+# ---------------------------------------------------------------------------
+def continuity(db: Database, settings: Settings) -> dict[str, Any]:
+    """What the hub delivered, what it missed, and where the refreshes stopped.
+
+    The record is read from the delivery log and the refresh record - the
+    same evidence the rest of the terminal is built on.  It never estimates:
+    a slot counts as delivered when the log holds it, and as missed when the
+    log does not and the window has closed.
+    """
+    return continuity_record(db, settings)
 
 
 # ---------------------------------------------------------------------------
@@ -380,6 +450,7 @@ def data_health(db: Database, settings: Settings) -> dict[str, Any]:
         "revised_series": len(quality.get("revised_series") or []),
         "notes": list(quality.get("notes") or []),
         "freshness": freshness(db, settings),
+        "continuity": continuity_record(db, settings),
         "series": [
             {
                 "series_id": row.get("series_id"),
