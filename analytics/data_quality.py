@@ -21,7 +21,7 @@ Design rules
   actually improved.  The absolute change is reported instead.
 * **Staleness is frequency aware.**  The thresholds come from
   ``settings.data_staleness_days`` and are keyed by the observation frequency
-  (daily / weekly / monthly / quarterly).
+  (daily / weekly / monthly / quarterly / annual).
 
 Report fields
 -------------
@@ -53,10 +53,15 @@ from __future__ import annotations
 import logging
 import sqlite3
 from dataclasses import asdict, dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
-from config import FRED_LABELS, FRED_UNITS, get_settings
+from config import (
+    FRED_LABELS,
+    FRED_UNITS,
+    PUBLICATION_CADENCE_OVERRIDES,
+    get_settings,
+)
 
 LOGGER = logging.getLogger(__name__)
 
@@ -419,11 +424,45 @@ def _last_sync(db: Any, series_id: str) -> str | None:
     return row["last"] if row else None
 
 
-def _missing_count(history: list[dict[str, Any]], frequency: str) -> int:
-    """Number of observation gaps wider than the expected cadence."""
-    step = FREQUENCY_STEP_DAYS.get(frequency)
-    if not step or len(history) < 2:
+def _weekdays_in(start: date, end: date) -> int:
+    """Weekdays in ``[start, end)``."""
+    if end <= start:
         return 0
+    weeks, _ = divmod((end - start).days, 7)
+    days = weeks * 5
+    current = start + timedelta(days=weeks * 7)
+    while current < end:
+        if current.weekday() < 5:
+            days += 1
+        current += timedelta(days=1)
+    return days
+
+
+def _business_days(start: date, end: date) -> int:
+    """Weekdays strictly between two dates.
+
+    A daily series publishes on business days, so the weekdays between two
+    observations are the publications the schedule promised in between.
+    """
+    if end <= start:
+        return 0
+    return _weekdays_in(start + timedelta(days=1), end)
+
+
+def _missing_count(history: list[dict[str, Any]], frequency: str) -> int:
+    """Number of observation gaps wider than the expected cadence.
+
+    A daily series publishes on business days: the gap between a Friday and
+    the following Monday is the weekend, not a missing observation.  The
+    engine therefore measures a daily gap in weekdays, not calendar days -
+    otherwise every weekend in the history would read as a hole in the data.
+    A single skipped session (a market holiday) stays inside the tolerance
+    of the rule, the way a single missed monthly print does for a monthly
+    series; a hole of two or more sessions is reported.
+    """
+    if len(history) < 2:
+        return 0
+    step = FREQUENCY_STEP_DAYS.get(frequency)
     missing = 0
     previous: date | None = None
     for row in history:
@@ -431,8 +470,10 @@ def _missing_count(history: list[dict[str, Any]], frequency: str) -> int:
         if current is None:
             continue
         if previous is not None:
-            gap = (current - previous).days
-            if gap > step * MISSING_GAP_FACTOR:
+            if frequency == "daily":
+                if _business_days(previous, current) > MISSING_GAP_FACTOR:
+                    missing += 1
+            elif step and (current - previous).days > step * MISSING_GAP_FACTOR:
                 missing += 1
         previous = current
     return missing
@@ -480,6 +521,10 @@ def assess_data_quality(db: Any, settings: Any = None) -> DataQualityReport:
             meta_row.get("frequency")
             or _series_frequency(db, series_id)
         )
+        # FRED dates some series daily but releases them weekly; the
+        # override states the real cadence so a series that is on schedule
+        # is not reported as delayed.
+        frequency = PUBLICATION_CADENCE_OVERRIDES.get(series_id, frequency)
         threshold = _staleness_threshold(frequency, settings)
         revision_count = _revision_count(db, series_id)
 
