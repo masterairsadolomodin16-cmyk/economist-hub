@@ -1,0 +1,13 @@
+{
+  "name": "xm-top10-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The stylesheet of the XM Top 10 Low-Spread Live Scanner.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/tailwind.css -o ./static/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./assets/tailwind.css -o ./static/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.16"
+  }
+}

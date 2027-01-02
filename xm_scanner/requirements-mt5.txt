@@ -1,0 +1,15 @@
+# ---------------------------------------------------------------------------
+# The optional MetaTrader 5 bridge - LOCAL USE ONLY
+#
+#   pip install -r requirements-mt5.txt
+#
+# The `MetaTrader5` package talks to a running MetaTrader 5 terminal through
+# Windows DLLs, so it installs and works on **Windows only**.  It must never
+# be in the cloud requirements: Render and Railway are Linux, and the install
+# fails there.
+#
+# After installing, set XM_MT5_ENABLED=1 and start the scanner with XM
+# MetaTrader 5 open and signed in.
+# ---------------------------------------------------------------------------
+-r requirements.txt
+MetaTrader5>=5.0.45 ; sys_platform == "win32"

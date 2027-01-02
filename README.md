@@ -513,6 +513,39 @@ The terminal is designed as an instrument, not as a page of widgets.
 
 Full reference: [`docs/interface.md`](docs/interface.md).
 
+### 7a. The XM Top 10 scanner
+
+A **second application** in the same repository, under `xm_scanner/`.  Where
+the hub reads the macro world, this one watches the instruments a retail
+trader actually places trades on.
+
+XM lists **1,666 symbols**.  The scanner keeps the **ten** where the spread
+is tight enough to trade and the liquidity is deep enough to get out of -
+gold, US Tech 100, S&P 500, EUR/USD, USD/JPY, Nvidia, Apple, Microsoft,
+Bitcoin and Ethereum - and scores each one for trend conviction:
+
+* **The engine** - EMA 20/50/200, RSI(14), ATR(14) and the recent swing
+  high and low, on the 1H and the Daily timeframe.
+* **Five signals** - STRONG BULLISH, BULLISH, NEUTRAL / RANGING, BEARISH and
+  STRONG BEARISH, with a fixed precedence that lives in one function.
+* **A momentum score (0-100)** - four signed components, so *agreement*
+  between the trend, the RSI and the move is what earns points.  A strong
+  bear and a strong bull both score high: a strong bearish setup is a setup.
+* **Manila time throughout** - the clock, the active session and the best
+  trading window, computed from the real London and New York opens including
+  each one's own daylight saving.
+* **An optional MetaTrader 5 bridge** - on Windows, with XM's terminal open,
+  the live bid, ask and real spread are read straight from the broker.  It is
+  off by default and the scanner falls back to the public feed everywhere
+  else.
+
+It carries its own Tailwind stylesheet and its own fonts, so the page asks
+nothing of a third party at run time, and it deploys free on Render or
+Railway with the root directory set to `xm_scanner`.
+
+Full reference: [`xm_scanner/README.md`](xm_scanner/README.md) and
+[`docs/xm-scanner.md`](docs/xm-scanner.md).
+
 ### 8. The reference library and the analytical basis
 
 The terminal does not improvise its economics.  Two reference textbooks are
@@ -584,6 +617,17 @@ Economist Hub/
 ├── server/
 │   ├── api.py                  # ★ The terminal's JSON API, assembled by the analytics engine
 │   └── app.py                  # ★ The HTTP server: the front end and the API, on 127.0.0.1
+├── xm_scanner/                 # ★ A second application: the XM Top 10 live scanner
+│   ├── app.py                  # The FastAPI server and its endpoints
+│   ├── scanner.py              # The engine: indicators, signals, momentum score, sessions
+│   ├── mt5_bridge.py           # The optional MetaTrader 5 bridge (live bid/ask/spread)
+│   ├── templates/index.html    # The terminal
+│   ├── assets/tailwind.css     # The stylesheet source (compiled into static/)
+│   ├── static/                 # The compiled stylesheet and the two web fonts
+│   ├── data/xm_symbols.set     # XM's own symbol export, 1,666 names
+│   ├── requirements.txt        # The cloud dependencies
+│   ├── render.yaml             # The Render blueprint
+│   └── Procfile                # The Railway/Render start command
 ├── web/                        # ★ The front end - no build step, ES modules, no npm
 │   ├── index.html              # The shell: header, left rail, evidence column, dock
 │   ├── css/terminal.css        # The frame and the shared vocabulary
@@ -658,6 +702,7 @@ Economist Hub/
 │   ├── catch-up.md             # ★ The catch-up digest: what the hub missed while it was away
 │   ├── interface.md            # ★ The web terminal, the instrument dock, the chart bands
 │   ├── static-snapshot.md      # ★ The snapshot: the terminal baked so it opens anywhere
+│   ├── xm-scanner.md           # ★ The XM Top 10 scanner and how it sits in the repository
 │   ├── github-actions-24x7.md  # ★ The always-on cloud runner
 │   ├── acceptance-report.md    # ★ The acceptance verification and its evidence
 │   └── deployment.md           # Windows / Linux / VPS deployment
@@ -694,7 +739,7 @@ Economist Hub/
 │   ├── verify_acceptance.py    # ★ Run the 32 acceptance criteria against the live store
 │   ├── normalise_line_endings.py # ★ Normalise a file to CRLF, UTF-8 without BOM
 │   └── ...                      # and further maintenance and textbook-index scripts
-└── tests/                      # 539 pytest tests, fully offline
+└── tests/                      # 596 pytest tests, fully offline
 ```
 
 ---
@@ -918,7 +963,7 @@ Full reference: [`docs/economic-bot.md`](docs/economic-bot.md).
 python -m pytest tests -q
 ```
 
-**539 tests, no network access required.** They cover value parsing, the
+**596 tests, no network access required.** They cover value parsing, the
 polarity registry, the surprise engine and its advanced layer, both calendar
 connectors, cross-source de-duplication, revision detection, the USD regime
 scoring, the cross-asset module, the data-quality tiers, the migration runner,
@@ -958,7 +1003,7 @@ Markdown), the **chart horizons** (a window must really rescale the plotted
 data), the **Decision Terminal and the scarcity read** (observe before
 concluding, loose conditions must not read as scarcity, the printed document
 must carry the evidence, the citations and the same score as the screen) and
-the **thirteen-step end-to-end scenario** that walks a release from the
+the **XM Top 10 scanner** (the indicators, the signal precedence, the momentum score, the Manila sessions, the XM universe and the API), the **thirteen-step end-to-end scenario** that walks a release from the
 calendar all the way to the stored history, and the **static snapshot** (every
 route the front end can ask for is baked, the baked payloads are the payloads
 the live API serves, the snapshot carries the whole terminal, and it can never

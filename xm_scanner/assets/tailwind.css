@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   The two web fonts, carried by the application itself: the page asks
+   nothing of a third party at run time.  Both are variable fonts, so one
+   file covers every weight.
+   --------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/static/fonts/inter.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/static/fonts/jetbrains-mono.woff2") format("woff2");
+}
+
+/* ---------------------------------------------------------------------------
+   The terminal's own surface.
+
+   The bits Tailwind has no utility for: the panel, the control bar, the
+   meter, the sticky table and the scrollbars.  They live here so the whole
+   stylesheet is one file the browser fetches once.
+   --------------------------------------------------------------------------- */
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+  }
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.4);
+  }
+}
+
+@layer components {
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+  .panel {
+    background: linear-gradient(180deg, #0f172a 0%, #0d1627 100%);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 14px;
+  }
+  .panel-soft {
+    background: rgba(148, 163, 184, 0.045);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-radius: 12px;
+  }
+  .hairline {
+    border-color: rgba(148, 163, 184, 0.14);
+  }
+  .tab[aria-selected="true"] {
+    background: rgba(45, 212, 191, 0.16);
+    border-color: rgba(45, 212, 191, 0.45);
+    color: #99f6e4;
+  }
+  .tab[aria-selected="false"]:hover {
+    background: rgba(148, 163, 184, 0.08);
+    color: #e2e8f0;
+  }
+  .pulse-dot {
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+  .meter {
+    background: rgba(148, 163, 184, 0.13);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .meter > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.45s ease;
+  }
+  tr.row:hover {
+    background: rgba(45, 212, 191, 0.045);
+  }
+  .setup-card {
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .setup-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(45, 212, 191, 0.35);
+  }
+}

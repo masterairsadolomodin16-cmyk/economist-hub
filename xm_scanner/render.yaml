@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: xm-top10-scanner
+    runtime: python
+    plan: free
+    # The scanner lives in xm_scanner/, so Render must be pointed at that
+    # directory.  In the dashboard: New > Blueprint, then set
+    # "Root Directory" to `xm_scanner`.
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: PYTHONUNBUFFERED
+        value: "1"
