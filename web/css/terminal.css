@@ -128,6 +128,9 @@ body::before {
   background: linear-gradient(180deg, rgba(15, 23, 42, 0.86), rgba(10, 15, 28, 0.62));
   backdrop-filter: blur(12px);
   z-index: 20;
+  /* The header is the one row that must never push the page sideways: it
+     clips what does not fit rather than widening the document. */
+  overflow: hidden;
 }
 
 .eh-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
@@ -153,7 +156,7 @@ body::before {
 
 .eh-header-spacer { flex: 1 1 auto; }
 
-.eh-stats { display: flex; align-items: center; gap: 16px; }
+.eh-stats { display: flex; align-items: center; gap: 16px; flex: 0 1 auto; overflow: hidden; }
 .eh-stat { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
 .eh-stat-label {
   font-size: 9px;
@@ -715,3 +718,53 @@ table.eh-table {
 .eh-bar-track { height: 5px; border-radius: 3px; background: rgba(148, 163, 184, 0.13); overflow: hidden; }
 .eh-bar-fill { height: 100%; border-radius: 3px; }
 .eh-bar-value { font-family: var(--mono); font-size: 11.5px; text-align: right; color: var(--text); }
+
+/* --------------------------------------------------------------------------
+   Narrow windows
+
+   The terminal is a dense, desktop-first surface, and it was drawn for a
+   window wide enough to carry a rail, an evidence column and a dock at once.
+   On a narrower window the two fixed columns would squeeze the evidence
+   column to nothing and the header would run off the edge, so they give
+   ground in stages: the header's secondary line goes first, then the rail
+   and the dock narrow, and below that the dock drops under the evidence
+   column instead of standing beside it.  The evidence column is never
+   allowed below a readable width, and the header never overflows.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1340px) {
+  .eh-header-title { display: none; }
+}
+
+@media (max-width: 1180px) {
+  :root { --rail: 186px; --dock: 268px; }
+  .eh-header { gap: 14px; padding: 0 14px; }
+  .eh-stats { gap: 12px; }
+  /* The freshness line and the live indicator are the two that need the most
+     room; the counts and the alert target are the two that matter most. */
+  .eh-stat:nth-child(n + 4) { display: none; }
+}
+
+@media (max-width: 980px) {
+  :root { --rail: 164px; --dock: 236px; }
+  .eh-brand-sub { display: none; }
+  .eh-stat:nth-child(n + 3) { display: none; }
+}
+
+@media (max-width: 860px) {
+  .eh-app {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    grid-template-rows: 58px minmax(0, 1fr) 280px;
+  }
+  .eh-app.is-snapshot { grid-template-rows: 58px minmax(0, 1fr) 280px 30px; }
+  .eh-rail { grid-column: 1; grid-row: 2; }
+  .eh-main { grid-column: 2; grid-row: 2; }
+  .eh-dock {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .eh-dock iframe { min-height: 0; }
+  .eh-dock-note { display: none; }
+  .eh-snapshot { grid-row: 4; }
+}

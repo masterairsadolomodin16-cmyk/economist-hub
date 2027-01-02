@@ -111,13 +111,27 @@ def collect(db: Database, settings) -> tuple[list[tuple[str, Any]], list[dict[st
 # ---------------------------------------------------------------------------
 # The assets
 # ---------------------------------------------------------------------------
+#: The assets that are copied as text.  They are published in git's canonical
+#: form - LF - so the snapshot's bytes are the repository's bytes and a reader
+#: can check one against the other.
+TEXT_SUFFIXES = {".css", ".html", ".js", ".json", ".md", ".txt", ".toml"}
+
+
+def _copy_bytes(source: Path) -> bytes:
+    """The bytes of a file, folded to LF when it is text."""
+    raw = source.read_bytes()
+    if source.suffix.lower() in TEXT_SUFFIXES:
+        raw = raw.replace(b"\r\n", b"\n")
+    return raw
+
+
 def copy_assets(site: Path) -> list[str]:
     """Copy the front end, the instrument and the vendored libraries."""
     copied: list[str] = []
 
     def copy(source: Path, target: Path) -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(source.read_bytes())
+        target.write_bytes(_copy_bytes(source))
         copied.append(str(target.relative_to(site)).replace("\\", "/"))
 
     copy(ROOT / "web" / "index.html", site / "index.html")
@@ -167,7 +181,7 @@ def copy_state(site: Path) -> str:
     source = ROOT / "static" / "state.json"
     target = site / "static" / "state.json"
     if source.is_file():
-        _write_bytes(target, source.read_bytes())
+        _write_bytes(target, _copy_bytes(source))
         return "copied"
     payload = {
         "condition": "UNKNOWN",
